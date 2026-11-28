@@ -17,6 +17,7 @@ export function ProjectsWithSearch() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [githubCount, setGithubCount] = useState(0)
+  const [searchResetKey, setSearchResetKey] = useState(0)
 
   useEffect(() => {
     const loadProjects = async () => {
@@ -48,7 +49,7 @@ export function ProjectsWithSearch() {
         <FrameHeader label="Projects / Crafts">
           {!loading && (
             <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
-              {githubCount} repos
+              {githubCount > 0 ? `${githubCount} repos · ${projects.length} total` : `${projects.length} projects`}
             </span>
           )}
         </FrameHeader>
@@ -85,6 +86,7 @@ export function ProjectsWithSearch() {
             <FrameHeader label="Filter" />
             <FrameBody className="py-5">
               <ProjectSearch
+                key={searchResetKey}
                 projects={projects}
                 onFilterChange={setFilteredProjects}
               />
@@ -100,7 +102,10 @@ export function ProjectsWithSearch() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => setFilteredProjects(projects)}
+                  onClick={() => {
+                    setSearchResetKey((prev) => prev + 1)
+                    setFilteredProjects(projects)
+                  }}
                 >
                   Clear filters
                 </Button>

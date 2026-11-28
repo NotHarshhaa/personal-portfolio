@@ -11,8 +11,17 @@ export function KeyboardShortcuts({ onShowModal }: KeyboardShortcutsProps) {
   const router = useRouter()
   const pathname = usePathname()
   const keysRef = useRef<string[]>([])
+  const clearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
+    const clearKeyBuffer = () => {
+      keysRef.current = []
+      if (clearTimerRef.current) {
+        clearTimeout(clearTimerRef.current)
+        clearTimerRef.current = null
+      }
+    }
+
     const shortcuts: Array<{
       key: string
       description: string
@@ -22,6 +31,11 @@ export function KeyboardShortcuts({ onShowModal }: KeyboardShortcutsProps) {
         key: 'g h',
         description: 'Go to Home',
         action: () => router.push('/')
+      },
+      {
+        key: 'g a',
+        description: 'Go to Architecture Lab',
+        action: () => router.push('/architecture')
       },
       {
         key: 'g p',
@@ -55,11 +69,19 @@ export function KeyboardShortcuts({ onShowModal }: KeyboardShortcutsProps) {
     ]
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ignore if user is typing in an input, textarea, or contenteditable
-      const target = e.target as HTMLElement
+      // Ignore modified key combinations (browser/OS/app shortcuts)
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+
+      // Ignore if a modal/dialog is currently open
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return
+
+      // Ignore if user is typing in an input, textarea, select, or contenteditable
+      const target = e.target as HTMLElement | null
       if (
+        !target ||
         target.tagName === 'INPUT' ||
         target.tagName === 'TEXTAREA' ||
+        target.tagName === 'SELECT' ||
         target.isContentEditable
       ) {
         return
@@ -67,23 +89,28 @@ export function KeyboardShortcuts({ onShowModal }: KeyboardShortcutsProps) {
 
       // Handle Escape key to clear
       if (e.key === 'Escape') {
-        keysRef.current = []
+        clearKeyBuffer()
         return
       }
 
       // Handle single key shortcuts
       if (e.key === '/' || e.key === '?') {
-        e.preventDefault()
         const shortcut = shortcuts.find((s) => s.key === e.key)
         if (shortcut) {
+          e.preventDefault()
+          clearKeyBuffer()
           shortcut.action()
         }
         return
       }
 
-      // Handle multi-key shortcuts (g + h, g + p, etc.)
+      // Handle multi-key shortcuts (g + h, g + a, g + p, etc.)
       if (e.key.toLowerCase() === 'g' && keysRef.current.length === 0) {
         keysRef.current.push('g')
+        if (clearTimerRef.current) clearTimeout(clearTimerRef.current)
+        clearTimerRef.current = setTimeout(() => {
+          keysRef.current = []
+        }, 1000)
         return
       }
 
@@ -91,27 +118,25 @@ export function KeyboardShortcuts({ onShowModal }: KeyboardShortcutsProps) {
         const secondKey = e.key.toLowerCase()
         const shortcutKey = `g ${secondKey}`
         const shortcut = shortcuts.find((s) => s.key === shortcutKey)
-        
+
+        clearKeyBuffer()
         if (shortcut) {
           e.preventDefault()
           shortcut.action()
-          keysRef.current = []
-        } else {
-          keysRef.current = []
         }
         return
       }
 
-      keysRef.current = []
+      clearKeyBuffer()
     }
 
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
+      clearKeyBuffer()
     }
   }, [router, pathname, onShowModal])
 
   return null
 }
-

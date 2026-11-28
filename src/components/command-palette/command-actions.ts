@@ -117,10 +117,7 @@ export function buildCommands({
       icon: Bot,
       action: () => {
         setIsOpen(false)
-        const agentBtn = document.querySelector(
-          'button[aria-label="Ask Harshhaa\'s Agent"]'
-        ) as HTMLButtonElement
-        if (agentBtn) agentBtn.click()
+        window.dispatchEvent(new CustomEvent('open-ai-agent'))
       }
     },
     {

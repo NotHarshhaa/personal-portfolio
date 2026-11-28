@@ -6,6 +6,15 @@ interface FormattedTextProps {
   onNavigate?: () => void
 }
 
+function isSafeHref(href: string): boolean {
+  return (
+    href.startsWith('/') ||
+    href.startsWith('https://') ||
+    href.startsWith('http://') ||
+    href.startsWith('mailto:')
+  )
+}
+
 // Format markdown into rich UI (links, bold, inline code, lists)
 export function FormattedText({ text, onNavigate }: FormattedTextProps) {
   const lines = text.split('\n')
@@ -23,9 +32,23 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
           let lastIdx = 0
           let match
 
+          const renderCode = (segment: string, keyPrefix: string) =>
+            segment.split(/`([^`]+)`/g).map((codePart, codeIdx) =>
+              codeIdx % 2 === 1 ? (
+                <code
+                  key={`${keyPrefix}-c${codeIdx}`}
+                  className="border-border bg-muted/70 mx-px border px-1 py-px font-mono text-[0.85em] text-foreground"
+                >
+                  {codePart}
+                </code>
+              ) : (
+                codePart
+              )
+            )
+
           const renderEmphasis = (segment: string, key: string) =>
             segment
-              // **bold**
+              // **bold** (supports nested `code`)
               .split(/\*\*(.*?)\*\*/g)
               .map((boldPart, boldIdx) => {
                 const boldKey = `${key}-b${boldIdx}`
@@ -35,23 +58,11 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
                       key={boldKey}
                       className="font-semibold text-foreground"
                     >
-                      {boldPart}
+                      {renderCode(boldPart, boldKey)}
                     </strong>
                   )
                 }
-                // `code`
-                return boldPart.split(/`([^`]+)`/g).map((codePart, codeIdx) =>
-                  codeIdx % 2 === 1 ? (
-                    <code
-                      key={`${boldKey}-c${codeIdx}`}
-                      className="border-border bg-muted/70 mx-px border px-1 py-px font-mono text-[0.85em] text-foreground"
-                    >
-                      {codePart}
-                    </code>
-                  ) : (
-                    codePart
-                  )
-                )
+                return renderCode(boldPart, boldKey)
               })
 
           while ((match = linkRegex.exec(str)) !== null) {
@@ -64,7 +75,8 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
               )
             }
             const linkText = match[1] ?? ''
-            const href = match[2] ?? '#'
+            const rawHref = match[2] ?? '#'
+            const href = isSafeHref(rawHref) ? rawHref : '#'
             const linkClass =
               'font-medium text-foreground underline decoration-border underline-offset-2 transition-colors hover:decoration-foreground'
             const isExternal =
@@ -75,8 +87,12 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
                 <a
                   key={`l${match.index}`}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={
+                    href.startsWith('mailto:')
+                      ? undefined
+                      : 'noopener noreferrer'
+                  }
                   className={linkClass}
                 >
                   {linkText}

@@ -203,14 +203,7 @@ const getMonthLabels = (
       if (!firstActivity) return labels
 
       const month = monthNames[getMonth(parseISO(firstActivity.date))]
-      if (!month) {
-        const monthName = new Date(firstActivity.date).toLocaleString('en-US', {
-          month: 'short',
-        })
-        throw new Error(
-          `Unexpected error: undefined month label for ${monthName}.`
-        )
-      }
+      if (!month) return labels
 
       const prevLabel = labels.at(-1)
       if (weekIndex === 0 || !prevLabel || prevLabel.label !== month) {
@@ -417,11 +410,7 @@ export const ContributionGraphBlock = memo(function ContributionGraphBlock({
     streakDates,
   } = useContributionGraph()
 
-  if (activity.level < 0 || activity.level > maxLevel) {
-    throw new RangeError(
-      `Provided activity level ${activity.level} for ${activity.date} is out of range.`
-    )
-  }
+  const safeLevel = Math.min(maxLevel, Math.max(0, activity.level))
 
   const x = (blockSize + blockMargin) * weekIndex
   const y = labelHeight + (blockSize + blockMargin) * dayIndex
@@ -434,7 +423,7 @@ export const ContributionGraphBlock = memo(function ContributionGraphBlock({
       className={cn(THEME, 'contrib-cell', className)}
       data-count={activity.count}
       data-date={activity.date}
-      data-level={activity.level}
+      data-level={safeLevel}
       data-day-index={dayIndex}
       data-week-index={weekIndex}
       data-peak={isPeak ? 'true' : undefined}
@@ -666,7 +655,8 @@ export const ContributionGraphCalendar = ({
                 y2={
                   labelHeight + (blockSize + blockMargin) * 7 - blockMargin + 1
                 }
-                className="stroke-signal/25 stroke-1 stroke-dasharray-[2,2]"
+                strokeDasharray="2 2"
+                className="stroke-signal/25 stroke-1"
               />
               <line
                 x1={0}
@@ -681,7 +671,8 @@ export const ContributionGraphCalendar = ({
                   (blockSize + blockMargin) * hovered.dayIndex +
                   blockSize / 2
                 }
-                className="stroke-signal/20 stroke-1 stroke-dasharray-[2,2]"
+                strokeDasharray="2 2"
+                className="stroke-signal/20 stroke-1"
               />
               <rect
                 x={(blockSize + blockMargin) * hovered.weekIndex - 2}

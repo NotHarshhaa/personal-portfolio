@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { isMobileOrTablet } from '@/lib/utils'
+import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
 
 interface UseAgentDialogOptions {
   inputRef: RefObject<HTMLTextAreaElement | null>
@@ -25,7 +26,7 @@ export function useAgentDialog({
     setMounted(true)
   }, [])
 
-  // Ctrl/⌘+I toggles the agent from anywhere
+  // Ctrl/⌘+I toggles the agent from anywhere, and custom event opens it
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'i') {
@@ -33,8 +34,14 @@ export function useAgentDialog({
         setIsOpen(prev => !prev)
       }
     }
+    const handleCustomOpen = () => setIsOpen(true)
+
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener('open-ai-agent', handleCustomOpen)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('open-ai-agent', handleCustomOpen)
+    }
   }, [])
 
   // Escape: skip the streaming animation first, then close
@@ -83,12 +90,7 @@ export function useAgentDialog({
   }, [isOpen])
 
   // Lock background body scroll when open
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [isOpen])
+  useBodyScrollLock(isOpen)
 
   // Only auto-focus input when opening on desktop (never on mobile or tablet)
   useEffect(() => {

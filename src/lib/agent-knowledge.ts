@@ -48,40 +48,91 @@ export function getLocalAgentResponse(input: string): {
     }
   }
 
-  // 2. Who is Harshhaa / Bio / Overview
+  // 2. Contact / Hire / Email / Telegram / Socials (check before broad keywords)
   if (
-    q.includes('who is') ||
-    q.includes('about') ||
-    q.includes('introduce') ||
-    q.includes('background') ||
-    q.includes('summary')
+    /\b(contact|hire|email|reach|telegram|linkedin|resume|cv|available|availability)\b/i.test(
+      q
+    ) ||
+    q.includes('get in touch')
   ) {
     return {
       reply:
-        `**Harshhaa Vardhan Reddy** is a **Platform Engineer • DevOps • AI Infrastructure & AI Product Development** specialist based in Hyderabad, India.\n\n` +
-        `• **Headline**: *"Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products."*\n` +
-        `• **Platform & DevOps Foundation**: 5+ years building Internal Developer Platforms (IDPs), declarative IaC with Terraform, Kubernetes, and GitOps CI/CD pipelines.\n` +
-        `• **AI Infrastructure & LLMOps**: GPU orchestration on Kubernetes, vLLM/Ollama model serving, vector search (Qdrant, pgvector), and MLflow.\n` +
-        `• **GenAI, AI Agents & MCP**: LangGraph workflows, custom Model Context Protocol (MCP) servers, and multi-agent coordination.\n` +
-        `• **AI Product Development**: End-to-end user-facing AI applications, platform automation bots, and self-service portals.\n\n` +
-        `You can learn more on the [Career Timeline](/career) and [About Section](/).`,
+        `**Get in Touch with Harshhaa:**\n\n` +
+        `Harshhaa is open to collaborations, technical consultations, and platform/AI infrastructure engineering opportunities.\n\n` +
+        `• **Email**: [harshhaa03@gmail.com](mailto:harshhaa03@gmail.com)\n` +
+        `• **LinkedIn**: [linkedin.com/in/harshhaa-vardhan-reddy](https://linkedin.com/in/harshhaa-vardhan-reddy)\n` +
+        `• **GitHub**: [github.com/NotHarshhaa](https://github.com/NotHarshhaa)\n` +
+        `• **Telegram**: [@prodevopsguy](https://t.me/prodevopsguy)\n` +
+        `• **Resume**: [cv.harshhaareddy.com](https://cv.harshhaareddy.com)\n` +
+        `• **Blog**: [blog.harshhaareddy.com](https://blog.harshhaareddy.com)\n\n` +
+        `You can also send a direct message through the [Contact Form](/contact).`,
       suggestions: [
-        'What is his tech stack?',
-        'Tell me about his AI Infrastructure work',
+        'What is his primary expertise?',
+        'Tell me about his AI & Agentic work',
         'View his projects',
       ],
     }
   }
 
-  // 3. AI Infrastructure & Agentic Systems / MCP
+  // 3. Telemetry & Infrastructure Healthcheck
   if (
-    q.includes('ai') ||
-    q.includes('agent') ||
-    q.includes('mcp') ||
-    q.includes('llm') ||
-    q.includes('genai') ||
-    q.includes('mlops') ||
-    q.includes('llmops')
+    /\b(telemetry|health|healthcheck|status|uptime|operational|ping|latency)\b/i.test(
+      q
+    )
+  ) {
+    return {
+      reply:
+        `**Live Platform & Infrastructure Telemetry:**\n\n` +
+        `• **System Status**: All systems fully operational (100% healthy)\n` +
+        `• **Edge Routing**: Primary region BOM1 (Hyper-local CDN & Ingress)\n` +
+        `• **Runtime**: Next.js 16 with Turbopack Engine\n` +
+        `• **Security**: TLS 1.3 Strict HTTPS with auto-renewed certificates\n` +
+        `• **Services**: Edge Ingress, App Runtime, AI Portfolio Agent, and GitHub Telemetry Sync are all online.\n\n` +
+        `You can click the **[INSPECT]** button in the footer or the **\`● HEALTHY\`** beacon in the header to view real-time latency and cluster health.`,
+      suggestions: [
+        "What is Harshhaa's primary expertise?",
+        'Tell me about his AI Infrastructure work',
+        'What is his core tech stack?',
+      ],
+    }
+  }
+
+  // 4. Location / Timezone
+  if (/\b(location|where|city|country|timezone)\b/i.test(q)) {
+    return {
+      reply: `Harshhaa is based in **Hyderabad, India** (IST / UTC+5:30) and works with teams globally across remote and hybrid environments.`,
+      suggestions: [
+        'How can I contact him?',
+        'What is his primary expertise?',
+        'View his projects',
+      ],
+    }
+  }
+
+  // 5. System Architecture Blueprints
+  if (/\b(architecture|architectures|diagram|diagrams|blueprint|blueprints|topology)\b/i.test(q)) {
+    return {
+      reply:
+        `**Interactive System Architectures & Blueprints:**\n\n` +
+        `Harshhaa has architected four production systems featured on the portfolio:\n\n` +
+        `1. **Enterprise GitOps IDP**: Backstage portal, GitHub Actions CI, ArgoCD reconciliation, Ingress routing, and Prometheus SRE telemetry.\n` +
+        `2. **Agentic AI & MCP Platform**: Multi-agent orchestration with Model Context Protocol (MCP) tool execution, vLLM inference, and Qdrant vector retrieval.\n` +
+        `3. **Production LLMOps Pipeline**: Karpenter GPU autoscaling, MLflow model registry, vLLM PagedAttention serving, and DCGM GPU telemetry.\n` +
+        `4. **Cloud IaC & DevSecOps**: Modular AWS infrastructure provisioned via Terraform with Vault secrets and OIDC IAM.\n\n` +
+        `Explore them in the [Architecture Lab](/architecture) or on the [Home Page](/#architectures).`,
+      suggestions: [
+        'Tell me about his AI Infrastructure work',
+        'What is his core tech stack?',
+        'View his projects',
+      ],
+    }
+  }
+
+  // 6. AI Infrastructure & Agentic Systems / MCP (specific before generic bio)
+  if (
+    /\b(ai|agent|agents|agentic|mcp|llm|llms|genai|mlops|llmops|rag|vllm|langgraph|ollama|qdrant)\b/i.test(
+      q
+    )
   ) {
     return {
       reply:
@@ -92,46 +143,18 @@ export function getLocalAgentResponse(input: string): {
         `• **AI Infrastructure & LLMOps**: High-throughput inference with vLLM, Ollama, GPU worker pools, and MLflow experiment tracking.\n` +
         `• **Vector Search & RAG**: Semantic retrieval pipelines using Qdrant, pgvector, and Milvus for real-time contextual intelligence.`,
       suggestions: [
-        'What DevOps tools does he use?',
-        'What projects has he built?',
+        'What is his core tech stack?',
+        'View his projects',
         'How can I contact him?',
       ],
     }
   }
 
-  // 3.5 System Architecture Blueprints
+  // 7. Tech Stack / Skills / Technologies
   if (
-    q.includes('architecture') ||
-    q.includes('diagram') ||
-    q.includes('blueprint')
-  ) {
-    return {
-      reply:
-        `**Interactive System Architectures & Blueprints:**\n\n` +
-        `Harshhaa has architected three production systems featured on the portfolio:\n\n` +
-        `1. **Agentic AI & MCP Platform**: Multi-agent orchestration with Model Context Protocol (MCP) tool execution, vLLM inference, and Qdrant vector retrieval.\n` +
-        `2. **Kubernetes & GitOps IDP**: Automated delivery pipeline with GitHub Actions, ArgoCD controllers, Ingress routing, and HPA autoscaling.\n` +
-        `3. **Cloud Native IaC & DevSecOps**: Modular AWS infrastructure provisioned via Terraform with Vault secrets and OIDC IAM.\n\n` +
-        `Check out the interactive blueprint canvas with live traffic simulation on the [Home Page](/).`,
-      suggestions: [
-        'Tell me about his AI Infrastructure work',
-        'What is his core tech stack?',
-        'View his projects',
-      ],
-    }
-  }
-
-  // 4. Tech Stack / Skills / Technologies
-  if (
-    q.includes('stack') ||
-    q.includes('skill') ||
-    q.includes('technology') ||
-    q.includes('technologies') ||
-    q.includes('tool') ||
-    q.includes('kubernetes') ||
-    q.includes('docker') ||
-    q.includes('aws') ||
-    q.includes('terraform')
+    /\b(stack|skill|skills|technology|technologies|tech|tool|tools|tooling|kubernetes|k8s|docker|aws|azure|gcp|terraform|ansible|prometheus|grafana)\b/i.test(
+      q
+    )
   ) {
     return {
       reply:
@@ -155,13 +178,13 @@ export function getLocalAgentResponse(input: string): {
     }
   }
 
-  // 5. Projects / Crafts / Open Source
+  // 8. Projects / Crafts / Open Source
   if (
-    q.includes('project') ||
-    q.includes('craft') ||
-    q.includes('github') ||
-    q.includes('repo') ||
-    q.includes('open source')
+    /\b(project|projects|craft|crafts|github|repo|repos|repository|repositories)\b/i.test(
+      q
+    ) ||
+    q.includes('open source') ||
+    q.includes('open-source')
   ) {
     return {
       reply:
@@ -175,19 +198,16 @@ export function getLocalAgentResponse(input: string): {
       suggestions: [
         'What is his work experience?',
         'What is his primary expertise?',
-        'How to contact him?',
+        'How can I contact him?',
       ],
     }
   }
 
-  // 6. Career / Experience / Jobs
+  // 9. Career / Experience / Jobs / Education
   if (
-    q.includes('experience') ||
-    q.includes('career') ||
-    q.includes('work') ||
-    q.includes('job') ||
-    q.includes('company') ||
-    q.includes('history')
+    /\b(experience|career|work|job|jobs|company|companies|history|tcs|ibm|education|degree)\b/i.test(
+      q
+    )
   ) {
     return {
       reply:
@@ -202,90 +222,45 @@ export function getLocalAgentResponse(input: string): {
       suggestions: [
         'View his projects',
         'What is his tech stack?',
-        'How to contact him?',
-      ],
-    }
-  }
-
-  // 7. Contact / Hire / Email / Telegram / Socials
-  if (
-    q.includes('contact') ||
-    q.includes('hire') ||
-    q.includes('email') ||
-    q.includes('reach') ||
-    q.includes('telegram') ||
-    q.includes('linkedin') ||
-    q.includes('resume') ||
-    q.includes('available') ||
-    q.includes('availability')
-  ) {
-    return {
-      reply:
-        `**Get in Touch with Harshhaa:**\n\n` +
-        `Harshhaa is open to collaborations, technical consultations, and platform/AI infrastructure engineering opportunities.\n\n` +
-        `• **Email**: [harshhaa03@gmail.com](mailto:harshhaa03@gmail.com)\n` +
-        `• **LinkedIn**: [linkedin.com/in/harshhaa-vardhan-reddy](https://linkedin.com/in/harshhaa-vardhan-reddy)\n` +
-        `• **GitHub**: [github.com/NotHarshhaa](https://github.com/NotHarshhaa)\n` +
-        `• **Telegram**: [@prodevopsguy](https://t.me/prodevopsguy)\n` +
-        `• **Blog**: [blog.harshhaareddy.com](https://blog.harshhaareddy.com)\n\n` +
-        `You can also send a direct message through the [Contact Form](/contact).`,
-      suggestions: [
-        'What is his primary expertise?',
-        'Tell me about his AI & Agentic work',
-        'View his projects',
-      ],
-    }
-  }
-
-  // 8. Location / Timezone
-  if (
-    q.includes('location') ||
-    q.includes('where') ||
-    q.includes('city') ||
-    q.includes('country') ||
-    q.includes('timezone')
-  ) {
-    return {
-      reply: `Harshhaa is based in **Hyderabad, India** (IST / UTC+5:30) and works with teams globally across remote and hybrid environments.`,
-      suggestions: [
         'How can I contact him?',
-        'What is his primary expertise?',
+      ],
+    }
+  }
+
+  // 10. Who is Harshhaa / Primary Expertise / Bio / Overview
+  if (
+    /\b(about|introduce|background|summary|expertise|primary|specialize|specialties|focus|platform|idp|devops)\b/i.test(
+      q
+    ) ||
+    q.includes('who is')
+  ) {
+    return {
+      reply:
+        `**Harshhaa Vardhan Reddy** is a **Platform Engineer • DevOps • AI Infrastructure & AI Product Development** specialist based in Hyderabad, India.\n\n` +
+        `• **Headline**: *"Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products."*\n` +
+        `• **Platform & DevOps Foundation**: 5+ years building Internal Developer Platforms (IDPs), declarative IaC with Terraform, Kubernetes, and GitOps CI/CD pipelines.\n` +
+        `• **AI Infrastructure & LLMOps**: GPU orchestration on Kubernetes, vLLM/Ollama model serving, vector search (Qdrant, pgvector), and MLflow.\n` +
+        `• **GenAI, AI Agents & MCP**: LangGraph workflows, custom Model Context Protocol (MCP) servers, and multi-agent coordination.\n` +
+        `• **AI Product Development**: End-to-end user-facing AI applications, platform automation bots, and self-service portals.\n\n` +
+        `You can learn more on the [Career Timeline](/career) and [About Section](/#about).`,
+      suggestions: [
+        'What is his tech stack?',
+        'Tell me about his AI Infrastructure work',
         'View his projects',
       ],
     }
   }
 
-  // 9. Telemetry & Infrastructure Healthcheck
-  if (
-    q.includes('telemetry') ||
-    q.includes('health') ||
-    q.includes('status') ||
-    q.includes('uptime') ||
-    q.includes('operational') ||
-    q.includes('ping') ||
-    q.includes('latency')
-  ) {
-    return {
-      reply:
-        `**Live Platform & Infrastructure Telemetry:**\n\n` +
-        `• **System Status**: All systems fully operational (100% healthy)\n` +
-        `• **Edge Routing**: Primary region BOM1 (Hyper-local CDN & Ingress)\n` +
-        `• **Runtime**: Next.js 16 with Turbopack Engine\n` +
-        `• **Security**: TLS 1.3 Strict HTTPS with auto-renewed certificates\n` +
-        `• **Services**: Edge Ingress, App Runtime, AI Portfolio Agent, and GitHub Telemetry Sync are all online.\n\n` +
-        `You can click the **[INSPECT]** button in the footer or the **\`● HEALTHY\`** beacon in the header to view real-time latency and cluster health.`,
-      suggestions: [
-        "What is Harshhaa's primary expertise?",
-        'Tell me about his AI Infrastructure work',
-        'What is his core tech stack?',
-      ],
-    }
-  }
+  // Default fallback with sanitized user query snippet
+  const safeInput = input
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/[*_`[\]()]/g, '')
+    .trim()
+    .slice(0, 80)
 
-  // Default fallback with helpful direction
   return {
     reply:
-      `I understand you are asking about: *"${input}"*.\n\n` +
+      `I understand you are asking about: *"${safeInput}"*.\n\n` +
       `As Harshhaa's Portfolio Agent, I can answer questions regarding:\n` +
       `• **Platform Engineering & DevOps** (Kubernetes, AWS, Terraform, Docker, Helm)\n` +
       `• **AI Infrastructure & Agentic Systems** (MCP, LLMOps, Multi-Agent Systems, RAG)\n` +

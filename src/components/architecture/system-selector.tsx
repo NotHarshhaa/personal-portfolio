@@ -7,29 +7,17 @@ import { Corners } from '../frame'
 import type { ArchitectureSystem } from '@/data/architectures'
 
 interface SystemSelectorProps {
-  architectures: ArchitectureSystem[]
-  selectedArchId: string
-  activeArch: ArchitectureSystem
-  selectedNodeId: string
   isTraceMode: boolean
   simulateFlow: boolean
   onToggleTraceMode: () => void
   onToggleSimulateFlow: () => void
-  onSelectArch: (archId: string) => void
-  onSelectNode: (nodeId: string) => void
 }
 
 export function SystemSelector({
-  architectures,
-  selectedArchId,
-  activeArch,
-  selectedNodeId,
   isTraceMode,
   simulateFlow,
   onToggleTraceMode,
-  onToggleSimulateFlow,
-  onSelectArch,
-  onSelectNode
+  onToggleSimulateFlow
 }: SystemSelectorProps) {
   return (
     <>

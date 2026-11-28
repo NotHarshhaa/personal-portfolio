@@ -10,22 +10,30 @@ export function ScrollToTop() {
   useEffect(() => {
     let ticking = false
 
-    const toggleVisibility = () => {
+    const updateVisibility = () => {
+      setIsVisible(window.scrollY > 300)
+    }
+
+    const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setIsVisible(window.scrollY > 300)
+          updateVisibility()
           ticking = false
         })
         ticking = true
       }
     }
 
-    window.addEventListener('scroll', toggleVisibility, { passive: true })
-    return () => window.removeEventListener('scroll', toggleVisibility)
+    updateVisibility()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 
   if (!isVisible) return null

@@ -168,7 +168,7 @@ export function Footer() {
                   <a
                     href={url}
                     target={url.startsWith('mailto:') ? undefined : '_blank'}
-                    rel="noopener noreferrer"
+                    rel={url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                     className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <Icon className="size-3 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-foreground" />

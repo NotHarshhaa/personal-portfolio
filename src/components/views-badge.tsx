@@ -1,13 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Eye } from 'lucide-react'
 import { Corners } from './frame'
 
 // ── Animated counter ported from the reference portfolio ────────────────────
 
 function FlipDigit({ digit, index }: { digit: string; index: number }) {
+  const reduceMotion = useReducedMotion()
+
+  if (reduceMotion) {
+    return <span className="inline-block">{digit}</span>
+  }
+
   return (
     <span className="relative inline-flex h-[1.2em] overflow-hidden">
       <AnimatePresence mode="popLayout" initial={false}>
@@ -31,11 +37,19 @@ function FlipDigit({ digit, index }: { digit: string; index: number }) {
 }
 
 function AnimatedNumber({ value }: { value: number }) {
+  const reduceMotion = useReducedMotion()
   const [displayed, setDisplayed] = useState(0)
   const rafRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    if (!value) return
+    if (!value) {
+      setDisplayed(0)
+      return
+    }
+    if (reduceMotion) {
+      setDisplayed(value)
+      return
+    }
 
     const duration = 1200
     const steps = 30
@@ -57,7 +71,7 @@ function AnimatedNumber({ value }: { value: number }) {
     return () => {
       if (rafRef.current) clearTimeout(rafRef.current)
     }
-  }, [value])
+  }, [value, reduceMotion])
 
   const digits = displayed.toLocaleString('en').split('')
 
@@ -79,14 +93,26 @@ export function ViewsBadge({ className }: { className?: string }) {
     let cancelled = false
 
     async function load() {
+      let counted: string | null = null
       try {
         // Count one visit per browser session so refreshes don't inflate it
-        const counted = sessionStorage.getItem('views-counted')
+        counted = sessionStorage.getItem('views-counted')
+      } catch {
+        // Storage unavailable (private/sandboxed context)
+      }
+
+      try {
         const res = await fetch('/api/views', { method: counted ? 'GET' : 'POST' })
         if (!res.ok) throw new Error(`views API error: ${res.status}`)
         const data = await res.json()
-        if (!counted) sessionStorage.setItem('views-counted', '1')
-        if (!cancelled) setViews(data.views)
+        if (!counted) {
+          try {
+            sessionStorage.setItem('views-counted', '1')
+          } catch {
+            // Ignore storage write errors
+          }
+        }
+        if (!cancelled && typeof data?.views === 'number') setViews(data.views)
       } catch {
         // Leave the badge hidden on failure rather than showing a wrong count
       }

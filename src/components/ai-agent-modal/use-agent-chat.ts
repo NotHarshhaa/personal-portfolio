@@ -22,6 +22,12 @@ export function useAgentChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const streamTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const streamTextRef = useRef('')
+  const idSeqRef = useRef(0)
+
+  const nextId = useCallback((prefix: string) => {
+    idSeqRef.current += 1
+    return `${prefix}-${Date.now()}-${idSeqRef.current}`
+  }, [])
 
   const stopStreamTimer = useCallback(() => {
     if (streamTimerRef.current) {
@@ -54,7 +60,7 @@ export function useAgentChat() {
   // markdown renderer valid mid-animation, unlike char-by-char typing.
   const startStream = useCallback(
     (fullText: string, suggestions?: string[], isError = false) => {
-      const id = `a-${Date.now()}`
+      const id = nextId('a')
       const lines = fullText.split('\n')
       streamTextRef.current = fullText
 
@@ -90,7 +96,7 @@ export function useAgentChat() {
         )
       }, step)
     },
-    [finishStream]
+    [finishStream, nextId]
   )
 
   useEffect(() => {
@@ -128,7 +134,7 @@ export function useAgentChat() {
     }
 
     const userMessage: AgentMessage = {
-      id: `u-${Date.now()}`,
+      id: nextId('u'),
       role: 'user',
       content: textToSend,
       timestamp: nowTime(),
@@ -164,7 +170,7 @@ export function useAgentChat() {
         setMessages(prev => [
           ...prev,
           {
-            id: `e-${Date.now()}`,
+            id: nextId('e'),
             role: 'assistant',
             content:
               serverMessage ||

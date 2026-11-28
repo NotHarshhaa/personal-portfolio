@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { cn } from '@/lib/utils'
 
 /**
  * Cycling word animation ported from the reference portfolio:
@@ -16,9 +17,11 @@ export function FlipWords({
   interval?: number
   className?: string
 }) {
+  const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
+    if (words.length <= 1) return
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % words.length)
     }, interval)
@@ -26,23 +29,34 @@ export function FlipWords({
     return () => clearInterval(timer)
   }, [words.length, interval])
 
+  if (words.length === 0) return null
+
+  const currentWord = words[index % words.length]
+
   return (
     <span
-      className="relative inline-block min-w-[16ch] align-baseline sm:min-w-[20ch]"
+      className={cn(
+        'relative inline-block min-w-[16ch] align-baseline sm:min-w-[20ch]',
+        className
+      )}
       aria-live="polite"
     >
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={words[index]}
-          initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, y: -10, filter: 'blur(8px)' }}
-          transition={{ duration: 0.3 }}
-          className="inline-block"
-        >
-          {words[index]}
-        </motion.span>
-      </AnimatePresence>
+      {reduceMotion ? (
+        <span className="inline-block">{currentWord}</span>
+      ) : (
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={currentWord}
+            initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -10, filter: 'blur(8px)' }}
+            transition={{ duration: 0.3 }}
+            className="inline-block"
+          >
+            {currentWord}
+          </motion.span>
+        </AnimatePresence>
+      )}
     </span>
   )
 }

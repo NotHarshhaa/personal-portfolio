@@ -10,6 +10,7 @@ import {
 } from '@/data/architectures'
 import { CornerBadge, Frame, FrameHeader, FrameBody } from '../frame'
 import { Minimize2 } from 'lucide-react'
+import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
 import { SystemSelector, ArchitectureTabs } from './system-selector'
 import { FlowCanvas } from './flow-canvas'
 import { NodeInspector } from './node-inspector'
@@ -86,7 +87,9 @@ export function ArchitectureDiagrams() {
     setIsAutoPlayingTrace(false)
   }
 
-  // Handle escape key for fullscreen
+  // Handle escape key and body scroll lock for fullscreen
+  useBodyScrollLock(isFullscreen)
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isFullscreen) {
@@ -152,16 +155,10 @@ export function ArchitectureDiagrams() {
       <Frame id="architectures" className="w-full scroll-mt-24">
         <FrameHeader label="System Architectures / Blueprints">
           <SystemSelector
-            architectures={ARCHITECTURES}
-            selectedArchId={selectedArchId}
-            activeArch={activeArch}
-            selectedNodeId={selectedNodeId}
             isTraceMode={isTraceMode}
             simulateFlow={simulateFlow}
             onToggleTraceMode={handleToggleTraceMode}
             onToggleSimulateFlow={() => setSimulateFlow(!simulateFlow)}
-            onSelectArch={handleSelectArch}
-            onSelectNode={setSelectedNodeId}
           />
         </FrameHeader>
 
@@ -221,7 +218,12 @@ export function ArchitectureDiagrams() {
 
       {/* Fullscreen Modal View */}
       {isFullscreen && mounted && typeof document !== 'undefined' && createPortal(
-        <div className="fixed inset-0 z-[150] bg-background/95 backdrop-blur-xl flex flex-col p-3 sm:p-6 overflow-y-auto">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Fullscreen architecture blueprint"
+          className="fixed inset-0 z-[150] bg-background/95 backdrop-blur-xl flex flex-col p-3 sm:p-6 overflow-y-auto"
+        >
           <div className="flex items-center justify-between border-b border-border pb-3 mb-4 shrink-0">
             <div className="flex items-center gap-3">
               <CornerBadge size="sm">BLUEPRINT FULLSCREEN</CornerBadge>

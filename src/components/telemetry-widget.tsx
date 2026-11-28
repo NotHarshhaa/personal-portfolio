@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
-import { Activity, X, RefreshCw, Server, Cpu, ShieldCheck, Wifi } from 'lucide-react'
+import { Activity, X, RefreshCw, Server, Cpu, ShieldCheck, Wifi, AlertTriangle } from 'lucide-react'
 import { Corners, CornerBadge, Frame } from './frame'
 import { Button } from './ui/button'
+import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
 
 interface ServiceStatus {
   name: string
@@ -40,12 +41,17 @@ interface TelemetryWidgetProps {
 // Shared singleton poller: the header, footer, and mobile menu each mount a
 // widget, but all of them subscribe to one interval instead of polling
 // /api/health independently 2-3x per page load.
-type HealthListener = (telemetry: TelemetryData | null, latency: number | null) => void
+type HealthListener = (
+  telemetry: TelemetryData | null,
+  latency: number | null,
+  hasError: boolean
+) => void
 
 const healthListeners = new Set<HealthListener>()
 let healthInterval: ReturnType<typeof setInterval> | null = null
 let latestTelemetry: TelemetryData | null = null
 let latestLatency: number | null = null
+let latestError = false
 
 async function pollHealth(): Promise<void> {
   const start = performance.now()
@@ -55,14 +61,17 @@ async function pollHealth(): Promise<void> {
     if (res.ok) {
       latestLatency = ping
       latestTelemetry = await res.json()
+      latestError = false
     } else {
       latestLatency = null
+      latestError = true
     }
   } catch {
     latestLatency = null
+    latestError = true
   }
   for (const listener of healthListeners) {
-    listener(latestTelemetry, latestLatency)
+    listener(latestTelemetry, latestLatency, latestError)
   }
 }
 
@@ -70,7 +79,7 @@ function subscribeToHealth(listener: HealthListener): () => void {
   healthListeners.add(listener)
   // Serve the cached snapshot immediately, then start polling if this is the
   // first subscriber on the page
-  listener(latestTelemetry, latestLatency)
+  listener(latestTelemetry, latestLatency, latestError)
   if (!healthInterval) {
     pollHealth()
     healthInterval = setInterval(pollHealth, 30000)
@@ -89,6 +98,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [latency, setLatency] = useState<number | null>(null)
   const [telemetry, setTelemetry] = useState<TelemetryData | null>(null)
+  const [hasError, setHasError] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
 
   const refreshHealth = useCallback(() => {
@@ -98,9 +108,10 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
 
   useEffect(() => {
     setMounted(true)
-    return subscribeToHealth((telemetry, latency) => {
-      setTelemetry(telemetry)
-      setLatency(latency)
+    return subscribeToHealth((nextTelemetry, nextLatency, nextError) => {
+      setTelemetry(nextTelemetry)
+      setLatency(nextLatency)
+      setHasError(nextError)
     })
   }, [])
 
@@ -115,17 +126,8 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen])
 
-  // Lock body scroll on mobile when modal open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [isOpen])
+  // Lock body scroll when modal open
+  useBodyScrollLock(isOpen)
 
   if (!mounted) {
     if (variant === 'header') {
@@ -158,11 +160,23 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
         >
           <Corners size="sm" offset="none" weight="thin" light />
           <span className="relative flex size-1.5 shrink-0">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+            {!hasError && (
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            )}
+            <span
+              className={`relative inline-flex size-1.5 rounded-full ${
+                hasError ? 'bg-amber-500' : 'bg-emerald-500'
+              }`}
+            />
           </span>
-          <span className="font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
-            {latency !== null ? `${latency}ms` : 'HEALTHY'}
+          <span
+            className={`font-semibold tabular-nums ${
+              hasError
+                ? 'text-amber-600 dark:text-amber-400'
+                : 'text-emerald-600 dark:text-emerald-400'
+            }`}
+          >
+            {hasError ? 'DEGRADED' : latency !== null ? `${latency}ms` : 'HEALTHY'}
           </span>
         </button>
       ) : (
@@ -175,11 +189,17 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
         >
           <Corners size="sm" offset="border" weight="thin" light />
           <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            {!hasError && (
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            )}
+            <span
+              className={`relative inline-flex size-2 rounded-full ${
+                hasError ? 'bg-amber-500' : 'bg-emerald-500'
+              }`}
+            />
           </span>
           <span className="font-semibold uppercase tracking-wider text-foreground">
-            OPERATIONAL
+            {hasError ? 'DEGRADED' : 'OPERATIONAL'}
           </span>
           {latency !== null && (
             <span className="hidden xs:inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 tabular-nums">
@@ -207,6 +227,9 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
 
           {/* Modal Container */}
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Platform Telemetry & Healthcheck"
             suppressHydrationWarning
             className="fixed inset-x-3 top-1/2 z-[100] -translate-y-1/2 sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2 max-h-[90dvh] flex flex-col"
           >
@@ -252,20 +275,35 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border border-border bg-muted/20 p-3 sm:p-4">
                   <div className="flex items-center gap-3">
                     <div className="flex size-9 shrink-0 items-center justify-center border border-border bg-background">
-                      <ShieldCheck className="size-5 text-emerald-500" />
+                      {hasError ? (
+                        <AlertTriangle className="size-5 text-amber-500" />
+                      ) : (
+                        <ShieldCheck className="size-5 text-emerald-500" />
+                      )}
                     </div>
                     <div>
                       <p className="font-heading text-sm font-semibold tracking-wide uppercase">
-                        All Systems Fully Operational
+                        {hasError
+                          ? 'Health Check Degraded'
+                          : 'All Systems Fully Operational'}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Infrastructure nodes and edge routing healthy. Zero degraded services.
+                        {hasError
+                          ? 'Unable to reach /api/health on last poll. Click refresh to retry.'
+                          : 'Infrastructure nodes and edge routing healthy. Zero degraded services.'}
                       </p>
                     </div>
                   </div>
                   <div className="font-mono text-xs text-right text-muted-foreground/80">
-                    <div>Uptime: <span className="text-foreground font-semibold">99.98%</span></div>
-                    <div className="text-[10px] text-muted-foreground/60">SLA Verified</div>
+                    <div>
+                      Uptime:{' '}
+                      <span className="text-foreground font-semibold tabular-nums">
+                        {telemetry ? `${Math.floor(telemetry.uptimeSeconds / 60)}m` : '99.98%'}
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-muted-foreground/60">
+                      {telemetry ? 'Process Uptime' : 'SLA Verified'}
+                    </div>
                   </div>
                 </div>
 
@@ -276,8 +314,14 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                       <Wifi className="size-3 text-foreground/70" />
                       <span>Roundtrip Ping</span>
                     </div>
-                    <p className="mt-1 font-mono text-lg font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-                      {latency !== null ? `${latency}ms` : 'Checking...'}
+                    <p
+                      className={`mt-1 font-mono text-lg font-bold tabular-nums ${
+                        hasError
+                          ? 'text-amber-600 dark:text-amber-400'
+                          : 'text-emerald-600 dark:text-emerald-400'
+                      }`}
+                    >
+                      {hasError ? 'Timeout' : latency !== null ? `${latency}ms` : 'Checking...'}
                     </p>
                     <p className="text-[10px] text-muted-foreground/70">Client to Edge</p>
                   </div>
@@ -310,7 +354,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                       <span>Runtime</span>
                     </div>
                     <p className="mt-1 font-mono text-sm font-bold text-foreground truncate">
-                      Next.js 16
+                      {telemetry?.runtime || 'Next.js 16'}
                     </p>
                     <p className="text-[10px] text-muted-foreground/70">Turbopack Engine</p>
                   </div>

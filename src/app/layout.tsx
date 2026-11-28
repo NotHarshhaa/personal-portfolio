@@ -9,6 +9,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { StructuredData } from '@/components/structured-data'
+import { SkipToContent } from '@/components/skip-to-content'
 import { cn } from '@/lib/utils'
 import { metadata as siteMetadata } from './metadata'
 import './globals.css'
@@ -41,6 +42,7 @@ export default function RootLayout({
         <ViewTransitions>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <TooltipProvider>
+              <SkipToContent />
               <Header />
               <ClientLayout>
                 <main id="main-content">{children}</main>

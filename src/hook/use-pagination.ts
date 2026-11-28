@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import type { ProjectProps } from '@/types'
 
@@ -35,14 +35,31 @@ export function usePagination({ projects }: { projects: ProjectProps[] }) {
     return { totalPages, currentProjects, safePage }
   }, [projects, page, limit])
 
+  // Keep the ?page= query param synced when clamping or filter reset moves the page
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const url = new URL(window.location.href)
+    const currentParam = url.searchParams.get('page')
+    if (safePage === 1) {
+      if (currentParam !== null) {
+        url.searchParams.delete('page')
+        window.history.replaceState(null, '', url.pathname + url.search)
+      }
+    } else if (currentParam !== String(safePage)) {
+      url.searchParams.set('page', String(safePage))
+      window.history.replaceState(null, '', url.pathname + url.search)
+    }
+  }, [safePage])
+
   // Memoize the update function
   const updatePage = useCallback(
     (newPage: number) => {
       if (newPage >= 1 && newPage <= totalPages) {
         setPage(newPage)
-        // Keep the URL shareable without triggering a full navigation
-        window.history.replaceState(null, '', `?page=${newPage}`)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        const reduceMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
       }
     },
     [totalPages]

@@ -7,6 +7,7 @@ import { useTheme } from 'next-themes'
 import { CornerDownLeft, X } from 'lucide-react'
 import { CornerBadge, Frame } from '../frame'
 import { isMobileOrTablet } from '@/lib/utils'
+import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
 import type { TerminalLog } from './types'
 import { buildCommands } from './command-actions'
 import { TerminalOutput } from './terminal-output'
@@ -21,11 +22,15 @@ export function CommandPalette() {
   const [terminalLogs, setTerminalLogs] = useState<TerminalLog[]>([])
 
   const router = useRouter()
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const inputRef = useRef<HTMLInputElement>(null)
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     setMounted(true)
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
   }, [])
 
   // Listen for global shortcut (⌘K or Ctrl+K) and custom open event
@@ -49,21 +54,18 @@ export function CommandPalette() {
     }
   }, [isOpen])
 
-  // Lock body scroll on mobile when open, and auto-focus only on desktop
+  // Lock body scroll when open, and auto-focus only on desktop
+  useBodyScrollLock(isOpen)
+
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden'
       if (!isMobileOrTablet()) {
         const timer = setTimeout(() => inputRef.current?.focus(), 50)
         return () => clearTimeout(timer)
       }
     } else {
-      document.body.style.overflow = ''
       setQuery('')
       setSelectedIndex(0)
-    }
-    return () => {
-      document.body.style.overflow = ''
     }
   }, [isOpen])
 
@@ -92,7 +94,7 @@ export function CommandPalette() {
             </div>
           </div>
         )
-      } else if (cmd === 'cat about.txt' || cmd === 'about') {
+      } else if (cmd === 'cat' || cmd === 'cat about.txt' || cmd === 'about') {
         output = (
           <div className="space-y-1.5 text-xs text-muted-foreground">
             <p className="font-semibold text-foreground">Harshhaa Vardhan Reddy • Platform Engineer</p>
@@ -147,8 +149,9 @@ export function CommandPalette() {
         setQuery('')
         return
       } else if (cmd === 'theme') {
-        setTheme(theme === 'dark' ? 'light' : 'dark')
-        output = <p className="text-xs text-muted-foreground">Toggled theme to <strong className="text-foreground">{theme === 'dark' ? 'light' : 'dark'}</strong>.</p>
+        const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
+        setTheme(nextTheme)
+        output = <p className="text-xs text-muted-foreground">Toggled theme to <strong className="text-foreground">{nextTheme}</strong>.</p>
       } else {
         output = (
           <p className="text-xs text-red-500/80">
@@ -168,7 +171,7 @@ export function CommandPalette() {
       ])
       setQuery('')
     },
-    [router, setTheme, theme]
+    [router, setTheme, resolvedTheme]
   )
 
   const copyEmail = useCallback(async () => {
@@ -193,20 +196,21 @@ export function CommandPalette() {
       }
     }
     setCopiedEmail(true)
-    setTimeout(() => setCopiedEmail(false), 2000)
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = setTimeout(() => setCopiedEmail(false), 2000)
   }, [executeCliCommand])
 
   const commands = useMemo(
     () =>
       buildCommands({
         router,
-        theme,
+        theme: resolvedTheme,
         setTheme,
         setIsOpen,
         copiedEmail,
         copyEmail
       }),
-    [router, theme, setTheme, setIsOpen, copiedEmail, copyEmail]
+    [router, resolvedTheme, setTheme, setIsOpen, copiedEmail, copyEmail]
   )
 
   const filteredCommands = useMemo(() => {
@@ -239,11 +243,9 @@ export function CommandPalette() {
       const CLI_KEYWORDS = ['help', 'cat', 'skills', 'status', 'ping', 'projects', 'contact', 'clear', 'theme', 'cat about.txt', 'about']
       const isExactCliCommand = CLI_KEYWORDS.includes(trimmed)
 
-      // Run the CLI only when the query exactly names a CLI command, or when
-      // nothing matched (the empty state invites "Enter to run as CLI").
-      // Otherwise the arrow-key selection wins, so typing "contact page" and
-      // pressing Enter runs the highlighted Contact command instead of the CLI.
-      if (isExactCliCommand || filteredCommands.length === 0) {
+      // Run the CLI when the query exactly names a CLI command (and the user
+      // hasn't moved arrow selection onto another item) or when nothing matched.
+      if ((isExactCliCommand && selectedIndex === 0) || filteredCommands.length === 0) {
         executeCliCommand(query)
       } else if (filteredCommands[selectedIndex]) {
         filteredCommands[selectedIndex].action()
@@ -265,6 +267,9 @@ export function CommandPalette() {
 
           {/* Modal Container */}
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command Palette"
             suppressHydrationWarning
             className="fixed inset-x-3 top-[10%] sm:top-[15%] z-[100] sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2 max-h-[80dvh] flex flex-col"
           >

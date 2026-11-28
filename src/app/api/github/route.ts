@@ -50,9 +50,10 @@ export async function GET() {
     }
 
     const reposData = await reposResponse.json()
-    
+    const items = Array.isArray(reposData?.items) ? reposData.items : []
+
     // Filter out archived and disabled repos, sort by stars
-    const filteredRepos = reposData.items
+    const filteredRepos = items
       .filter((repo: any) => !repo.archived && !repo.disabled && !repo.private)
       .sort((a: any, b: any) => b.stargazers_count - a.stargazers_count)
 

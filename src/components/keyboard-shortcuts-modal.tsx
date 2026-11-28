@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { Keyboard } from 'lucide-react'
+import { Keyboard, X } from 'lucide-react'
 import { Button } from './ui/button'
 import {
   Card,
@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from './ui/card'
+import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
 
 interface Shortcut {
   keys: string[]
@@ -18,10 +19,12 @@ interface Shortcut {
 
 const shortcuts: Shortcut[] = [
   { keys: ['g', 'h'], description: 'Go to Home' },
+  { keys: ['g', 'a'], description: 'Go to Architecture Lab' },
   { keys: ['g', 'p'], description: 'Go to Projects' },
   { keys: ['g', 'c'], description: 'Go to Career' },
   { keys: ['g', 't'], description: 'Go to Contact' },
   { keys: ['/'], description: 'Focus search (on projects page)' },
+  { keys: ['Ctrl', 'K'], description: 'Toggle Command Palette & CLI' },
   { keys: ['Ctrl', 'I'], description: 'Toggle AI agent' },
   { keys: ['?'], description: 'Show keyboard shortcuts' },
 ]
@@ -35,6 +38,8 @@ export function KeyboardShortcutsModal({
   isOpen,
   onOpenChange,
 }: KeyboardShortcutsModalProps) {
+  useBodyScrollLock(isOpen)
+
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -56,7 +61,12 @@ export function KeyboardShortcutsModal({
         className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm"
       />
 
-      <div className="pointer-events-none fixed inset-x-4 top-1/2 z-[100] max-h-[85vh] -translate-y-1/2 transform sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Keyboard Shortcuts"
+        className="pointer-events-none fixed inset-x-4 top-1/2 z-[100] max-h-[85vh] -translate-y-1/2 transform sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2"
+      >
         <Card className="pointer-events-auto max-h-[85vh] overflow-y-auto">
           <CardHeader>
             <div className="flex items-start justify-between gap-2">
@@ -75,7 +85,7 @@ export function KeyboardShortcutsModal({
                 onClick={() => onOpenChange(false)}
                 aria-label="Close"
               >
-                <span className="text-xl">×</span>
+                <X className="size-4" />
               </Button>
             </div>
           </CardHeader>

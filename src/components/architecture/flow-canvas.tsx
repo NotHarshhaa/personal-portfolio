@@ -169,14 +169,47 @@ export function FlowCanvas({
 
               const isHighlighted = isTraceActiveEdge || isConnectedToSelected || isConnectedToHovered
 
-              // Smooth cubic Bezier path
-              const dx = target.cx - source.cx
-              const controlX1 = source.cx + dx * 0.5
-              const controlY1 = source.cy
-              const controlX2 = target.cx - dx * 0.5
-              const controlY2 = target.cy
+              const halfW = 77
+              const halfH = 35
+              const isVertical = Math.abs(target.cx - source.cx) < 40
 
-              const pathData = `M ${source.cx + 70} ${source.cy} C ${controlX1} ${controlY1}, ${controlX2} ${controlY2}, ${target.cx - 70} ${target.cy}`
+              let startX: number
+              let startY: number
+              let endX: number
+              let endY: number
+              let controlX1: number
+              let controlY1: number
+              let controlX2: number
+              let controlY2: number
+
+              if (isVertical) {
+                const goingDown = target.cy >= source.cy
+                startX = source.cx
+                startY = goingDown ? source.cy + halfH : source.cy - halfH
+                endX = target.cx
+                endY = goingDown ? target.cy - halfH : target.cy + halfH
+                const dy = endY - startY
+                controlX1 = startX
+                controlY1 = startY + dy * 0.5
+                controlX2 = endX
+                controlY2 = endY - dy * 0.5
+              } else {
+                const goingRight = target.cx >= source.cx
+                startX = goingRight ? source.cx + halfW : source.cx - halfW
+                startY = source.cy
+                endX = goingRight ? target.cx - halfW : target.cx + halfW
+                endY = target.cy
+                const dx = endX - startX
+                controlX1 = startX + dx * 0.5
+                controlY1 = startY
+                controlX2 = endX - dx * 0.5
+                controlY2 = endY
+              }
+
+              const pathData = `M ${startX} ${startY} C ${controlX1} ${controlY1}, ${controlX2} ${controlY2}, ${endX} ${endY}`
+              const midX = (startX + endX) / 2
+              const midY = isVertical ? (startY + endY) / 2 : (startY + endY) / 2 - 8
+              const badgeWidth = edge.label ? Math.max(64, edge.label.length * 6 + 16) : 72
 
               return (
                 <g key={`edge-${idx}`} className="transition-all duration-300">
@@ -221,21 +254,17 @@ export function FlowCanvas({
 
                   {/* Protocol Badge on Edge */}
                   {edge.label && (
-                    <g
-                      transform={`translate(${(source.cx + target.cx) / 2}, ${
-                        (source.cy + target.cy) / 2 - 8
-                      })`}
-                    >
+                    <g transform={`translate(${midX}, ${midY})`}>
                       <rect
-                        x="-36"
+                        x={-badgeWidth / 2}
                         y="-9"
-                        width="72"
+                        width={badgeWidth}
                         height="18"
-                        fill="currentColor"
+                        strokeWidth="1"
                         className={`transition-colors ${
                           isTraceActiveEdge
-                            ? 'text-emerald-950/80 stroke-emerald-500/60 stroke-1'
-                            : 'text-background border border-border'
+                            ? 'fill-emerald-950/90 stroke-emerald-500/60'
+                            : 'fill-background stroke-border'
                         }`}
                         rx="2"
                       />

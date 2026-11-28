@@ -83,7 +83,15 @@ export async function POST(request: Request) {
       )
     }
 
-    const { firstName, lastName = '', email, message } = validationResult.data
+    const { firstName, lastName = '', email, message, honeypot } = validationResult.data
+
+    // Reject bots that populate the hidden honeypot field
+    if (honeypot && honeypot.trim().length > 0) {
+      return NextResponse.json(
+        { message: 'Spam detected.' },
+        { status: 400 }
+      )
+    }
 
     // Check if API key is available
     if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 'dummy-key-for-build') {
@@ -99,6 +107,7 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from: 'Harshhaa Portfolio <noreply@harshhaareddy.com>',
       to: 'harshhaa03@gmail.com',
+      replyTo: email,
       subject: `New message from ${fullName}`,
       react: ContactEmailTemplate({
         firstName,

@@ -43,7 +43,7 @@ client.transition_model_version_stage(
 
 print(f"==> Model {model_name} v{latest_version} successfully deployed to Production stage.")`
       },
-      x: 10,
+      x: 9,
       y: 50
     },
     {
@@ -86,7 +86,7 @@ jobs:
         run: |
           cosign sign-blob --key env://COSIGN_KEY model_weights.bin > checksum.sig`
       },
-      x: 32,
+      x: 29,
       y: 50
     },
     {
@@ -133,7 +133,7 @@ spec:
     consolidationPolicy: WhenUnderutilized
     expireAfter: 720h`
       },
-      x: 55,
+      x: 50,
       y: 50
     },
     {
@@ -193,7 +193,7 @@ spec:
             - containerPort: 8000
               name: http`
       },
-      x: 78,
+      x: 71,
       y: 24
     },
     {
@@ -230,7 +230,7 @@ def query_semantic_cache(query_vector: list[float], threshold: float = 0.96):
         return results[0].payload["generated_response"]
     return None`
       },
-      x: 78,
+      x: 71,
       y: 76
     },
     {
@@ -274,7 +274,7 @@ spec:
           annotations:
             summary: "P99 Time to First Token exceeded 350ms"`
       },
-      x: 95,
+      x: 91,
       y: 50
     }
   ],

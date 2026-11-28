@@ -28,7 +28,7 @@ export function ProjectCard({
           return (
             <HoverMark
               as="li"
-              key={project.title}
+              key={`${project.title}-${project.link.github ?? index}`}
               label={label}
               disabled={!href}
               className={
@@ -44,7 +44,7 @@ export function ProjectCard({
                       <a
                         href={href}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-base font-medium"
                       >
                         {project.title}
@@ -84,7 +84,7 @@ export function ProjectCard({
                       <a
                         href={project.link.preview}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         <LinkIcon className="size-3.5" />
                         Demo
@@ -96,7 +96,7 @@ export function ProjectCard({
                       <a
                         href={project.link.github}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         <GitHubIcon className="size-3.5" />
                         Code

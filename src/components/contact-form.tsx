@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Send, Loader2 } from 'lucide-react'
 import { getFormSchema, type FormValues } from '@/lib/validation'
@@ -23,15 +23,15 @@ export function ContactForm() {
     Partial<Record<keyof FormValues, string>>
   >({})
 
-  const schema = getFormSchema()
+  const schema = useMemo(() => getFormSchema(), [])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target
-    setForm({ ...form, [name]: value })
+    setForm((prev) => ({ ...prev, [name]: value }))
     if (errors[name as keyof FormValues]) {
-      setErrors({ ...errors, [name]: undefined })
+      setErrors((prev) => ({ ...prev, [name]: undefined }))
     }
   }
 
@@ -67,10 +67,11 @@ export function ContactForm() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          firstName: form.firstName,
-          lastName: form.lastName,
-          email: form.email,
-          message: form.message
+          firstName: result.data.firstName,
+          lastName: result.data.lastName ?? '',
+          email: result.data.email,
+          message: result.data.message,
+          honeypot: form.honeypot
         })
       })
 
@@ -138,7 +139,18 @@ export function ContactForm() {
             value={form.lastName}
             onChange={handleChange}
             placeholder="Your last name"
+            aria-invalid={!!errors.lastName}
+            aria-describedby={errors.lastName ? 'lastName-error' : undefined}
           />
+          {errors.lastName && (
+            <p
+              id="lastName-error"
+              className="text-sm text-destructive"
+              role="alert"
+            >
+              {errors.lastName}
+            </p>
+          )}
         </div>
       </div>
 
@@ -164,14 +176,20 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="message">
-          Message <span className="text-destructive">*</span>
-        </Label>
+        <div className="flex items-center justify-between gap-2">
+          <Label htmlFor="message">
+            Message <span className="text-destructive">*</span>
+          </Label>
+          <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+            {form.message.length}/500
+          </span>
+        </div>
         <Textarea
           id="message"
           name="message"
           value={form.message}
           onChange={handleChange}
+          maxLength={500}
           placeholder="Enter your message here..."
           rows={4}
           aria-invalid={!!errors.message}

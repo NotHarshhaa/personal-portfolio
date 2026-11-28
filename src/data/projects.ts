@@ -212,7 +212,7 @@ export const FEATURED_PROJECTS = [
 
 export const PROJECTS = [
   {
-    title: ' Real-Time DevOps Projects Hub',
+    title: 'Real-Time DevOps Projects Hub',
     tags: [TAGS.AWS, TAGS.TERRAFORM, TAGS.DOCKER, TAGS.KUBERNETES, TAGS.LINUX, TAGS.AZURE, TAGS.JENKINS, TAGS.DEVOPS],
     description: 'A dedicated website featuring real-time DevOps & Cloud projects, from beginner to production-level. Perfect to learn by doing whether its CICD, Kubernetes, Terraform, or monitoring tools, it’s all here!',
     link: {

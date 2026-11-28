@@ -6,24 +6,72 @@ export function ContactEmailTemplate({
   email,
   message
 }: ContactEmailTemplateProps) {
+  const fullName = [firstName, lastName].filter(Boolean).join(' ')
+
   return (
-    <div className='bg-white dark:bg-neutral-900 rounded-lg shadow-lg overflow-hidden'>
-      <header className='bg-neutral-100 dark:bg-neutral-800 px-6 py-4 flex items-center justify-between'>
-        <div className='flex items-center gap-2'>
-          <span className='text-lg font-semibold'>
-            Portfolio | HARSHHAA
-          </span>
+    <div
+      style={{
+        fontFamily:
+          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        backgroundColor: '#f8fafc',
+        padding: '24px',
+        color: '#0f172a'
+      }}
+    >
+      <div
+        style={{
+          maxWidth: '600px',
+          margin: '0 auto',
+          backgroundColor: '#ffffff',
+          border: '1px solid #e2e8f0',
+          overflow: 'hidden'
+        }}
+      >
+        <div
+          style={{
+            backgroundColor: '#0f172a',
+            color: '#f8fafc',
+            padding: '16px 24px',
+            fontSize: '14px',
+            fontWeight: 600,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase'
+          }}
+        >
+          Portfolio | HARSHHAA
         </div>
-      </header>
-      <div className='p-6 space-y-4'>
-        <div className='flex items-center gap-4'>
-          <p className='text-lg font-medium'>
-            {firstName} {lastName}
+        <div style={{ padding: '24px' }}>
+          <p
+            style={{
+              margin: '0 0 4px 0',
+              fontSize: '18px',
+              fontWeight: 600,
+              color: '#0f172a'
+            }}
+          >
+            {fullName}
           </p>
-          <p className='text-neutral-500 dark:text-neutral-400'>{email}</p>
-        </div>
-        <div className='text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap'>
-          {message}
+          <p
+            style={{
+              margin: '0 0 20px 0',
+              fontSize: '14px',
+              color: '#475569'
+            }}
+          >
+            {email}
+          </p>
+          <div
+            style={{
+              borderTop: '1px solid #e2e8f0',
+              paddingTop: '16px',
+              fontSize: '15px',
+              lineHeight: 1.6,
+              color: '#1e293b',
+              whiteSpace: 'pre-wrap'
+            }}
+          >
+            {message}
+          </div>
         </div>
       </div>
     </div>

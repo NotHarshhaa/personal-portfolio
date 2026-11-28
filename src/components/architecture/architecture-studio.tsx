@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
+import { useSearchParams } from 'next/navigation'
 import {
   ARCHITECTURES,
   type ArchitectureSystem,
@@ -9,21 +10,12 @@ import {
 } from '@/data/architectures'
 import { Frame, FrameHeader, FrameBody, CornerBadge, CornerHeading, Corners } from '@/components/frame'
 import {
-  Layers,
-  Play,
-  Pause,
-  SkipForward,
-  SkipBack,
   Download,
   Share2,
   Check,
   Code,
   Activity,
-  Zap,
-  Terminal,
-  FileCode,
-  ExternalLink,
-  RotateCcw
+  Zap
 } from 'lucide-react'
 import { FlowCanvas } from './flow-canvas'
 import { NodeInspector } from './node-inspector'
@@ -39,8 +31,23 @@ interface TelemetryPacket {
 }
 
 export function ArchitectureStudio() {
-  const [selectedArchId, setSelectedArchId] = useState<string>('gitops-k8s')
-  const [selectedNodeId, setSelectedNodeId] = useState<string>('backstage')
+  const searchParams = useSearchParams()
+
+  const initialSystem = useMemo(() => {
+    const paramSystem = searchParams.get('system')
+    return ARCHITECTURES.find((a) => a.id === paramSystem) ?? ARCHITECTURES[0]!
+  }, [searchParams])
+
+  const initialNodeId = useMemo(() => {
+    const paramNode = searchParams.get('node')
+    if (paramNode && initialSystem.nodes.some((n) => n.id === paramNode)) {
+      return paramNode
+    }
+    return initialSystem.nodes[0]?.id ?? 'backstage'
+  }, [initialSystem, searchParams])
+
+  const [selectedArchId, setSelectedArchId] = useState<string>(initialSystem.id)
+  const [selectedNodeId, setSelectedNodeId] = useState<string>(initialNodeId)
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null)
   const [simulateFlow, setSimulateFlow] = useState<boolean>(true)
 
@@ -140,6 +147,8 @@ export function ArchitectureStudio() {
     const edges = activeArch.edges
     if (!edges.length) return
 
+    setIsTraceMode(false)
+    setIsAutoPlayingTrace(false)
     setIsTrafficSimulating(true)
 
     let step = 0

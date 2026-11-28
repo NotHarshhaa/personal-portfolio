@@ -1,7 +1,5 @@
 import { GitHubIcon } from '@/components/icons/github'
 import { GitHubActionsIcon } from '@/components/icons/tags/githubActions'
-import { ZomatoIcon } from '@/components/icons/tags/zomato'
-import { UberIcon } from '@/components/icons/tags/uber'
 import { PrometheusIcon } from '@/components/icons/tags/prometheus'
 import { AWSEKSIcon } from '@/components/icons/tags/awsEKS'
 import { LinuxIcon } from '@/components/icons/tags/linux'
@@ -38,14 +36,6 @@ interface GitHubRepo {
   fork: boolean
 }
 
-interface GitHubRepoResponse {
-  items: GitHubRepo[]
-  total_count: number
-}
-
-const GITHUB_USERNAME = 'NotHarshhaa'
-const GITHUB_API_BASE = 'https://api.github.com'
-
 // Cache for repositories to avoid repeated API calls
 let repoCache: GitHubRepo[] | null = null
 let cacheTimestamp = 0
@@ -68,12 +58,15 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
     }
 
     const data = await response.json()
-    
+    const repositories = Array.isArray(data?.repositories)
+      ? (data.repositories as GitHubRepo[])
+      : []
+
     // Update cache
-    repoCache = data.repositories
+    repoCache = repositories
     cacheTimestamp = now
 
-    return data.repositories
+    return repositories
   } catch (error) {
     console.error('Error fetching GitHub repositories:', error)
     // Return cached data if available, otherwise empty array
@@ -170,15 +163,24 @@ export async function getAllProjects() {
   try {
     // Fetch GitHub repositories
     const githubRepos = await fetchGitHubRepos()
-    
+
     // Map to project format
     const githubProjects = githubRepos.map(mapGitHubToProject)
-    
-    // Get existing manual projects
+    const githubUrls = new Set(
+      githubProjects
+        .map((p) => p.link.github?.toLowerCase().replace(/\/+$/, ''))
+        .filter(Boolean)
+    )
+
+    // Get existing manual projects, excluding any already represented by a GitHub repo
     const { PROJECTS } = await import('@/data')
-    
+    const uniqueManualProjects = PROJECTS.filter((p) => {
+      const normalized = p.link.github?.toLowerCase().replace(/\/+$/, '')
+      return !normalized || !githubUrls.has(normalized)
+    })
+
     // Combine both, with GitHub repos first
-    return [...githubProjects, ...PROJECTS]
+    return [...githubProjects, ...uniqueManualProjects]
   } catch (error) {
     console.error('Error getting all projects:', error)
     // Fallback to manual projects only

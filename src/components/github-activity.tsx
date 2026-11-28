@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
 import { format } from 'date-fns'
-import { animate } from 'framer-motion'
+import { animate, useReducedMotion } from 'framer-motion'
 import {
   ContributionGraph,
   ContributionGraphBlock,
@@ -38,6 +38,10 @@ function computeStats(activities: Activity[]) {
   const todayKey = format(new Date(), 'yyyy-MM-dd')
   let end = sorted.length - 1
   while (end >= 0 && sorted[end]!.date > todayKey) end--
+  // If today has 0 commits so far, keep the active streak ending yesterday alive
+  if (end >= 0 && sorted[end]!.date === todayKey && sorted[end]!.count === 0) {
+    end--
+  }
   const currentStreakDates: string[] = []
   for (let i = end; i >= 0; i--) {
     if ((sorted[i]?.count ?? 0) > 0) {
@@ -87,17 +91,21 @@ const AnimatedStatNumber = memo(function AnimatedStatNumber({
 }: {
   value: number
 }) {
+  const reduceMotion = useReducedMotion()
   const [displayValue, setDisplayValue] = useState(0)
 
   useEffect(() => {
-    if (value === 0) return
+    if (value === 0 || reduceMotion) {
+      setDisplayValue(value)
+      return
+    }
     const controls = animate(0, value, {
       duration: 0.9,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: latest => setDisplayValue(Math.round(latest)),
     })
     return () => controls.stop()
-  }, [value])
+  }, [value, reduceMotion])
 
   return (
     <span className="tabular-nums">{displayValue.toLocaleString('en')}</span>
@@ -125,8 +133,11 @@ const StatCell = memo(function StatCell({
 }) {
   return (
     <div
+      tabIndex={0}
       onMouseEnter={() => onHighlightChange?.(highlightKey)}
       onMouseLeave={() => onHighlightChange?.(null)}
+      onFocus={() => onHighlightChange?.(highlightKey)}
+      onBlur={() => onHighlightChange?.(null)}
       className={cn(
         'group relative flex flex-col justify-between gap-3 bg-background p-3.5 select-none transition-colors duration-150 cursor-pointer overflow-hidden',
         isActive ? 'bg-muted/40' : 'hover:bg-muted/20'

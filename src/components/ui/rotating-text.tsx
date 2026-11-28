@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 type RotatingTextProps = {
@@ -19,15 +20,19 @@ export function RotatingText({
   align = 'left',
   className
 }: RotatingTextProps) {
+  const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
+    if (texts.length <= 1 || reduceMotion) return
     const id = setInterval(
       () => setIndex((prev) => (prev + 1) % texts.length),
       interval
     )
     return () => clearInterval(id)
-  }, [texts.length, interval])
+  }, [texts.length, interval, reduceMotion])
+
+  if (texts.length === 0) return null
 
   const alignClass = {
     left: 'justify-start text-left',
@@ -38,7 +43,7 @@ export function RotatingText({
   return (
     <div
       className={cn(
-        'relative h-8 w-full overflow-hidden text-sm font-medium',
+        'relative h-8 w-full min-w-0 overflow-hidden text-xs font-medium sm:text-sm',
         alignClass,
         className
       )}
@@ -50,9 +55,9 @@ export function RotatingText({
         {texts.map((text, i) => (
           <div
             key={i}
-            className={cn('flex h-8 items-center whitespace-nowrap', alignClass)}
+            className={cn('flex h-8 min-w-0 items-center', alignClass)}
           >
-            {text}
+            <span className="truncate">{text}</span>
           </div>
         ))}
       </div>

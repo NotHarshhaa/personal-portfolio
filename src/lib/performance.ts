@@ -2,49 +2,62 @@
 export const performanceUtils = {
   // Track Core Web Vitals
   trackWebVitals: () => {
-    if (typeof window !== 'undefined') {
-      // Track Largest Contentful Paint (LCP)
-      new PerformanceObserver((entryList) => {
-        for (const entry of entryList.getEntries()) {
-          console.log('LCP:', entry.startTime)
-          // Send to analytics service
-        }
-      }).observe({ entryTypes: ['largest-contentful-paint'] })
-
-      // Track First Input Delay (FID)
-      new PerformanceObserver((entryList) => {
-        for (const entry of entryList.getEntries()) {
-          const fidEntry = entry as PerformanceEventTiming
-          console.log('FID:', fidEntry.processingStart - fidEntry.startTime)
-          // Send to analytics service
-        }
-      }).observe({ entryTypes: ['first-input'] })
-
-      // Track Cumulative Layout Shift (CLS)
-      new PerformanceObserver((entryList) => {
-        let clsValue = 0
-        for (const entry of entryList.getEntries()) {
-          const clsEntry = entry as PerformanceEntry & { value: number; hadRecentInput: boolean }
-          if (!clsEntry.hadRecentInput) {
-            clsValue += clsEntry.value
-          }
-        }
-        console.log('CLS:', clsValue)
-        // Send to analytics service
-      }).observe({ entryTypes: ['layout-shift'] })
+    if (typeof window === 'undefined' || typeof PerformanceObserver === 'undefined') {
+      return
     }
+
+    const safeObserve = (
+      entryTypes: string[],
+      callback: (entries: PerformanceEntryList) => void
+    ) => {
+      try {
+        new PerformanceObserver((entryList) => {
+          callback(entryList.getEntries())
+        }).observe({ entryTypes })
+      } catch {
+        // Entry type unsupported in current browser
+      }
+    }
+
+    safeObserve(['largest-contentful-paint'], (entries) => {
+      for (const entry of entries) {
+        console.log('LCP:', entry.startTime)
+      }
+    })
+
+    safeObserve(['first-input'], (entries) => {
+      for (const entry of entries) {
+        const fidEntry = entry as PerformanceEventTiming
+        console.log('FID:', fidEntry.processingStart - fidEntry.startTime)
+      }
+    })
+
+    safeObserve(['layout-shift'], (entries) => {
+      let clsValue = 0
+      for (const entry of entries) {
+        const clsEntry = entry as PerformanceEntry & {
+          value: number
+          hadRecentInput: boolean
+        }
+        if (!clsEntry.hadRecentInput) {
+          clsValue += clsEntry.value
+        }
+      }
+      console.log('CLS:', clsValue)
+    })
   },
 
   // Track page load time
   trackPageLoad: () => {
-    if (typeof window !== 'undefined') {
-      window.addEventListener('load', () => {
-        const navigation = window.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
-        const loadTime = navigation.loadEventEnd - navigation.loadEventStart
-        console.log('Page Load Time:', loadTime)
-        // Send to analytics service
-      })
-    }
+    if (typeof window === 'undefined') return
+    window.addEventListener('load', () => {
+      const navigation = window.performance.getEntriesByType(
+        'navigation'
+      )[0] as PerformanceNavigationTiming | undefined
+      if (!navigation) return
+      const loadTime = navigation.loadEventEnd - navigation.loadEventStart
+      console.log('Page Load Time:', loadTime)
+    })
   },
 
   // Track component render time
@@ -54,13 +67,6 @@ export const performanceUtils = {
       const end = window.performance.now()
       const duration = end - start
       console.log(`${componentName} render time:`, duration)
-      // Send to analytics service
     }
   }
-}
-
-// Initialize performance tracking
-if (typeof window !== 'undefined') {
-  performanceUtils.trackWebVitals()
-  performanceUtils.trackPageLoad()
 }

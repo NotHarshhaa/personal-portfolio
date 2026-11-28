@@ -16,6 +16,7 @@ import { useTheme } from 'next-themes'
 import { HoverMark } from './hover-mark'
 import { CornerBadge } from './frame'
 import { TelemetryWidget } from './telemetry-widget'
+import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
 
 function Corners() {
   return (
@@ -74,13 +75,7 @@ export function Header() {
     setMobileMenuOpen(false)
   }, [])
 
-  useEffect(() => {
-    if (mobileMenuOpen) document.body.style.overflow = 'hidden'
-    else document.body.style.overflow = ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [mobileMenuOpen])
+  useBodyScrollLock(mobileMenuOpen)
 
   useEffect(() => {
     setMobileMenuOpen(false)
