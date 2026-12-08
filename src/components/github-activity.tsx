@@ -164,7 +164,7 @@ const StatCell = memo(function StatCell({
       />
 
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
+        <span className="font-mono text-4xs tracking-[0.14em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
           {label}
         </span>
         <Icon
@@ -182,7 +182,7 @@ const StatCell = memo(function StatCell({
           <AnimatedStatNumber value={numericValue} />
         </p>
         {hint && (
-          <p className="mt-0.5 font-mono text-[9px] text-muted-foreground/60 transition-colors group-hover:text-muted-foreground/80">
+          <p className="mt-0.5 font-mono text-4xs text-muted-foreground/60 transition-colors group-hover:text-muted-foreground/80">
             {hint}
           </p>
         )}
@@ -219,7 +219,7 @@ const TelemetryHUD = memo(function TelemetryHUD({
   return (
     <div className="flex min-h-[26px] flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
       {hoveredActivity ? (
-        <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-wider text-foreground">
+        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-foreground">
           <span className="size-2 rounded-full bg-signal" />
           <span className="font-semibold text-signal">
             {hoveredActivity.count}{' '}
@@ -230,18 +230,18 @@ const TelemetryHUD = memo(function TelemetryHUD({
             {format(parseDateClean(hoveredActivity.date), 'EEEE, MMM d, yyyy')}
           </span>
           {hoveredActivity.date === stats.bestDay.date && (
-            <span className="border border-signal/40 bg-signal/15 px-1 py-0.2 text-[9px] font-bold text-signal uppercase tracking-wider">
+            <span className="border border-signal/40 bg-signal/15 px-1 py-0.2 text-4xs font-bold text-signal uppercase tracking-wider">
               ★ Year Peak
             </span>
           )}
           {stats.streakDatesSet.has(hoveredActivity.date) && (
-            <span className="border border-amber-500/40 bg-amber-500/15 px-1 py-0.2 text-[9px] font-bold text-amber-500 uppercase tracking-wider">
+            <span className="border border-amber-500/40 bg-warning/15 px-1 py-0.2 text-4xs font-bold text-warning uppercase tracking-wider">
               🔥 Streak
             </span>
           )}
         </div>
       ) : activeFilterLevel !== null ? (
-        <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-wider text-foreground">
+        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-foreground">
           <span className="size-2 rounded-full bg-signal" />
           <span>
             Filtering Tier {activeFilterLevel} (
@@ -250,13 +250,13 @@ const TelemetryHUD = memo(function TelemetryHUD({
           <button
             type="button"
             onClick={onResetFilter}
-            className="ml-1 cursor-pointer font-bold text-signal underline decoration-dotted underline-offset-2 hover:text-foreground text-[9.5px]"
+            className="ml-1 cursor-pointer font-bold text-signal underline decoration-dotted underline-offset-2 hover:text-foreground text-4xs"
           >
             Reset Filter
           </button>
         </div>
       ) : highlightedType ? (
-        <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-wider text-signal">
+        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-signal">
           <span className="size-2 rounded-full bg-signal" />
           <span className="font-semibold uppercase">
             {highlightedType === 'peak' &&
@@ -274,7 +274,7 @@ const TelemetryHUD = memo(function TelemetryHUD({
           </span>
         </div>
       ) : (
-        <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-muted-foreground uppercase">
           <span className="size-1.5 rounded-full bg-signal/70" />
           <span>
             {stats.total.toLocaleString('en')} contributions in {stats.year} ·
@@ -283,7 +283,7 @@ const TelemetryHUD = memo(function TelemetryHUD({
         </div>
       )}
 
-      <span className="font-mono text-[9px] tracking-widest text-muted-foreground/50 uppercase">
+      <span className="font-mono text-4xs tracking-widest text-muted-foreground/50 uppercase">
         LIVE TELEMETRY
       </span>
     </div>
@@ -344,7 +344,7 @@ const ContributionGraphPanel = memo(function ContributionGraphPanel({
         <ContributionGraphFooter className="px-1 pt-1">
           <ContributionGraphTotalCount>
             {({ totalCount, year }) => (
-              <div className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
+              <div className="font-mono text-3xs tracking-[0.1em] text-muted-foreground uppercase">
                 {totalCount.toLocaleString('en')} contributions in {year} on{' '}
                 <a
                   className="text-foreground underline decoration-current/30 underline-offset-2 transition-colors hover:decoration-current"
@@ -362,7 +362,7 @@ const ContributionGraphPanel = memo(function ContributionGraphPanel({
         </ContributionGraphFooter>
       </ContributionGraph>
 
-      <p className="flex flex-wrap items-center justify-between gap-1 border-t border-border/60 pt-3 font-mono text-[9px] tracking-[0.1em] text-muted-foreground/50 uppercase">
+      <p className="flex flex-wrap items-center justify-between gap-1 border-t border-border/60 pt-3 font-mono text-4xs tracking-[0.1em] text-muted-foreground/50 uppercase">
         <span>synced live from public api · interactive telemetry</span>
         <span className="sm:hidden font-mono text-signal/80 font-medium">
           ↔ scroll sideways
@@ -434,7 +434,7 @@ export function GitHubActivity() {
           href={GITHUB_PROFILE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-1 text-2xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
         >
           @{GITHUB_USERNAME}
           <ArrowUpRight className="size-3" />

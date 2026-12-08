@@ -239,7 +239,7 @@ export function ArchitectureDiagrams() {
               >
                 <Minimize2 className="size-3.5" />
                 <span>Exit Fullscreen</span>
-                <kbd className="text-[10px] text-muted-foreground ml-1">Esc</kbd>
+                <kbd className="text-3xs text-muted-foreground ml-1">Esc</kbd>
               </button>
             </div>
           </div>

@@ -34,7 +34,7 @@ export function CommandList({
       {filteredCommands.length === 0 ? (
         <div className="py-8 text-center font-mono text-xs text-muted-foreground space-y-2">
           <p>No matching actions found for &quot;{query}&quot;</p>
-          <p className="text-[11px]">
+          <p className="text-2xs">
             Press <kbd className="border border-border bg-muted px-1.5 py-0.5">Enter ↵</kbd> to run &quot;{query}&quot; as a CLI command (try <code className="text-foreground">help</code>)
           </p>
         </div>
@@ -73,13 +73,13 @@ export function CommandList({
                   >
                     {item.title}
                   </p>
-                  <p className="text-[11px] text-muted-foreground/70 truncate">
+                  <p className="text-2xs text-muted-foreground/70 truncate">
                     {item.description}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0 font-mono text-[10px]">
+              <div className="flex items-center gap-2 shrink-0 font-mono text-3xs">
                 <span className="hidden sm:inline border border-border/60 px-1.5 py-0.5 text-muted-foreground/60 uppercase">
                   {item.category}
                 </span>

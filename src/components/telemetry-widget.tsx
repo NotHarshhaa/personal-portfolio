@@ -132,16 +132,16 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
   if (!mounted) {
     if (variant === 'header') {
       return (
-        <div className="relative flex items-center gap-1.5 px-2 py-1 text-[11px] font-mono text-muted-foreground">
+        <div className="relative flex items-center gap-1.5 px-2 py-1 text-2xs font-mono text-muted-foreground">
           <Corners size="sm" offset="none" weight="thin" light />
-          <span className="size-1.5 rounded-full bg-emerald-500" />
-          <span className="font-semibold text-emerald-600 dark:text-emerald-400">HEALTHY</span>
+          <span className="size-1.5 rounded-full bg-success" />
+          <span className="font-semibold text-success">HEALTHY</span>
         </div>
       )
     }
     return (
-      <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
-        <span className="size-1.5 rounded-full bg-emerald-500" />
+      <div className="flex items-center gap-2 text-2xs font-mono text-muted-foreground">
+        <span className="size-1.5 rounded-full bg-success" />
         <span>SYSTEMS OPERATIONAL</span>
       </div>
     )
@@ -156,16 +156,16 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
           onClick={() => setIsOpen(true)}
           title="Platform Telemetry & Healthcheck (Click to inspect)"
           aria-label="Inspect Platform Telemetry"
-          className="group relative flex items-center gap-1.5 px-2 py-1 text-[11px] font-mono transition-colors hover:text-foreground active:opacity-80"
+          className="group relative flex items-center gap-1.5 px-2 py-1 text-2xs font-mono transition-colors hover:text-foreground active:opacity-80"
         >
           <Corners size="sm" offset="none" weight="thin" light />
           <span className="relative flex size-1.5 shrink-0">
             {!hasError && (
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
             )}
             <span
               className={`relative inline-flex size-1.5 rounded-full ${
-                hasError ? 'bg-amber-500' : 'bg-emerald-500'
+                hasError ? 'bg-warning' : 'bg-success'
               }`}
             />
           </span>
@@ -173,7 +173,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
             className={`font-semibold tabular-nums ${
               hasError
                 ? 'text-amber-600 dark:text-amber-400'
-                : 'text-emerald-600 dark:text-emerald-400'
+                : 'text-success'
             }`}
           >
             {hasError ? 'DEGRADED' : latency !== null ? `${latency}ms` : 'HEALTHY'}
@@ -185,16 +185,16 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Inspect Platform Telemetry & Healthcheck"
-          className="group relative inline-flex items-center gap-2 border border-border/70 bg-background/80 px-2.5 py-1 text-[11px] font-mono text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground active:bg-muted/40"
+          className="group relative inline-flex items-center gap-2 border border-border/70 bg-background/80 px-2.5 py-1 text-2xs font-mono text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground active:bg-muted/40"
         >
           <Corners size="sm" offset="border" weight="thin" light />
           <span className="relative flex size-2">
             {!hasError && (
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
             )}
             <span
               className={`relative inline-flex size-2 rounded-full ${
-                hasError ? 'bg-amber-500' : 'bg-emerald-500'
+                hasError ? 'bg-warning' : 'bg-success'
               }`}
             />
           </span>
@@ -202,7 +202,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
             {hasError ? 'DEGRADED' : 'OPERATIONAL'}
           </span>
           {latency !== null && (
-            <span className="hidden xs:inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 tabular-nums">
+            <span className="hidden xs:inline-flex items-center gap-1 text-success tabular-nums">
               • {latency}ms
             </span>
           )}
@@ -210,7 +210,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
           <span className="hidden sm:inline-block text-muted-foreground/80 uppercase">
             {telemetry?.region || 'BOM1'}
           </span>
-          <span className="text-[10px] text-muted-foreground/70 underline underline-offset-2 group-hover:text-foreground">
+          <span className="text-3xs text-muted-foreground/70 underline underline-offset-2 group-hover:text-foreground">
             [INSPECT]
           </span>
         </button>
@@ -237,11 +237,11 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
               {/* Header */}
               <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2 min-w-0">
-                  <CornerBadge size="sm" className="truncate text-[10px] sm:text-xs">
+                  <CornerBadge size="sm" className="truncate text-3xs sm:text-xs">
                     <span className="hidden xs:inline">PLATFORM </span>TELEMETRY
                   </CornerBadge>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-600 dark:text-emerald-400 tabular-nums">
-                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                  <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-3xs text-success tabular-nums">
+                    <span className="size-1.5 rounded-full bg-success" />
                     LIVE
                   </span>
                 </div>
@@ -276,9 +276,9 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                   <div className="flex items-center gap-3">
                     <div className="flex size-9 shrink-0 items-center justify-center border border-border bg-background">
                       {hasError ? (
-                        <AlertTriangle className="size-5 text-amber-500" />
+                        <AlertTriangle className="size-5 text-warning" />
                       ) : (
-                        <ShieldCheck className="size-5 text-emerald-500" />
+                        <ShieldCheck className="size-5 text-success" />
                       )}
                     </div>
                     <div>
@@ -301,7 +301,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                         {telemetry ? `${Math.floor(telemetry.uptimeSeconds / 60)}m` : '99.98%'}
                       </span>
                     </div>
-                    <div className="text-[10px] text-muted-foreground/60">
+                    <div className="text-3xs text-muted-foreground/60">
                       {telemetry ? 'Process Uptime' : 'SLA Verified'}
                     </div>
                   </div>
@@ -310,7 +310,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                 {/* 4 Stat Cards */}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   <div className="border border-border/80 bg-background p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+                    <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                       <Wifi className="size-3 text-foreground/70" />
                       <span>Roundtrip Ping</span>
                     </div>
@@ -318,45 +318,45 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                       className={`mt-1 font-mono text-lg font-bold tabular-nums ${
                         hasError
                           ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-success'
                       }`}
                     >
                       {hasError ? 'Timeout' : latency !== null ? `${latency}ms` : 'Checking...'}
                     </p>
-                    <p className="text-[10px] text-muted-foreground/70">Client to Edge</p>
+                    <p className="text-3xs text-muted-foreground/70">Client to Edge</p>
                   </div>
 
                   <div className="border border-border/80 bg-background p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+                    <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                       <Server className="size-3 text-foreground/70" />
                       <span>Edge Region</span>
                     </div>
                     <p className="mt-1 font-mono text-lg font-bold text-foreground">
                       {telemetry?.region || 'BOM1'}
                     </p>
-                    <p className="text-[10px] text-muted-foreground/70">Routing Node</p>
+                    <p className="text-3xs text-muted-foreground/70">Routing Node</p>
                   </div>
 
                   <div className="border border-border/80 bg-background p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+                    <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                       <Cpu className="size-3 text-foreground/70" />
                       <span>Cluster Replicas</span>
                     </div>
                     <p className="mt-1 font-mono text-lg font-bold tabular-nums text-foreground">
                       {telemetry?.cluster?.readyNodes || 3}/{telemetry?.cluster?.nodes || 3}
                     </p>
-                    <p className="text-[10px] text-muted-foreground/70">Nodes Ready</p>
+                    <p className="text-3xs text-muted-foreground/70">Nodes Ready</p>
                   </div>
 
                   <div className="border border-border/80 bg-background p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+                    <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                       <Activity className="size-3 text-foreground/70" />
                       <span>Runtime</span>
                     </div>
                     <p className="mt-1 font-mono text-sm font-bold text-foreground truncate">
                       {telemetry?.runtime || 'Next.js 16'}
                     </p>
-                    <p className="text-[10px] text-muted-foreground/70">Turbopack Engine</p>
+                    <p className="text-3xs text-muted-foreground/70">Turbopack Engine</p>
                   </div>
                 </div>
 
@@ -377,14 +377,14 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                         className="flex items-center justify-between p-2.5 sm:px-4 sm:py-2.5 hover:bg-muted/10 transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="size-2 rounded-full bg-emerald-500 shrink-0" />
+                          <span className="size-2 rounded-full bg-success shrink-0" />
                           <span className="font-medium text-foreground truncate">{srv.name}</span>
                         </div>
-                        <div className="flex items-center gap-3 shrink-0 font-mono text-[11px]">
+                        <div className="flex items-center gap-3 shrink-0 font-mono text-2xs">
                           <span className="hidden sm:inline text-muted-foreground/70">
                             {srv.protocol || srv.version || srv.engine || srv.rateLimit || 'OK'}
                           </span>
-                          <span className="border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-emerald-600 dark:text-emerald-400">
+                          <span className="border border-success/30 bg-success/10 px-2 py-0.5 text-3xs font-semibold tracking-wider uppercase text-success">
                             {srv.status}
                           </span>
                         </div>
@@ -394,7 +394,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
                 </div>
 
                 {/* SRE Telemetry Footer Notes */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-border/60 pt-3 text-[10px] font-mono text-muted-foreground/70">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-border/60 pt-3 text-3xs font-mono text-muted-foreground/70">
                   <span>SSL: TLS 1.3 Strict HTTPS • HSTS Active</span>
                   <span>Polled live from <code className="text-foreground">/api/health</code></span>
                 </div>

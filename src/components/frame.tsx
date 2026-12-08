@@ -165,7 +165,7 @@ export function CornerBadge({
   return (
     <Comp
       className={cn(
-        'relative inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] font-semibold tracking-[0.18em] text-foreground uppercase',
+        'relative inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 text-2xs font-semibold tracking-[0.18em] text-foreground uppercase',
         className
       )}
       {...props}

@@ -54,7 +54,7 @@ export function NodeInspector({
             <CornerBadge size="sm">
               COMPONENT: {activeNode.label.toUpperCase()}
             </CornerBadge>
-            <span className="font-mono text-[10px] text-muted-foreground uppercase">
+            <span className="font-mono text-3xs text-muted-foreground uppercase">
               {activeNode.category} Layer
             </span>
           </div>
@@ -130,11 +130,11 @@ export function NodeInspector({
         <div className="space-y-4">
           {/* Tech Stack Badges */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] font-mono text-muted-foreground uppercase mr-1">Stack:</span>
+            <span className="text-3xs font-mono text-muted-foreground uppercase mr-1">Stack:</span>
             {activeNode.tech.map((t) => (
               <span
                 key={t}
-                className="border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-mono text-foreground font-medium"
+                className="border border-border bg-muted/30 px-2 py-0.5 text-3xs font-mono text-foreground font-medium"
               >
                 {t}
               </span>
@@ -144,7 +144,7 @@ export function NodeInspector({
           {/* 4 Technical Architecture Specs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
             <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+              <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Layers className="size-3 text-foreground/70" />
                 <span>Architecture Layer</span>
               </div>
@@ -154,7 +154,7 @@ export function NodeInspector({
             </div>
 
             <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+              <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Cpu className="size-3 text-foreground/70" />
                 <span>Scaling & Runtime</span>
               </div>
@@ -164,7 +164,7 @@ export function NodeInspector({
             </div>
 
             <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+              <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Shield className="size-3 text-foreground/70" />
                 <span>Security & Access</span>
               </div>
@@ -174,7 +174,7 @@ export function NodeInspector({
             </div>
 
             <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground uppercase">
+              <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Activity className="size-3 text-foreground/70" />
                 <span>SRE Observability</span>
               </div>
@@ -189,12 +189,12 @@ export function NodeInspector({
             <div className="border-t border-border/60 pt-3 flex flex-wrap items-center gap-4 text-xs font-mono">
               {upstreamNodes.length > 0 && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-muted-foreground text-[11px]">Inputs from:</span>
+                  <span className="text-muted-foreground text-2xs">Inputs from:</span>
                   {upstreamNodes.map((un) => (
                     <button
                       key={un.id}
                       onClick={() => onSelectNode(un.id)}
-                      className="border border-border bg-background px-2 py-0.5 text-[11px] text-foreground hover:border-foreground transition-colors"
+                      className="border border-border bg-background px-2 py-0.5 text-2xs text-foreground hover:border-foreground transition-colors"
                     >
                       ← {un.label}
                     </button>
@@ -204,12 +204,12 @@ export function NodeInspector({
 
               {downstreamNodes.length > 0 && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-muted-foreground text-[11px]">Outputs to:</span>
+                  <span className="text-muted-foreground text-2xs">Outputs to:</span>
                   {downstreamNodes.map((dn) => (
                     <button
                       key={dn.id}
                       onClick={() => onSelectNode(dn.id)}
-                      className="border border-border bg-background px-2 py-0.5 text-[11px] text-foreground hover:border-foreground transition-colors"
+                      className="border border-border bg-background px-2 py-0.5 text-2xs text-foreground hover:border-foreground transition-colors"
                     >
                       {dn.label} →
                     </button>
@@ -233,7 +233,7 @@ export function NodeInspector({
                   <span className="font-semibold text-zinc-200 text-xs">
                     {activeNode.codeSnippet.filename}
                   </span>
-                  <span className="text-[10px] text-zinc-400 uppercase tracking-wider bg-zinc-800 px-1.5 py-0.5 border border-zinc-700/60 font-mono">
+                  <span className="text-3xs text-zinc-400 uppercase tracking-wider bg-zinc-800 px-1.5 py-0.5 border border-zinc-700/60 font-mono">
                     {activeNode.codeSnippet.language}
                   </span>
                 </div>

@@ -47,7 +47,7 @@ export function FlowCanvas({
       <Corners size="default" offset="none" weight="thin" light />
 
       {/* Canvas Status Bar */}
-      <div className="flex items-center justify-between border-b border-border/70 bg-background/90 px-3 py-2 font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+      <div className="flex items-center justify-between border-b border-border/70 bg-background/90 px-3 py-2 font-mono text-3xs text-muted-foreground uppercase tracking-wider">
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-emerald-500" />
           <span className="font-semibold text-foreground">Topology View</span>
@@ -272,7 +272,7 @@ export function FlowCanvas({
                         x="0"
                         y="3.5"
                         textAnchor="middle"
-                        className={`font-mono text-[9px] font-medium select-none uppercase tracking-wider ${
+                        className={`font-mono text-4xs font-medium select-none uppercase tracking-wider ${
                           isTraceActiveEdge ? 'fill-emerald-400 font-semibold' : 'fill-muted-foreground'
                         }`}
                       >
@@ -387,7 +387,7 @@ export function FlowCanvas({
                   <text
                     x={rx + 12}
                     y={ry + 19}
-                    className="font-mono text-[8px] font-semibold uppercase fill-muted-foreground tracking-wider"
+                    className="font-mono text-4xs font-semibold uppercase fill-muted-foreground tracking-wider"
                   >
                     {node.category.length > 11 ? node.category.substring(0, 11) : node.category}
                   </text>
@@ -412,7 +412,7 @@ export function FlowCanvas({
                   <text
                     x={rx + 10}
                     y={ry + 41}
-                    className={`font-mono text-[11px] font-semibold tracking-tight transition-colors ${
+                    className={`font-mono text-2xs font-semibold tracking-tight transition-colors ${
                       isTraceActive
                         ? 'fill-emerald-400'
                         : isSelected
@@ -427,7 +427,7 @@ export function FlowCanvas({
                   <text
                     x={rx + 10}
                     y={ry + 58}
-                    className="font-mono text-[9px] fill-muted-foreground/80"
+                    className="font-mono text-4xs fill-muted-foreground/80"
                   >
                     {node.protocol}
                   </text>

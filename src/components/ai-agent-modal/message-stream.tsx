@@ -42,7 +42,7 @@ export function MessageStream({ messages, ...ctx }: MessageStreamProps) {
         aria-label="Conversation with the portfolio agent"
         className="h-full space-y-4 overflow-y-auto px-3 py-3 text-xs sm:px-4 sm:py-4 sm:text-sm"
       >
-        <div className="flex items-center justify-between border-b border-border/50 pb-2 text-[10px] font-mono tracking-widest text-muted-foreground/70 uppercase">
+        <div className="flex items-center justify-between border-b border-border/50 pb-2 text-3xs font-mono tracking-widest text-muted-foreground/70 uppercase">
           <span>System: Ready</span>
           <span>Model: Grounded AI</span>
         </div>

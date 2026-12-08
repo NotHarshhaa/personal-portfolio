@@ -21,7 +21,7 @@ export function FeaturedProjects() {
         <FrameHeader label="Featured Projects.">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 text-2xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             All projects
             <ArrowUpRight className="size-3" />
@@ -40,7 +40,7 @@ export function FeaturedProjects() {
               aria-pressed={active === index}
               onClick={() => setActive(index)}
               className={cn(
-                'relative shrink-0 border-r border-border px-4 py-3 text-left font-mono text-[10px] tracking-[0.12em] uppercase transition-colors last:border-r-0 sm:px-5',
+                'relative shrink-0 border-r border-border px-4 py-3 text-left font-mono text-3xs tracking-[0.12em] uppercase transition-colors last:border-r-0 sm:px-5',
                 active === index
                   ? 'bg-foreground text-background'
                   : 'text-muted-foreground hover:bg-muted/30 hover:text-foreground'
@@ -52,7 +52,7 @@ export function FeaturedProjects() {
               {item.category}
               <span
                 className={cn(
-                  'ml-2 text-[9px] tabular-nums',
+                  'ml-2 text-4xs tabular-nums',
                   active === index ? 'opacity-60' : 'opacity-40'
                 )}
               >
@@ -76,11 +76,11 @@ export function FeaturedProjects() {
             >
               <FrameBody className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                  <p className="flex items-center gap-2 font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase">
                     <FolderGit2 className="size-3.5 text-signal" />
                     {group.category}
                   </p>
-                  <span className="font-mono text-[10px] text-muted-foreground/60 tabular-nums">
+                  <span className="font-mono text-3xs text-muted-foreground/60 tabular-nums">
                     {String(active + 1).padStart(2, '0')} /{' '}
                     {String(groups.length).padStart(2, '0')}
                   </span>
@@ -108,7 +108,7 @@ export function FeaturedProjects() {
                       )}
 
                       <div className="relative flex items-start justify-between gap-4">
-                        <span className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/50 tabular-nums">
+                        <span className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/50 tabular-nums">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <ArrowUpRight className="size-3.5 text-muted-foreground/40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
@@ -139,7 +139,7 @@ export function FeaturedProjects() {
                       </div>
 
                       <div className="relative mt-5 flex items-center justify-between border-t border-border/60 pt-3">
-                        <span className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/60 uppercase transition-colors group-hover:text-foreground">
+                        <span className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/60 uppercase transition-colors group-hover:text-foreground">
                           view repository
                         </span>
                         <span className="h-px w-8 bg-border transition-all duration-200 group-hover:w-12 group-hover:bg-signal" />

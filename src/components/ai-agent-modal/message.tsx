@@ -93,11 +93,11 @@ function AssistantMessage({
           <Corners size="sm" offset="none" weight="thin" light />
           <Bot className="size-2.5 text-foreground/80" />
         </span>
-        <span className="font-mono text-[10px] tracking-widest text-muted-foreground/70 uppercase">
+        <span className="font-mono text-3xs tracking-widest text-muted-foreground/70 uppercase">
           {msg.isError ? 'system' : 'agent'}
         </span>
         {msg.isError && (
-          <span className="font-mono text-[10px] tracking-widest text-rose-500/90 uppercase">
+          <span className="font-mono text-3xs tracking-widest text-rose-500/90 uppercase">
             error
           </span>
         )}
@@ -121,19 +121,19 @@ function AssistantMessage({
       {/* Actions: timestamp + copy */}
       {!msg.streaming && (
         <div className="flex items-center gap-2 pt-0.5 opacity-60 transition-opacity sm:opacity-0 sm:group-focus-within/msg:opacity-100 sm:group-hover/msg:opacity-100">
-          <span className="font-mono text-[10px] text-muted-foreground/50 tabular-nums">
+          <span className="font-mono text-3xs text-muted-foreground/50 tabular-nums">
             {msg.timestamp}
           </span>
           {!msg.isError && (
             <button
               onClick={() => onCopy(msg)}
               aria-label="Copy reply"
-              className="inline-flex items-center gap-1 font-mono text-[10px] text-muted-foreground/70 transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 font-mono text-3xs text-muted-foreground/70 transition-colors hover:text-foreground"
             >
               {copiedId === msg.id ? (
                 <>
-                  <Check className="size-3 text-emerald-500" />
-                  <span className="text-emerald-500">copied</span>
+                  <Check className="size-3 text-success" />
+                  <span className="text-success">copied</span>
                 </>
               ) : (
                 <>
@@ -167,7 +167,7 @@ function SuggestionChips({
           key={sIdx}
           onClick={() => onSend(suggestion)}
           disabled={isLoading}
-          className="group/chip relative inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground active:text-foreground disabled:opacity-50"
+          className="group/chip relative inline-flex items-center gap-1 px-2 py-1 text-2xs font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground active:text-foreground disabled:opacity-50"
         >
           <Corners
             size="sm"

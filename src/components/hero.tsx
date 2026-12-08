@@ -63,21 +63,21 @@ export function Hero() {
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/70"
           />
-          <span className="absolute top-2 left-3 hidden font-mono text-[9px] tracking-[0.16em] text-muted-foreground/35 uppercase sm:inline">
+          <span className="absolute top-2 left-3 hidden font-mono text-4xs tracking-[0.16em] text-muted-foreground/35 uppercase sm:inline">
             sys / portfolio
           </span>
-          <span className="absolute top-2 right-3 hidden font-mono text-[9px] tracking-[0.16em] text-muted-foreground/35 uppercase sm:inline">
+          <span className="absolute top-2 right-3 hidden font-mono text-4xs tracking-[0.16em] text-muted-foreground/35 uppercase sm:inline">
             rev 2026.10
           </span>
           <span
             aria-hidden
-            className="font-mono absolute bottom-1.5 left-3 hidden text-[10px] tracking-[0.14em] text-muted-foreground/40 sm:inline"
+            className="font-mono absolute bottom-1.5 left-3 hidden text-3xs tracking-[0.14em] text-muted-foreground/40 sm:inline"
           >
             {'// harshhaa.pipeline'}
           </span>
           <span
             aria-hidden
-            className="font-mono absolute right-3 bottom-1.5 hidden text-[10px] tracking-[0.14em] text-muted-foreground/40 sm:inline"
+            className="font-mono absolute right-3 bottom-1.5 hidden text-3xs tracking-[0.14em] text-muted-foreground/40 sm:inline"
           >
             status: operational
           </span>
@@ -93,14 +93,14 @@ export function Hero() {
             <div className="grid lg:grid-cols-[1.45fr_0.55fr]">
               <Reveal className="p-5 sm:p-8 lg:p-10 xl:p-12">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span className="inline-flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/5 px-2 py-1 font-mono text-[9px] tracking-[0.16em] text-emerald-700 uppercase dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 border border-success/30 bg-success/5 px-2 py-1 font-mono text-4xs tracking-[0.16em] text-success uppercase">
                     <span className="relative flex size-1.5">
-                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+                      <span className="relative inline-flex size-1.5 rounded-full bg-success" />
                     </span>
                     available for work
                   </span>
-                  <span className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/60 uppercase">
+                  <span className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/60 uppercase">
                     Hyderabad, IN · UTC+5:30
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export function Hero() {
                   {specialties.map((item) => (
                     <li
                       key={item}
-                      className="border border-border/80 px-2 py-1 font-mono text-[9px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
+                      className="border border-border/80 px-2 py-1 font-mono text-4xs tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
                     >
                       {item}
                     </li>
@@ -162,13 +162,13 @@ export function Hero() {
                             rel="noopener noreferrer"
                             aria-label={`GitHub profile NotHarshhaa with ${githubFollowers.toLocaleString()} followers`}
                             title={`GitHub @NotHarshhaa — ${githubFollowers.toLocaleString()} followers`}
-                            className="flex h-9 items-center gap-1.5 border border-border px-2.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-foreground/40 hover:bg-muted/30 hover:text-foreground"
+                            className="flex h-9 items-center gap-1.5 border border-border px-2.5 font-mono text-2xs text-muted-foreground transition-colors hover:border-foreground/40 hover:bg-muted/30 hover:text-foreground"
                           >
                             <Icon className="size-4 text-foreground" />
                             <span className="font-semibold text-foreground tabular-nums">
                               {formattedFollowers}
                             </span>
-                            <span className="hidden text-[9px] tracking-wide text-muted-foreground uppercase sm:inline">
+                            <span className="hidden text-4xs tracking-wide text-muted-foreground uppercase sm:inline">
                               followers
                             </span>
                           </a>
@@ -209,7 +209,7 @@ export function Hero() {
                         <p className="font-heading text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
                           {displayValue}
                         </p>
-                        <p className="mt-0.5 font-mono text-[8px] leading-snug tracking-[0.1em] text-muted-foreground uppercase">
+                        <p className="mt-0.5 font-mono text-4xs leading-snug tracking-[0.1em] text-muted-foreground uppercase">
                           {stat.label}
                         </p>
                       </div>
@@ -221,10 +221,10 @@ export function Hero() {
               <div className="relative border-t border-border p-5 sm:p-7 lg:border-t-0 lg:border-l lg:p-6 xl:p-8">
                 <div className="sticky top-24 space-y-3">
                   <div className="flex items-center justify-between">
-                    <CornerBadge className="text-[10px]">
+                    <CornerBadge className="text-3xs">
                       Operator Profile
                     </CornerBadge>
-                    <span className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground/50 uppercase">
+                    <span className="font-mono text-4xs tracking-[0.14em] text-muted-foreground/50 uppercase">
                       live
                     </span>
                   </div>
@@ -234,7 +234,7 @@ export function Hero() {
                       href={resume.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between border border-border px-3 py-2.5 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
+                      className="group flex items-center justify-between border border-border px-3 py-2.5 font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
                     >
                       <span className="inline-flex items-center gap-2">
                         <FileDown className="size-3.5" />

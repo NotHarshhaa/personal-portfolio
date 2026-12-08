@@ -625,7 +625,7 @@ export const ContributionGraphCalendar = ({
                     key={weekIndex}
                     x={(blockSize + blockMargin) * weekIndex}
                     className={cn(
-                      'text-[10px] font-mono tracking-wider uppercase transition-colors duration-150',
+                      'text-3xs font-mono tracking-wider uppercase transition-colors duration-150',
                       isActive
                         ? 'fill-signal font-semibold'
                         : 'fill-muted-foreground/60'
@@ -740,18 +740,18 @@ export const ContributionGraphCalendar = ({
                     : `${hovered.activity.count} contribution${hovered.activity.count === 1 ? '' : 's'}`}
                 </span>
                 {isPeak && (
-                  <span className="ml-1 inline-flex items-center gap-0.5 border border-signal/40 bg-signal/15 px-1 py-0.2 font-mono text-[8.5px] font-bold uppercase tracking-wider text-signal">
+                  <span className="ml-1 inline-flex items-center gap-0.5 border border-signal/40 bg-signal/15 px-1 py-0.2 font-mono text-4xs font-bold uppercase tracking-wider text-signal">
                     ★ Peak Day
                   </span>
                 )}
                 {isStreak && (
-                  <span className="ml-1 inline-flex items-center gap-0.5 border border-amber-500/40 bg-amber-500/15 px-1 py-0.2 font-mono text-[8.5px] font-bold uppercase tracking-wider text-amber-500">
+                  <span className="ml-1 inline-flex items-center gap-0.5 border border-amber-500/40 bg-amber-500/15 px-1 py-0.2 font-mono text-4xs font-bold uppercase tracking-wider text-amber-500">
                     🔥 Streak
                   </span>
                 )}
               </div>
 
-              <div className="mt-1 flex items-center justify-between gap-3 font-mono text-[9.5px] text-muted-foreground">
+              <div className="mt-1 flex items-center justify-between gap-3 font-mono text-4xs text-muted-foreground">
                 <span>{formatSafeDate(hovered.activity.date)}</span>
                 <span className="uppercase text-muted-foreground/60 tracking-wider">
                   {hovered.activity.level === 0
@@ -849,7 +849,7 @@ export const ContributionGraphLegend = ({
   return (
     <div
       className={cn(
-        'flex items-center gap-1 font-mono text-[10px] select-none',
+        'flex items-center gap-1 font-mono text-3xs select-none',
         className
       )}
       {...props}
@@ -908,7 +908,7 @@ export const ContributionGraphLegend = ({
         <button
           type="button"
           onClick={() => setActiveFilterLevel(null)}
-          className="ml-1 cursor-pointer text-[9px] text-muted-foreground hover:text-foreground underline decoration-dotted underline-offset-2"
+          className="ml-1 cursor-pointer text-4xs text-muted-foreground hover:text-foreground underline decoration-dotted underline-offset-2"
         >
           Reset
         </button>

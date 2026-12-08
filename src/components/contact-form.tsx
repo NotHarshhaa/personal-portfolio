@@ -180,7 +180,7 @@ export function ContactForm() {
           <Label htmlFor="message">
             Message <span className="text-destructive">*</span>
           </Label>
-          <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+          <span className="font-mono text-3xs text-muted-foreground tabular-nums">
             {form.message.length}/500
           </span>
         </div>

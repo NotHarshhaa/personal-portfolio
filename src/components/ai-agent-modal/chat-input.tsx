@@ -62,7 +62,7 @@ export function ChatInput({
           <span className="hidden sm:inline">Ask</span>
         </Button>
       </form>
-      <div className="mt-1.5 flex items-center justify-between text-[10px] font-mono text-muted-foreground/60">
+      <div className="mt-1.5 flex items-center justify-between text-3xs font-mono text-muted-foreground/60">
         <span>
           <span className="hidden sm:inline">Enter ↵ send · </span>
           <span className="hidden md:inline">⇧↵ newline · </span>

@@ -261,7 +261,7 @@ export function ArchitectureStudio() {
       {/* Studio Header Frame */}
       <Frame>
         <FrameHeader label="Systems Design Studio / Architecture Lab">
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          <span className="font-mono text-2xs text-muted-foreground tabular-nums">
             {ARCHITECTURES.length} Production Systems
           </span>
         </FrameHeader>
@@ -290,7 +290,7 @@ export function ArchitectureStudio() {
       {/* Multi-System Blueprint Switcher */}
       <Frame>
         <FrameHeader label="1. Select System Blueprint">
-          <span className="font-mono text-[10px] text-muted-foreground uppercase">
+          <span className="font-mono text-3xs text-muted-foreground uppercase">
             Active: {activeArch.badge}
           </span>
         </FrameHeader>
@@ -311,7 +311,7 @@ export function ArchitectureStudio() {
                 {isSelected && <Corners size="sm" offset="border" weight="thin" light />}
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span
-                    className={`border px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider uppercase ${
+                    className={`border px-1.5 py-0.5 font-mono text-4xs font-semibold tracking-wider uppercase ${
                       isSelected
                         ? 'border-foreground bg-foreground text-background'
                         : 'border-border text-muted-foreground'
@@ -319,7 +319,7 @@ export function ArchitectureStudio() {
                   >
                     {arch.badge}
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground/70 tabular-nums">
+                  <span className="font-mono text-3xs text-muted-foreground/70 tabular-nums">
                     {arch.nodes.length} nodes
                   </span>
                 </div>
@@ -336,13 +336,13 @@ export function ArchitectureStudio() {
                   {arch.nodes.slice(0, 3).map((n) => (
                     <span
                       key={n.id}
-                      className="font-mono text-[9px] text-muted-foreground/80 bg-muted/30 px-1 py-0.5"
+                      className="font-mono text-4xs text-muted-foreground/80 bg-muted/30 px-1 py-0.5"
                     >
                       {n.label.split(' ')[0]}
                     </span>
                   ))}
                   {arch.nodes.length > 3 && (
-                    <span className="font-mono text-[9px] text-muted-foreground/60 px-1 py-0.5">
+                    <span className="font-mono text-4xs text-muted-foreground/60 px-1 py-0.5">
                       +{arch.nodes.length - 3}
                     </span>
                   )}
@@ -477,13 +477,13 @@ export function ArchitectureStudio() {
           <FrameHeader label="Live Packet Telemetry Stream">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+              <span className="font-mono text-3xs text-muted-foreground tabular-nums">
                 Hop Handshake Stream
               </span>
             </div>
           </FrameHeader>
           <div className="bg-background/90 p-3 sm:p-4 font-mono text-xs space-y-2 overflow-x-auto">
-            <div className="grid grid-cols-5 gap-2 pb-1 border-b border-border text-[10px] uppercase text-muted-foreground">
+            <div className="grid grid-cols-5 gap-2 pb-1 border-b border-border text-3xs uppercase text-muted-foreground">
               <span>Time</span>
               <span>Hop (Source → Target)</span>
               <span>Protocol</span>
@@ -493,7 +493,7 @@ export function ArchitectureStudio() {
             {telemetryLogs.map((log) => (
               <div
                 key={log.id}
-                className="grid grid-cols-5 gap-2 py-1 border-b border-border/40 text-[11px] items-center font-mono"
+                className="grid grid-cols-5 gap-2 py-1 border-b border-border/40 text-2xs items-center font-mono"
               >
                 <span className="text-muted-foreground">{log.timestamp}</span>
                 <span className="text-foreground font-medium truncate">
@@ -501,7 +501,7 @@ export function ArchitectureStudio() {
                 </span>
                 <span className="text-muted-foreground/80">{log.protocol}</span>
                 <span className="text-emerald-500 tabular-nums">+{log.latency}ms</span>
-                <span className="inline-flex items-center gap-1 text-[10px] text-foreground">
+                <span className="inline-flex items-center gap-1 text-3xs text-foreground">
                   <span className="size-1.5 rounded-full bg-emerald-500" />
                   {log.status}
                 </span>
@@ -514,7 +514,7 @@ export function ArchitectureStudio() {
       {/* Deep-Dive Manifest & IaC Technical Inspector */}
       <Frame>
         <FrameHeader label={`2. Deep-Dive Inspector: ${activeNode.label}`}>
-          <span className="font-mono text-[11px] text-muted-foreground">
+          <span className="font-mono text-2xs text-muted-foreground">
             {activeNode.category} Layer
           </span>
         </FrameHeader>

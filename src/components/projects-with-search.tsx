@@ -48,7 +48,7 @@ export function ProjectsWithSearch() {
       <Frame>
         <FrameHeader label="Projects / Crafts">
           {!loading && (
-            <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+            <span className="font-mono text-2xs text-muted-foreground tabular-nums">
               {githubCount > 0 ? `${githubCount} repos · ${projects.length} total` : `${projects.length} projects`}
             </span>
           )}

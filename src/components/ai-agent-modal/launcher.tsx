@@ -28,11 +28,11 @@ export function AgentLauncher({ launcherRef, onOpen }: AgentLauncherProps) {
       >
         <Corners size="sm" offset="border" weight="thin" light />
         <span className="relative flex size-2 shrink-0">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+          <span className="relative inline-flex size-2 rounded-full bg-success" />
         </span>
         <Bot className="size-3.5 shrink-0 text-foreground transition-transform group-hover:scale-110 sm:size-4" />
-        <span className="truncate text-[11px] font-semibold tracking-[0.14em] text-foreground uppercase sm:text-xs">
+        <span className="truncate text-2xs font-semibold tracking-[0.14em] text-foreground uppercase sm:text-xs">
           Ask Harshhaa&apos;s Agent
         </span>
       </button>

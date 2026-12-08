@@ -116,7 +116,7 @@ export function CommandPalette() {
       } else if (cmd === 'status' || cmd === 'ping') {
         output = (
           <div className="space-y-1 text-xs text-muted-foreground">
-            <p className="font-semibold text-emerald-500">● Systems 100% Operational</p>
+            <p className="font-semibold text-success">● Systems 100% Operational</p>
             <p>• Runtime: Next.js 16 (Turbopack Engine)</p>
             <p>• Ingress: TLS 1.3 Strict HTTPS • Edge Region: BOM1</p>
             <p>• Agent Engine: Ready • GitHub Telemetry: Synced</p>
@@ -277,16 +277,16 @@ export function CommandPalette() {
               {/* Header Bar */}
               <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2.5 sm:px-5 sm:py-3 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
-                  <CornerBadge size="sm" className="text-[10px] sm:text-xs">
+                  <CornerBadge size="sm" className="text-3xs sm:text-xs">
                     CLI / COMMAND PALETTE
                   </CornerBadge>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground tabular-nums">
-                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                  <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-3xs text-muted-foreground tabular-nums">
+                    <span className="size-1.5 rounded-full bg-success" />
                     SHELL READY
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground">
+                <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground">
                   <span className="hidden sm:inline">Esc to close</span>
                   <button
                     onClick={() => setIsOpen(false)}
@@ -338,7 +338,7 @@ export function CommandPalette() {
               />
 
               {/* Quick CLI Shortcuts Footer Bar */}
-              <div className="border-t border-border bg-muted/20 px-3 py-2 sm:px-4 sm:py-2.5 text-[10px] font-mono text-muted-foreground/70 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="border-t border-border bg-muted/20 px-3 py-2 sm:px-4 sm:py-2.5 text-3xs font-mono text-muted-foreground/70 flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div className="flex items-center gap-3">
                   <span>CLI Commands:</span>
                   <button

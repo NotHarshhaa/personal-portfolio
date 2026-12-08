@@ -26,7 +26,7 @@ export function SystemSelector({
         {/* Studio Link */}
         <Link
           href="/architecture"
-          className="hidden md:flex items-center gap-1 border border-border/80 bg-background px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+          className="hidden md:flex items-center gap-1 border border-border/80 bg-background px-2.5 py-1 text-3xs font-mono uppercase tracking-wider text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
           title="Open Full Systems Architecture Lab"
         >
           <span>Studio Lab</span>
@@ -36,7 +36,7 @@ export function SystemSelector({
         {/* Trace Walkthrough Toggle */}
         <button
           onClick={onToggleTraceMode}
-          className={`flex items-center gap-1.5 border px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider transition-colors ${
+          className={`flex items-center gap-1.5 border px-2.5 py-1 text-3xs font-mono uppercase tracking-wider transition-colors ${
             isTraceMode
               ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400 font-semibold'
               : 'border-border/80 bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground'
@@ -49,7 +49,7 @@ export function SystemSelector({
         {/* Continuous Pulse Toggle */}
         <button
           onClick={onToggleSimulateFlow}
-          className="flex items-center gap-1.5 border border-border/80 bg-background px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+          className="flex items-center gap-1.5 border border-border/80 bg-background px-2.5 py-1 text-3xs font-mono uppercase tracking-wider text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
         >
           <span className="relative flex size-2">
             {simulateFlow ? (
@@ -104,7 +104,7 @@ export function ArchitectureTabs({
               }`}
             >
               <Corners size="sm" offset="border" weight="thin" light={!isCurrent} />
-              <span className="text-[10px] text-muted-foreground/60">0{idx + 1}.</span>
+              <span className="text-3xs text-muted-foreground/60">0{idx + 1}.</span>
               <span className="tracking-wider uppercase">{arch.title}</span>
             </button>
           )
@@ -123,14 +123,14 @@ export function ArchitectureTabs({
 
       {/* Mobile Quick Node Ribbon */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:hidden scrollbar-none">
-        <span className="shrink-0 text-[10px] font-mono text-muted-foreground uppercase">Nodes:</span>
+        <span className="shrink-0 text-3xs font-mono text-muted-foreground uppercase">Nodes:</span>
         {activeArch.nodes.map((node) => {
           const isSelected = node.id === selectedNodeId
           return (
             <button
               key={node.id}
               onClick={() => onSelectNode(node.id)}
-              className={`shrink-0 px-2.5 py-1 text-[10px] font-mono border transition-all ${
+              className={`shrink-0 px-2.5 py-1 text-3xs font-mono border transition-all ${
                 isSelected
                   ? 'border-foreground bg-foreground text-background font-semibold'
                   : 'border-border bg-muted/20 text-muted-foreground hover:text-foreground'

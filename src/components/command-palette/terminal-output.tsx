@@ -13,7 +13,7 @@ export function TerminalOutput({ logs, onClear }: TerminalOutputProps) {
 
   return (
     <div className="border-b border-border bg-black/5 dark:bg-black/30 p-3 sm:p-4 font-mono space-y-3 max-h-48 overflow-y-auto">
-      <div className="flex items-center justify-between text-[10px] text-muted-foreground/60 border-b border-border/40 pb-1">
+      <div className="flex items-center justify-between text-3xs text-muted-foreground/60 border-b border-border/40 pb-1">
         <span>TERMINAL OUTPUT BUFFER</span>
         <button
           onClick={onClear}
@@ -24,10 +24,10 @@ export function TerminalOutput({ logs, onClear }: TerminalOutputProps) {
       </div>
       {logs.map((log) => (
         <div key={log.id} className="space-y-1">
-          <div className="flex items-center gap-2 text-[11px] text-foreground/80">
-            <span className="text-emerald-500 select-none">❯</span>
+          <div className="flex items-center gap-2 text-2xs text-foreground/80">
+            <span className="text-success select-none">❯</span>
             <span className="font-semibold">{log.command}</span>
-            <span className="text-[9px] text-muted-foreground/50 ml-auto">{log.timestamp}</span>
+            <span className="text-4xs text-muted-foreground/50 ml-auto">{log.timestamp}</span>
           </div>
           <div className="pl-4 py-0.5">{log.output}</div>
         </div>

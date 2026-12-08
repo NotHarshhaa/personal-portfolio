@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { ViewTransitions } from 'next-view-transitions'
-import { Instrument_Sans } from 'next/font/google'
+import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -21,6 +21,18 @@ const instrumentSans = Instrument_Sans({
   variable: '--font-instrument-sans'
 })
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap'
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap'
+})
+
 export const metadata: Metadata = siteMetadata
 
 export default function RootLayout({
@@ -33,7 +45,9 @@ export default function RootLayout({
       lang="en"
       className={cn(
         'min-h-screen font-sans antialiased overflow-y-scroll',
-        instrumentSans.variable
+        instrumentSans.variable,
+        spaceGrotesk.variable,
+        geistMono.variable
       )}
       suppressHydrationWarning
     >

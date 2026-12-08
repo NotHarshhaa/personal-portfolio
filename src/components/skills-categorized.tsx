@@ -66,7 +66,7 @@ export function SkillsCategorized() {
     <Frame className="overflow-visible">
       <FrameHeader label="Technical Skills Taxonomy">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          <span className="font-mono text-2xs text-muted-foreground tabular-nums">
             {totalSkillsCount} core skills · 10 categories
           </span>
         </div>
@@ -98,7 +98,7 @@ export function SkillsCategorized() {
 
           {/* Quick reset + result count */}
           <div className="flex items-center gap-3 self-start sm:self-auto">
-            <span className="font-mono text-[10px] tracking-wide text-muted-foreground/60 tabular-nums">
+            <span className="font-mono text-3xs tracking-wide text-muted-foreground/60 tabular-nums">
               {filteredCategories.reduce((acc, cat) => acc + cat.items.length, 0)}{' '}
               matches
             </span>
@@ -109,7 +109,7 @@ export function SkillsCategorized() {
                   setActiveCategory('all')
                   setSearchQuery('')
                 }}
-                className="font-mono text-[11px] text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                className="font-mono text-2xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
               >
                 Reset filters
               </button>
@@ -122,7 +122,7 @@ export function SkillsCategorized() {
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
-            className={`border px-2 py-1 font-mono text-[10px] tracking-wide uppercase transition-colors ${
+            className={`border px-2 py-1 font-mono text-3xs tracking-wide uppercase transition-colors ${
               activeCategory === 'all'
                 ? 'border-foreground bg-foreground text-background font-medium'
                 : 'border-border bg-background text-muted-foreground hover:border-foreground/50 hover:text-foreground'
@@ -137,7 +137,7 @@ export function SkillsCategorized() {
                 key={cat.category}
                 type="button"
                 onClick={() => setActiveCategory(isSelected ? 'all' : cat.category)}
-                className={`border px-2 py-1 font-mono text-[10px] tracking-wide transition-colors ${
+                className={`border px-2 py-1 font-mono text-3xs tracking-wide transition-colors ${
                   isSelected
                     ? 'border-foreground bg-foreground text-background font-medium'
                     : 'border-border bg-background text-muted-foreground hover:border-foreground/50 hover:text-foreground'
@@ -174,11 +174,11 @@ export function SkillsCategorized() {
                   <span className="flex size-7 shrink-0 items-center justify-center border border-border bg-muted/20">
                     <CategoryIcon className="size-3.5 text-muted-foreground" />
                   </span>
-                  <CornerBadge className="text-[10px] sm:text-[11px] font-mono leading-tight">
+                  <CornerBadge className="text-3xs sm:text-2xs font-mono leading-tight">
                     {group.category}
                   </CornerBadge>
                 </div>
-                <span className="font-mono text-[10px] text-muted-foreground/70 tabular-nums">
+                <span className="font-mono text-3xs text-muted-foreground/70 tabular-nums">
                   {group.items.length} items
                 </span>
               </div>
@@ -197,7 +197,7 @@ export function SkillsCategorized() {
                           : 'border-border/70 bg-muted/20 text-muted-foreground hover:border-border hover:text-foreground'
                       }`}
                     >
-                      <span className="text-[10px] text-foreground/40 mr-1.5 select-none">•</span>
+                      <span className="text-3xs text-foreground/40 mr-1.5 select-none">•</span>
                       <span>{skill}</span>
                     </li>
                   )

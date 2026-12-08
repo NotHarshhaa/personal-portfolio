@@ -38,16 +38,16 @@ export function Footer() {
         {/* Contact CTA */}
         <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-10 lg:p-7">
           <div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10px] tracking-[0.18em] uppercase">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-3xs tracking-[0.18em] uppercase">
               <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                 <span aria-hidden className="size-1.5 bg-signal" />
                 contact.channel
               </span>
               <span className="hidden text-muted-foreground/40 sm:inline">/</span>
-              <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 text-success">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-success" />
                 </span>
                 open to work
               </span>
@@ -64,7 +64,7 @@ export function Footer() {
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <a
                 href="mailto:harshhaa03@gmail.com"
-                className="group inline-flex items-center gap-2 bg-foreground px-3.5 py-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-background uppercase transition-opacity hover:opacity-90"
+                className="group inline-flex items-center gap-2 bg-foreground px-3.5 py-2 font-mono text-2xs font-semibold tracking-[0.12em] text-background uppercase transition-opacity hover:opacity-90"
               >
                 <Mail className="size-3.5" />
                 Email me
@@ -72,7 +72,7 @@ export function Footer() {
               </a>
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 border border-border bg-background px-3.5 py-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-foreground uppercase transition-colors hover:border-foreground/40 hover:bg-muted/40"
+                className="group inline-flex items-center gap-2 border border-border bg-background px-3.5 py-2 font-mono text-2xs font-semibold tracking-[0.12em] text-foreground uppercase transition-colors hover:border-foreground/40 hover:bg-muted/40"
               >
                 Start a conversation
                 <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -82,18 +82,18 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-px self-stretch border border-border bg-border">
             <div className="bg-background p-3">
-              <p className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/70 uppercase">
+              <p className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/70 uppercase">
                 Local time
               </p>
               <p className="mt-1 flex items-baseline gap-1.5 font-mono text-sm font-semibold tabular-nums">
                 <Clock />
-                <span className="text-[9px] font-normal tracking-[0.12em] text-muted-foreground/60 uppercase">
+                <span className="text-4xs font-normal tracking-[0.12em] text-muted-foreground/60 uppercase">
                   IST
                 </span>
               </p>
             </div>
             <div className="bg-background p-3">
-              <p className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/70 uppercase">
+              <p className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/70 uppercase">
                 Base
               </p>
               <p className="mt-1 flex items-center gap-1.5 font-mono text-sm font-semibold">
@@ -102,16 +102,16 @@ export function Footer() {
               </p>
             </div>
             <div className="bg-background p-3">
-              <p className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/70 uppercase">
+              <p className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/70 uppercase">
                 Availability
               </p>
-              <p className="mt-1 flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-emerald-600 uppercase dark:text-emerald-400">
-                <span className="size-1.5 rounded-full bg-emerald-500" />
+              <p className="mt-1 flex items-center gap-1.5 font-mono text-2xs font-semibold tracking-wide text-success uppercase">
+                <span className="size-1.5 rounded-full bg-success" />
                 Open to build
               </p>
             </div>
             <div className="bg-background p-3">
-              <p className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/70 uppercase">
+              <p className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/70 uppercase">
                 Response
               </p>
               <p className="mt-1 font-mono text-sm font-semibold tabular-nums">
@@ -124,7 +124,7 @@ export function Footer() {
         {/* Directory */}
         <div className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
           <div className="border-b border-border px-4 py-4 sm:border-r sm:border-b-0 sm:px-6 lg:border-b-0">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+            <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[0].label}
             </p>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
@@ -137,7 +137,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
                     >
-                      <span className="font-mono text-[9px] text-muted-foreground/50 tabular-nums">
+                      <span className="font-mono text-4xs text-muted-foreground/50 tabular-nums">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       {link.title}
@@ -147,7 +147,7 @@ export function Footer() {
                       href={link.url}
                       className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
                     >
-                      <span className="font-mono text-[9px] text-muted-foreground/50 tabular-nums">
+                      <span className="font-mono text-4xs text-muted-foreground/50 tabular-nums">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       {link.title}
@@ -159,7 +159,7 @@ export function Footer() {
           </div>
 
           <div className="border-b border-border px-4 py-4 sm:px-6 lg:border-r lg:border-b-0">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+            <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[1].label}
             </p>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
@@ -180,35 +180,35 @@ export function Footer() {
           </div>
 
           <div className="px-4 py-4 sm:col-span-2 sm:border-t sm:border-border sm:px-6 lg:col-span-1 lg:border-t-0">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+            <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[2].label}
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground/70 uppercase">
+                <span className="font-mono text-3xs tracking-[0.12em] text-muted-foreground/70 uppercase">
                   Status
                 </span>
                 <TelemetryWidget variant="header" />
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground/70 uppercase">
+                <span className="font-mono text-3xs tracking-[0.12em] text-muted-foreground/70 uppercase">
                   Region
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-foreground">BOM1</span>
+                <span className="font-mono text-2xs font-semibold text-foreground">BOM1</span>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground/70 uppercase">
+                <span className="font-mono text-3xs tracking-[0.12em] text-muted-foreground/70 uppercase">
                   Runtime
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-foreground">
+                <span className="font-mono text-2xs font-semibold text-foreground">
                   Next.js 16
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground/70 uppercase">
+                <span className="font-mono text-3xs tracking-[0.12em] text-muted-foreground/70 uppercase">
                   Stack
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-foreground">
+                <span className="font-mono text-2xs font-semibold text-foreground">
                   K8s · AWS
                 </span>
               </div>
@@ -227,7 +227,7 @@ export function Footer() {
         </div>
 
         {/* Baseline */}
-        <div className="flex flex-col gap-2 border-t border-border bg-muted/10 px-4 py-3 font-mono text-[10px] tracking-[0.1em] text-muted-foreground/80 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-2 border-t border-border bg-muted/10 px-4 py-3 font-mono text-3xs tracking-[0.1em] text-muted-foreground/80 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p suppressHydrationWarning>
             © {year} Harshhaa
             <span className="mx-2 text-border">·</span>

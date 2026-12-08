@@ -156,7 +156,7 @@ export function Header() {
                 />
                 <CornerBadge
                   size="sm"
-                  className="px-2 py-0.5 text-[11px] font-semibold tracking-[0.18em] sm:px-2.5 sm:py-1 sm:text-xs"
+                  className="px-2 py-0.5 text-2xs font-semibold tracking-[0.18em] sm:px-2.5 sm:py-1 sm:text-xs"
                 >
                   Harshhaa
                 </CornerBadge>
@@ -210,11 +210,11 @@ export function Header() {
               <div className="relative z-10 flex items-center gap-1.5 sm:gap-2">
                 <Link
                   href="/contact"
-                  className="hidden items-center gap-1.5 border border-border/70 bg-background/60 px-2 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground xl:inline-flex"
+                  className="hidden items-center gap-1.5 border border-border/70 bg-background/60 px-2 py-1 font-mono text-3xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground xl:inline-flex"
                 >
                   <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-success" />
                   </span>
                   Open to work
                 </Link>
@@ -224,10 +224,10 @@ export function Header() {
                   onClick={openPalette}
                   title="Command Palette (⌘K / Ctrl+K)"
                   aria-label="Open Command Palette"
-                  className="hidden items-center gap-1.5 border border-border/70 px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground active:bg-muted/40 md:flex"
+                  className="hidden items-center gap-1.5 border border-border/70 px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground active:bg-muted/40 md:flex"
                 >
                   <Search className="size-3 text-muted-foreground/70" />
-                  <kbd className="text-[10px] font-semibold tracking-wider">⌘K</kbd>
+                  <kbd className="text-3xs font-semibold tracking-wider">⌘K</kbd>
                 </button>
 
                 <div className="hidden items-center lg:flex">
@@ -289,10 +289,10 @@ export function Header() {
                 className="relative -mt-px max-h-[calc(100dvh-5.5rem)] overflow-y-auto border border-t-0 border-border bg-background/95 backdrop-blur-md md:hidden"
               >
                 <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-                  <span className="text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                  <span className="text-2xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                     Navigate
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground/60 uppercase">
+                  <span className="font-mono text-3xs tracking-[0.14em] text-muted-foreground/60 uppercase">
                     01—{String(navLinks.length).padStart(2, '0')}
                   </span>
                 </div>
@@ -319,7 +319,7 @@ export function Header() {
                             className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm text-muted-foreground transition-colors group-hover/mark:text-foreground"
                           >
                             <span className="flex items-center gap-3">
-                              <span className="font-mono text-[10px] tracking-wider text-muted-foreground/60 tabular-nums">
+                              <span className="font-mono text-3xs tracking-wider text-muted-foreground/60 tabular-nums">
                                 {String(index + 1).padStart(2, '0')}
                               </span>
                               {link.title}
@@ -341,7 +341,7 @@ export function Header() {
                             <span className="flex items-center gap-3">
                               <span
                                 className={cn(
-                                  'font-mono text-[10px] tracking-wider tabular-nums',
+                                  'font-mono text-3xs tracking-wider tabular-nums',
                                   active ? 'text-foreground' : 'text-muted-foreground/60'
                                 )}
                               >
@@ -365,7 +365,7 @@ export function Header() {
 
                 <div className="border-t border-border bg-muted/10 p-3">
                   <div className="flex flex-col gap-2">
-                    <div className="px-1 text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                    <div className="px-1 text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                       Platform Tools
                     </div>
 
@@ -378,20 +378,20 @@ export function Header() {
                         <Search className="size-3.5 text-foreground/70" />
                         <span className="font-semibold text-foreground">Command Palette & CLI</span>
                       </div>
-                      <kbd className="border border-border/80 bg-muted px-1.5 py-0.5 text-[10px] font-semibold">
+                      <kbd className="border border-border/80 bg-muted px-1.5 py-0.5 text-3xs font-semibold">
                         ⌘K
                       </kbd>
                     </button>
 
                     <div className="flex items-center justify-between border border-border bg-background px-3 py-2 font-mono text-xs">
-                      <span className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                      <span className="text-3xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Status
                       </span>
                       <TelemetryWidget variant="footer" />
                     </div>
 
                     <div className="flex items-center justify-between gap-3 border border-border bg-background px-3 py-2">
-                      <span className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                      <span className="text-3xs font-semibold tracking-wider text-muted-foreground uppercase">
                         Appearance
                       </span>
                       <ModeToggle />

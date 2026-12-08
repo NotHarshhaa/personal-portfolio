@@ -70,7 +70,7 @@ export function ProjectCard({
                     {project.tags.map((tag) => (
                       <li
                         key={tag.name}
-                        className="border border-border/70 px-1.5 py-0.5 font-mono text-[10px] tracking-wide text-muted-foreground/90 uppercase"
+                        className="border border-border/70 px-1.5 py-0.5 font-mono text-3xs tracking-wide text-muted-foreground/90 uppercase"
                       >
                         {tag.name}
                       </li>
