@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ArchitecturePage() {
   return (
     <div className="flex w-full flex-1 flex-col">
-      <Section id="architecture-lab" className="w-full !mx-0 !max-w-none pb-16">
+      <Section id="architecture-lab" className="w-full !mx-0 !max-w-none pb-4 sm:pb-16">
         <Suspense fallback={<Loader />}>
           <ArchitectureStudio />
         </Suspense>

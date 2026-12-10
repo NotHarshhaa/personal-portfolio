@@ -70,15 +70,15 @@ export function SkillsCategorized() {
       </FrameHeader>
 
       <div className="border-b border-border bg-muted/20 p-3 sm:p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3 sm:justify-between">
           {/* Search bar */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative min-w-0 flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills (e.g. MCP, LangGraph, MLflow, Kubernetes)..."
+              placeholder="Search skills (MCP, LangGraph, K8s…)"
               aria-label="Search skills"
               className="h-8 w-full border border-border bg-background pl-8 pr-8 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:outline-none focus:ring-0 font-mono"
             />
@@ -94,7 +94,7 @@ export function SkillsCategorized() {
           </div>
 
           {/* Quick reset + result count */}
-          <div className="flex items-center gap-3 self-start sm:self-auto">
+          <div className="flex shrink-0 items-center gap-3">
             <span className="font-mono text-3xs tracking-wide text-muted-foreground/60 tabular-nums">
               {filteredCategories.reduce((acc, cat) => acc + cat.items.length, 0)}{' '}
               matches
@@ -115,11 +115,11 @@ export function SkillsCategorized() {
         </div>
 
         {/* Category Pill Filters */}
-        <div className="mt-3 flex flex-wrap gap-1.5 pt-2 border-t border-border/50">
+        <div className="-mx-3 mt-3 flex gap-1.5 overflow-x-auto border-t border-border/50 px-3 pt-2.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pt-2 [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
-            className={`border px-2 py-1 font-mono text-3xs tracking-wide uppercase transition-colors ${
+            className={`shrink-0 border px-2 py-1 font-mono text-3xs tracking-wide uppercase transition-colors ${
               activeCategory === 'all'
                 ? 'border-foreground bg-foreground text-background font-medium'
                 : 'border-border bg-background text-muted-foreground hover:border-foreground/50 hover:text-foreground'
@@ -134,7 +134,7 @@ export function SkillsCategorized() {
                 key={cat.category}
                 type="button"
                 onClick={() => setActiveCategory(isSelected ? 'all' : cat.category)}
-                className={`border px-2 py-1 font-mono text-3xs tracking-wide transition-colors ${
+                className={`shrink-0 whitespace-nowrap border px-2 py-1 font-mono text-3xs tracking-wide transition-colors ${
                   isSelected
                     ? 'border-foreground bg-foreground text-background font-medium'
                     : 'border-border bg-background text-muted-foreground hover:border-foreground/50 hover:text-foreground'
@@ -164,9 +164,9 @@ export function SkillsCategorized() {
             return (
             <div
               key={group.category}
-              className="flex flex-col bg-background p-4 sm:p-5 transition-colors hover:bg-muted/10"
+              className="flex flex-col bg-background p-3.5 sm:p-5 transition-colors hover:bg-muted/10"
             >
-              <div className="mb-3 flex items-start justify-between gap-2">
+              <div className="mb-2 flex items-start justify-between gap-2 sm:mb-3">
                 <div className="flex min-w-0 items-start gap-2">
                   <span className="flex size-7 shrink-0 items-center justify-center border border-border bg-muted/20">
                     <CategoryIcon className="size-3.5 text-muted-foreground" />
@@ -180,7 +180,7 @@ export function SkillsCategorized() {
                 </span>
               </div>
 
-              <ul className="flex flex-wrap gap-1.5 mt-auto pt-2">
+              <ul className="flex flex-wrap gap-1 mt-auto sm:gap-1.5 sm:pt-2">
                 {group.items.map((skill) => {
                   const isMatch =
                     searchQuery.trim().length > 0 &&
@@ -188,13 +188,13 @@ export function SkillsCategorized() {
                   return (
                     <li
                       key={skill}
-                      className={`inline-flex items-center border px-2 py-0.5 text-xs transition-colors ${
+                      className={`inline-flex items-center border px-1.5 py-0.5 text-2xs transition-colors sm:px-2 sm:text-xs ${
                         isMatch
                           ? 'border-foreground bg-foreground/10 text-foreground font-semibold'
                           : 'border-border/70 bg-muted/20 text-muted-foreground hover:border-border hover:text-foreground'
                       }`}
                     >
-                      <span className="text-3xs text-foreground/40 mr-1.5 select-none">•</span>
+                      <span className="mr-1.5 hidden text-3xs text-foreground/40 select-none sm:inline">•</span>
                       <span>{skill}</span>
                     </li>
                   )

@@ -3,7 +3,7 @@ import { Contact } from '@/components/contact'
 
 export default function ContactPage() {
   return (
-    <Section id="contact" className="pb-16">
+    <Section id="contact" className="pb-4 sm:pb-16">
       <Contact />
     </Section>
   )

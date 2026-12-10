@@ -37,8 +37,8 @@ export function ProjectCard({
                   : undefined
               }
             >
-              <div className="flex flex-col gap-4 px-4 py-7 sm:flex-row sm:items-start sm:justify-between sm:gap-10 sm:px-6 sm:py-8">
-                <div className="min-w-0 flex-1 space-y-3">
+              <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-10 sm:px-6 sm:py-8">
+                <div className="min-w-0 flex-1 space-y-2.5 sm:space-y-3">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     {href ? (
                       <a
@@ -62,11 +62,11 @@ export function ProjectCard({
                     )}
                   </div>
 
-                  <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  <p className="line-clamp-3 max-w-2xl text-[13px] leading-relaxed text-muted-foreground sm:line-clamp-none sm:text-sm">
                     {project.description}
                   </p>
 
-                  <ul className="flex flex-wrap gap-1.5">
+                  <ul className="flex flex-wrap gap-1 sm:gap-1.5">
                     {project.tags.map((tag) => (
                       <li
                         key={tag.name}
@@ -78,7 +78,7 @@ export function ProjectCard({
                   </ul>
                 </div>
 
-                <div className="relative z-20 flex shrink-0 gap-2">
+                <div className="relative z-20 flex shrink-0 gap-2 max-sm:-mb-1 max-sm:[&_a]:h-7 max-sm:[&_a]:px-2.5">
                   {project.link.preview && (
                     <Button variant="outline" size="sm" asChild>
                       <a

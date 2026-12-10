@@ -87,9 +87,9 @@ export function ArchitectureTabs({
   onSelectNode
 }: ArchitectureTabsProps) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Architecture Switcher Tabs */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 py-px [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
         {architectures.map((arch, idx) => {
           const isCurrent = arch.id === selectedArchId
           return (
@@ -97,7 +97,7 @@ export function ArchitectureTabs({
               key={arch.id}
               type="button"
               onClick={() => onSelectArch(arch.id)}
-              className={`group relative flex items-center gap-2 px-3 py-1.5 text-xs font-mono transition-all ${
+              className={`group relative flex shrink-0 items-center gap-2 whitespace-nowrap px-3 py-1.5 text-xs font-mono transition-all ${
                 isCurrent
                   ? 'border border-foreground/30 bg-muted/30 text-foreground font-semibold'
                   : 'border border-border/70 text-muted-foreground hover:border-foreground/20 hover:text-foreground'

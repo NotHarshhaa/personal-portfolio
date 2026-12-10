@@ -69,7 +69,7 @@ export function ProjectSearch({
   const hasActiveFilters = searchQuery.trim() !== '' || selectedTags.size > 0
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <div className="relative border-b border-border">
         <Search className="absolute top-1/2 left-0 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -78,7 +78,7 @@ export function ProjectSearch({
           placeholder="Search projects…"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="h-11 border-0 pl-6 shadow-none focus-visible:ring-0"
+          className="h-10 border-0 pl-6 shadow-none focus-visible:ring-0 sm:h-11"
         />
         {searchQuery && (
           <button
@@ -91,7 +91,7 @@ export function ProjectSearch({
         )}
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-2">
+      <div className="-mx-4 flex gap-x-4 gap-y-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
         {allTags.map((tagName) => {
           const isSelected = selectedTags.has(tagName)
           return (
@@ -101,8 +101,8 @@ export function ProjectSearch({
               onClick={() => toggleTag(tagName)}
               className={
                 isSelected
-                  ? 'text-xs font-medium text-foreground underline underline-offset-4'
-                  : 'text-xs text-muted-foreground transition-colors hover:text-foreground'
+                  ? 'shrink-0 text-xs font-medium whitespace-nowrap text-foreground underline underline-offset-4'
+                  : 'shrink-0 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground'
               }
             >
               {tagName}

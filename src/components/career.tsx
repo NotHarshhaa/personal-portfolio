@@ -9,10 +9,10 @@ export function Career() {
   const { career } = data
 
   return (
-    <section className="flex w-full flex-col gap-4 py-4 sm:py-6">
+    <section className="flex w-full flex-col gap-4 py-2 sm:py-6">
       <Frame>
         <FrameHeader label="Career / Experience" />
-        <FrameBody className="py-8 sm:py-10">
+        <FrameBody className="py-5 sm:py-10">
           <CornerHeading size="lg" className="w-fit max-w-3xl px-3 py-2 sm:px-4 sm:py-3">
             <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
               Experience across AI engineering, DevOps, and cloud.
@@ -33,7 +33,7 @@ export function Career() {
                 index < career.length - 1 ? 'border-b border-border' : undefined
               }
             >
-              <div className="grid gap-6 px-4 py-8 sm:grid-cols-[11rem_1fr] sm:gap-10 sm:px-6 sm:py-10">
+              <div className="grid gap-4 px-4 py-5 sm:grid-cols-[11rem_1fr] sm:gap-10 sm:px-6 sm:py-10">
                 <div>
                   {item.link ? (
                     <a
@@ -53,10 +53,10 @@ export function Career() {
                   </p>
                 </div>
 
-                <div className="space-y-8">
+                <div className="space-y-5 sm:space-y-8">
                   {item.jobs.map((job, i) => (
                     <div key={i}>
-                      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <div className="mb-2 flex flex-col gap-1 sm:mb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                         <CornerHeading
                           as="h2"
                           size="sm"
@@ -68,11 +68,11 @@ export function Career() {
                           {job.start} — {job.end}
                         </p>
                       </div>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1.5 sm:space-y-2">
                         {job.description.map((line, j) => (
                           <li
                             key={j}
-                            className="text-sm leading-relaxed text-muted-foreground"
+                            className="text-[13px] leading-relaxed text-muted-foreground sm:text-sm"
                           >
                             {line}
                           </li>

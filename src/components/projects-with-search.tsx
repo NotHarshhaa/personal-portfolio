@@ -44,7 +44,7 @@ export function ProjectsWithSearch() {
   })
 
   return (
-    <section className="flex w-full flex-col gap-4 py-4 sm:py-6">
+    <section className="flex w-full flex-col gap-4 py-2 sm:py-6">
       <Frame>
         <FrameHeader label="Projects / Crafts">
           {!loading && (
@@ -53,8 +53,8 @@ export function ProjectsWithSearch() {
             </span>
           )}
         </FrameHeader>
-        <FrameBody className="py-10 sm:py-12">
-          <h1 className="max-w-2xl font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
+        <FrameBody className="py-5 sm:py-12">
+          <h1 className="max-w-2xl font-heading text-2xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
             Selected work and open-source crafts.
           </h1>
         </FrameBody>
@@ -84,7 +84,7 @@ export function ProjectsWithSearch() {
         <>
           <Frame>
             <FrameHeader label="Filter" />
-            <FrameBody className="py-5">
+            <FrameBody className="py-4 sm:py-5">
               <ProjectSearch
                 key={searchResetKey}
                 projects={projects}

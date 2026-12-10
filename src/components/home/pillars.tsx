@@ -18,39 +18,41 @@ export function Pillars() {
         return (
           <article
             key={pillar.id}
-            className="group relative flex flex-col gap-4 bg-background p-5 transition-colors hover:bg-muted/20 sm:p-6"
+            className="group relative flex flex-row gap-3 bg-background p-4 transition-colors hover:bg-muted/20 sm:flex-col sm:gap-4 sm:p-6"
           >
-            <div className="flex items-start justify-between">
-              <div className="flex size-9 items-center justify-center border border-border bg-muted/30 transition-colors group-hover:border-signal/40 group-hover:bg-signal/5">
+            <div className="flex shrink-0 items-start justify-between">
+              <div className="flex size-7 items-center sm:size-9 justify-center border border-border bg-muted/30 transition-colors group-hover:border-signal/40 group-hover:bg-signal/5">
                 <Icon className="size-4 text-muted-foreground transition-colors group-hover:text-signal" />
               </div>
-              <span className="font-mono text-3xs tracking-[0.16em] text-muted-foreground/50 tabular-nums">
+              <span className="absolute top-4 right-4 font-mono text-3xs tracking-[0.16em] text-muted-foreground/50 tabular-nums sm:static">
                 {String(index + 1).padStart(2, '0')}
               </span>
             </div>
 
-            <div className="space-y-1.5">
-              <p className="font-mono text-4xs tracking-[0.18em] text-signal uppercase">
-                {pillar.kicker}
-              </p>
-              <h3 className="font-heading text-base font-semibold tracking-tight">
-                {pillar.title}
-              </h3>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {pillar.description}
-              </p>
-            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-4">
+              <div className="space-y-1.5">
+                <p className="font-mono text-4xs tracking-[0.18em] text-signal uppercase">
+                  {pillar.kicker}
+                </p>
+                <h3 className="font-heading text-base font-semibold tracking-tight">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {pillar.description}
+                </p>
+              </div>
 
-            <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
-              {pillar.tags.map(tag => (
-                <li
-                  key={tag}
-                  className="border border-border/80 px-1.5 py-0.5 font-mono text-4xs tracking-wide text-muted-foreground/80 uppercase"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+              <ul className="mt-auto flex flex-wrap gap-1 sm:gap-1.5 sm:pt-1">
+                {pillar.tags.map(tag => (
+                  <li
+                    key={tag}
+                    className="border border-border/80 px-1.5 py-0.5 font-mono text-4xs tracking-wide text-muted-foreground/80 uppercase"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </article>
         )
       })}

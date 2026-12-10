@@ -162,7 +162,7 @@ export function ArchitectureDiagrams() {
           />
         </FrameHeader>
 
-        <FrameBody className="space-y-6 py-6 sm:py-8">
+        <FrameBody className="space-y-4 py-4 sm:space-y-6 sm:py-8">
           <ArchitectureTabs
             architectures={ARCHITECTURES}
             selectedArchId={selectedArchId}

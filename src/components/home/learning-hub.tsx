@@ -44,7 +44,7 @@ export function LearningHub() {
           </span>
         </FrameHeader>
 
-        <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-border lg:grid-cols-3 xl:grid-cols-4">
           {LEARNING_HUB.map((item, index) => {
             const Icon = icons[item.title] ?? BookOpen
             const featured = index === 0
@@ -56,7 +56,7 @@ export function LearningHub() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  'group flex min-h-[8.5rem] flex-col justify-between gap-6 p-4 transition-colors sm:p-5',
+                  'group flex flex-col justify-between gap-3 p-3.5 transition-colors sm:min-h-[8.5rem] sm:gap-6 sm:p-5',
                   featured
                     ? 'bg-foreground text-background hover:bg-foreground/90'
                     : 'bg-background hover:bg-muted/25'
@@ -65,7 +65,7 @@ export function LearningHub() {
                 <div className="flex items-start justify-between">
                   <span
                     className={cn(
-                      'flex size-8 items-center justify-center border transition-colors',
+                      'flex size-7 items-center justify-center border transition-colors sm:size-8',
                       featured
                         ? 'border-background/20 bg-background/5 text-background'
                         : 'border-border bg-background text-muted-foreground group-hover:text-signal'
@@ -89,7 +89,7 @@ export function LearningHub() {
                   <div className="flex items-center justify-between gap-3">
                     <h3
                       className={cn(
-                        'text-sm font-medium transition-colors',
+                        'text-xs leading-snug font-medium transition-colors sm:text-sm',
                         !featured && 'group-hover:text-signal'
                       )}
                     >
@@ -106,7 +106,7 @@ export function LearningHub() {
                   </div>
                   <p
                     className={cn(
-                      'mt-1 text-2xs leading-relaxed',
+                      'mt-1 line-clamp-3 text-2xs leading-relaxed sm:line-clamp-none',
                       featured ? 'text-background/60' : 'text-muted-foreground'
                     )}
                   >

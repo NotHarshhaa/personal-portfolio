@@ -257,7 +257,7 @@ export function ArchitectureStudio() {
   }, [activeArch, selectedNodeId])
 
   return (
-    <div className="flex w-full flex-col gap-6 py-4 sm:py-6">
+    <div className="flex w-full flex-col gap-4 py-2 sm:gap-6 sm:py-6">
       {/* Studio Header Frame */}
       <Frame>
         <FrameHeader label="Systems Design Studio / Architecture Lab">
@@ -265,7 +265,7 @@ export function ArchitectureStudio() {
             {ARCHITECTURES.length} Production Systems
           </span>
         </FrameHeader>
-        <FrameBody className="space-y-4 py-8 sm:py-10">
+        <FrameBody className="space-y-3 py-5 sm:space-y-4 sm:py-10">
           <div className="flex flex-wrap items-center gap-2">
             <CornerBadge size="sm">LIVE ARCHITECTURE LAB</CornerBadge>
             <span className="font-mono text-xs text-muted-foreground">
@@ -274,7 +274,7 @@ export function ArchitectureStudio() {
           </div>
 
           <CornerHeading size="lg" className="w-fit max-w-4xl px-3 py-2 sm:px-4 sm:py-3">
-            <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+            <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-5xl">
               Production Architecture Blueprints
             </h1>
           </CornerHeading>
@@ -294,7 +294,7 @@ export function ArchitectureStudio() {
             Active: {activeArch.badge}
           </span>
         </FrameHeader>
-        <div className="grid grid-cols-1 divide-y divide-border md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <div className="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
           {ARCHITECTURES.map((arch) => {
             const isSelected = arch.id === selectedArchId
             return (
@@ -302,9 +302,9 @@ export function ArchitectureStudio() {
                 key={arch.id}
                 type="button"
                 onClick={() => handleSelectArch(arch.id)}
-                className={`relative flex flex-col p-4 text-left transition-all ${
+                className={`relative flex min-w-0 flex-col bg-background p-3 text-left transition-all sm:p-4 ${
                   isSelected
-                    ? 'bg-foreground/5 shadow-inner'
+                    ? 'shadow-[inset_0_0_0_100vmax_color-mix(in_oklab,var(--foreground)_5%,transparent)]'
                     : 'bg-background hover:bg-muted/30'
                 }`}
               >
@@ -319,7 +319,7 @@ export function ArchitectureStudio() {
                   >
                     {arch.badge}
                   </span>
-                  <span className="font-mono text-3xs text-muted-foreground/70 tabular-nums">
+                  <span className="shrink-0 font-mono text-3xs whitespace-nowrap text-muted-foreground/70 tabular-nums">
                     {arch.nodes.length} nodes
                   </span>
                 </div>
@@ -332,7 +332,7 @@ export function ArchitectureStudio() {
                   {arch.subtitle}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1 pt-2 border-t border-border/40">
+                <div className="mt-3 flex flex-wrap gap-1 pt-2 border-t border-border/40 sm:mt-4">
                   {arch.nodes.slice(0, 3).map((n) => (
                     <span
                       key={n.id}

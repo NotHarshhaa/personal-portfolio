@@ -19,7 +19,7 @@ export function ConnectSection() {
           </span>
         </FrameHeader>
 
-        <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-px bg-border lg:grid-cols-5">
           {links.map(link => {
             const Icon = link.icon
 
@@ -29,7 +29,7 @@ export function ConnectSection() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col gap-6 bg-background p-4 transition-colors hover:bg-muted/25 sm:col-span-1 sm:p-5 sm:last:col-span-2 lg:last:col-span-1"
+                className="group flex flex-col gap-3 bg-background p-3.5 transition-colors last:col-span-2 hover:bg-muted/25 sm:gap-6 sm:p-5 lg:last:col-span-1"
               >
                 <div className="flex items-start justify-between">
                   <span className="flex size-8 items-center justify-center border border-border bg-background transition-colors group-hover:border-foreground/30">

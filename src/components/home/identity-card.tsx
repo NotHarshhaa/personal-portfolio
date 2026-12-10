@@ -29,50 +29,52 @@ export function IdentityCard({ avatar, role }: IdentityCardProps) {
         </span>
       </div>
 
-      <div className="bg-dot-grid relative flex items-center justify-center overflow-hidden px-5 py-7 sm:px-6">
-        <div className="relative">
-          <div className="relative overflow-hidden">
-            <Corners size="lg" offset="none" />
-            <Avatar className="size-36 overflow-hidden rounded-none border border-border bg-muted sm:size-44">
-              <AvatarImage
-                src="/assets/avatar.png"
-                alt={avatar.name}
-                className="rounded-none object-cover"
+      <div className="flex max-lg:items-stretch lg:flex-col">
+        <div className="bg-dot-grid relative flex shrink-0 items-center justify-center overflow-hidden border-border p-4 max-lg:border-r sm:px-6 lg:py-7">
+          <div className="relative">
+            <div className="relative overflow-hidden">
+              <Corners size="lg" offset="none" />
+              <Avatar className="size-24 overflow-hidden rounded-none border border-border bg-muted sm:size-32 lg:size-44">
+                <AvatarImage
+                  src="/assets/avatar.png"
+                  alt={avatar.name}
+                  className="rounded-none object-cover"
+                />
+                <AvatarFallback className="rounded-none bg-muted font-heading text-3xl font-semibold tracking-wider">
+                  {avatar.initials}
+                </AvatarFallback>
+              </Avatar>
+              <span
+                aria-hidden
+                className="animate-scanline pointer-events-none absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-transparent via-signal/25 to-transparent"
               />
-              <AvatarFallback className="rounded-none bg-muted font-heading text-3xl font-semibold tracking-wider">
-                {avatar.initials}
-              </AvatarFallback>
-            </Avatar>
-            <span
-              aria-hidden
-              className="animate-scanline pointer-events-none absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-transparent via-signal/25 to-transparent"
-            />
+            </div>
+            <span className="absolute -right-2 -bottom-2 border border-border bg-background px-1.5 py-0.5 font-mono text-4xs font-semibold tracking-[0.14em] text-foreground uppercase shadow-hard sm:px-2 sm:py-1 sm:text-3xs">
+              5+ yrs
+            </span>
           </div>
-          <span className="absolute -right-2 -bottom-2 border border-border bg-background px-2 py-1 font-mono text-3xs font-semibold tracking-[0.14em] text-foreground uppercase shadow-hard">
-            5+ yrs
-          </span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 border-t border-border">
-        <div className="col-span-2 border-b border-border px-3.5 py-3">
-          <p className="font-heading text-lg font-semibold tracking-tight">
-            Harshhaa Vardhan Reddy
-          </p>
-          <p className="mt-0.5 font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase">
-            {role}
-          </p>
         </div>
 
-        <div className="flex items-center gap-1.5 border-r border-border px-3.5 py-2.5 text-2xs text-muted-foreground">
-          <MapPin className="size-3 text-muted-foreground/70" />
-          Hyderabad, IN
-        </div>
-        <div className="flex items-center justify-between px-3.5 py-2.5 font-mono text-2xs text-muted-foreground tabular-nums">
-          <span className="text-4xs tracking-[0.14em] uppercase opacity-60">
-            local
-          </span>
-          <Clock className="text-foreground" />
+        <div className="grid min-w-0 flex-1 grid-cols-1 content-center border-border lg:grid-cols-2 lg:border-t">
+          <div className="border-b border-border px-3.5 py-3 lg:col-span-2">
+            <p className="font-heading text-base leading-tight font-semibold tracking-tight sm:text-lg">
+              Harshhaa Vardhan Reddy
+            </p>
+            <p className="mt-0.5 font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase">
+              {role}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 border-border px-3.5 py-2.5 text-2xs text-muted-foreground max-lg:border-b lg:border-r">
+            <MapPin className="size-3 text-muted-foreground/70" />
+            Hyderabad, IN
+          </div>
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-2xs text-muted-foreground tabular-nums">
+            <span className="text-4xs tracking-[0.14em] uppercase opacity-60">
+              local
+            </span>
+            <Clock className="text-foreground" />
+          </div>
         </div>
       </div>
 

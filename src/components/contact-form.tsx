@@ -101,8 +101,8 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl space-y-6">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6">
         <div className="space-y-2">
           <Label htmlFor="firstName">
             First Name <span className="text-destructive">*</span>

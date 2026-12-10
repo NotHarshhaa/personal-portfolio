@@ -54,10 +54,10 @@ export function Hero() {
       : githubFollowers.toLocaleString()
 
   return (
-    <section className="relative flex w-full flex-col gap-4 py-4 sm:gap-5 sm:py-6">
+    <section className="relative flex w-full flex-col gap-4 py-2 sm:gap-5 sm:py-6">
       {/* Blueprint banner strip, flush-connected to the hero frame below */}
       <div className="flex flex-col">
-        <div className="bg-dot-grid border-border bg-background relative flex h-24 w-full shrink-0 items-center justify-center overflow-hidden border sm:h-28">
+        <div className="bg-dot-grid border-border bg-background relative flex h-16 w-full shrink-0 items-center justify-center overflow-hidden border sm:h-28">
           <SectionTicks />
           <div
             aria-hidden
@@ -91,7 +91,7 @@ export function Hero() {
 
           <FrameBody className="p-0">
             <div className="grid lg:grid-cols-[1.45fr_0.55fr]">
-              <Reveal className="p-5 sm:p-8 lg:p-10 xl:p-12">
+              <Reveal className="p-4 sm:p-8 lg:p-10 xl:p-12">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <span className="inline-flex items-center gap-1.5 border border-success/30 bg-success/5 px-2 py-1 font-mono text-4xs tracking-[0.16em] text-success uppercase">
                     <span className="relative flex size-1.5">
@@ -105,14 +105,14 @@ export function Hero() {
                   </span>
                 </div>
 
-                <h1 className="font-heading mt-5 text-[clamp(2.75rem,7vw,5.25rem)] leading-[0.92] font-semibold tracking-[-0.045em]">
+                <h1 className="font-heading mt-4 text-[clamp(2.5rem,7vw,5.25rem)] sm:mt-5 leading-[0.92] font-semibold tracking-[-0.045em]">
                   Hey, I&apos;m
                   <br />
                   <span className="text-signal">Harshhaa</span>
                   <span className="text-muted-foreground/30">.</span>
                 </h1>
 
-                <div className="mt-5 flex items-baseline gap-2">
+                <div className="mt-3 flex items-baseline gap-2 sm:mt-5">
                   <span className="font-mono text-sm text-muted-foreground/40">
                     /
                   </span>
@@ -121,36 +121,38 @@ export function Hero() {
                   </div>
                 </div>
 
-                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p className="mt-3 max-w-2xl text-sm sm:mt-5 leading-relaxed text-muted-foreground sm:text-base">
                   {about.headline}
                 </p>
 
-                <ul className="mt-5 flex flex-wrap gap-1.5">
+                <ul className="mt-4 flex flex-wrap gap-1 sm:mt-5 sm:gap-1.5">
                   {specialties.map((item) => (
                     <li
                       key={item}
-                      className="border border-border/80 px-2 py-1 font-mono text-4xs tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
+                      className="border border-border/80 px-1.5 py-0.5 font-mono text-4xs sm:px-2 sm:py-1 tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
                     >
                       {item}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Button asChild>
+                <div className="mt-5 grid grid-cols-2 items-center gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
+                  <Button asChild className="px-3 sm:px-6">
                     <Link href="/projects">
-                      Explore the work
+                      <span className="sm:hidden">View work</span>
+                      <span className="hidden sm:inline">Explore the work</span>
                       <ArrowUpRight className="size-3.5" />
                     </Link>
                   </Button>
-                  <Button variant="outline" asChild>
+                  <Button variant="outline" asChild className="px-3 sm:px-6">
                     <Link href="/contact">
-                      Start a conversation
+                      <span className="sm:hidden">Let&apos;s talk</span>
+                      <span className="hidden sm:inline">Start a conversation</span>
                       <ArrowUpRight className="size-3.5" />
                     </Link>
                   </Button>
 
-                  <div className="ml-1 flex items-center gap-1.5">
+                  <div className="col-span-2 flex items-center gap-1.5 sm:col-span-1 sm:ml-1">
                     {socials.map((link) => {
                       const Icon = link.icon
                       if (link.title === 'GitHub') {
@@ -192,7 +194,7 @@ export function Hero() {
                   </div>
                 </div>
 
-                <div className="mt-8 grid grid-cols-2 border border-border sm:grid-cols-4">
+                <div className="mt-5 grid grid-cols-2 border border-border sm:mt-8 sm:grid-cols-4">
                   {IMPACT_STATS.map((stat, index) => {
                     const displayValue =
                       stat.label === 'GitHub followers'
@@ -202,7 +204,7 @@ export function Hero() {
                       <div
                         key={stat.label}
                         className={cn(
-                          'group bg-background px-3 py-3 transition-colors hover:bg-muted/20',
+                          'group bg-background px-3 py-2.5 transition-colors sm:py-3 hover:bg-muted/20',
                           STAT_BORDER_CLASSES[index]
                         )}
                       >
@@ -218,7 +220,7 @@ export function Hero() {
                 </div>
               </Reveal>
 
-              <div className="relative border-t border-border p-5 sm:p-7 lg:border-t-0 lg:border-l lg:p-6 xl:p-8">
+              <div className="relative border-t border-border p-4 sm:p-7 lg:border-t-0 lg:border-l lg:p-6 xl:p-8">
                 <div className="sticky top-24 space-y-3">
                   <div className="flex items-center justify-between">
                     <CornerBadge className="text-3xs">

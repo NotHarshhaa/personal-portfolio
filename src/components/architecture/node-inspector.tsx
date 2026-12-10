@@ -44,11 +44,11 @@ export function NodeInspector({
   onCopyMermaid
 }: NodeInspectorProps) {
   return (
-    <div className="relative border border-border bg-background/95 p-4 sm:p-6 space-y-4">
+    <div className="relative border border-border bg-background/95 p-3 sm:p-6 space-y-3 sm:space-y-4">
       <Corners size="sm" offset="border" weight="thin" light />
 
       {/* Inspector Header & Tab Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/80 pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 border-b border-border/80 pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <CornerBadge size="sm">
@@ -142,43 +142,43 @@ export function NodeInspector({
           </div>
 
           {/* 4 Technical Architecture Specs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
-            <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 pt-1">
+            <div className="min-w-0 border border-border/70 bg-muted/10 p-2.5 space-y-1 sm:p-3">
               <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Layers className="size-3 text-foreground/70" />
                 <span>Architecture Layer</span>
               </div>
-              <p className="font-mono text-xs font-semibold text-foreground">
+              <p className="font-mono text-2xs font-semibold break-words text-foreground sm:text-xs">
                 {activeNode.specs.layer}
               </p>
             </div>
 
-            <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
+            <div className="min-w-0 border border-border/70 bg-muted/10 p-2.5 space-y-1 sm:p-3">
               <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Cpu className="size-3 text-foreground/70" />
                 <span>Scaling & Runtime</span>
               </div>
-              <p className="font-mono text-xs font-semibold text-foreground">
+              <p className="font-mono text-2xs font-semibold break-words text-foreground sm:text-xs">
                 {activeNode.specs.scaling}
               </p>
             </div>
 
-            <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
+            <div className="min-w-0 border border-border/70 bg-muted/10 p-2.5 space-y-1 sm:p-3">
               <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Shield className="size-3 text-foreground/70" />
                 <span>Security & Access</span>
               </div>
-              <p className="font-mono text-xs font-semibold text-foreground">
+              <p className="font-mono text-2xs font-semibold break-words text-foreground sm:text-xs">
                 {activeNode.specs.security}
               </p>
             </div>
 
-            <div className="border border-border/70 bg-muted/10 p-3 space-y-1">
+            <div className="min-w-0 border border-border/70 bg-muted/10 p-2.5 space-y-1 sm:p-3">
               <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground uppercase">
                 <Activity className="size-3 text-foreground/70" />
                 <span>SRE Observability</span>
               </div>
-              <p className="font-mono text-xs font-semibold text-foreground">
+              <p className="font-mono text-2xs font-semibold break-words text-foreground sm:text-xs">
                 {activeNode.specs.observability}
               </p>
             </div>
@@ -186,9 +186,9 @@ export function NodeInspector({
 
           {/* Interactive Graph Neighbors (Upstream / Downstream Traversal) */}
           {(upstreamNodes.length > 0 || downstreamNodes.length > 0) && (
-            <div className="border-t border-border/60 pt-3 flex flex-wrap items-center gap-4 text-xs font-mono">
+            <div className="border-t border-border/60 pt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono">
               {upstreamNodes.length > 0 && (
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-muted-foreground text-2xs">Inputs from:</span>
                   {upstreamNodes.map((un) => (
                     <button
@@ -203,7 +203,7 @@ export function NodeInspector({
               )}
 
               {downstreamNodes.length > 0 && (
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-muted-foreground text-2xs">Outputs to:</span>
                   {downstreamNodes.map((dn) => (
                     <button

@@ -33,12 +33,12 @@ export function Footer() {
   }
 
   return (
-    <footer className="mt-auto w-full pt-10 pb-2 sm:pt-14">
-      <StripedDivider className="mb-4" />
+    <footer className="mt-auto w-full pt-6 pb-2 sm:pt-14">
+      <StripedDivider className="mb-3 sm:mb-4" />
 
       <Frame className="overflow-hidden">
         {/* Contact CTA */}
-        <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-10 lg:p-7">
+        <div className="grid gap-4 p-4 sm:gap-6 sm:p-6 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-10 lg:p-7">
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-3xs tracking-[0.18em] uppercase">
               <span className="inline-flex items-center gap-1.5 text-muted-foreground">
@@ -55,16 +55,16 @@ export function Footer() {
               </span>
             </div>
 
-            <h2 className="mt-3 max-w-xl font-heading text-2xl font-medium tracking-tight text-balance sm:text-3xl lg:text-[2.15rem] lg:leading-[1.15]">
+            <h2 className="mt-2.5 max-w-xl font-heading text-xl font-medium sm:mt-3 tracking-tight text-balance sm:text-3xl lg:text-[2.15rem] lg:leading-[1.15]">
               Hiring an AI engineer — or shipping an agent to production?
             </h2>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground sm:text-sm">
               I build tool-enabled AI agents, secure MCP platforms, production RAG and
               MLOps tooling on AWS and Kubernetes. Open to AI Engineer, AI DevOps and
               MLOps roles.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4">
               <a
                 href="mailto:harshhaa03@gmail.com"
                 className="group inline-flex items-center gap-2 bg-foreground px-3.5 py-2 font-mono text-2xs font-semibold tracking-[0.12em] text-background uppercase transition-opacity hover:opacity-90"
@@ -134,12 +134,12 @@ export function Footer() {
         </div>
 
         {/* Directory */}
-        <div className="grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          <div className="bg-background px-4 py-4 sm:px-6">
+        <div className="grid grid-cols-2 gap-px border-t border-border bg-border lg:grid-cols-4">
+          <div className="col-span-2 bg-background px-4 py-3 sm:col-span-1 sm:px-6 sm:py-4">
             <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[0].label}
             </p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+            <ul className="mt-2.5 grid grid-cols-3 gap-x-3 gap-y-2 sm:mt-3 sm:grid-cols-2 sm:gap-x-4">
               {navLinks.map((link, index) => (
                 <li key={link.label}>
                   {link.external ? (
@@ -170,11 +170,11 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="bg-background px-4 py-4 sm:px-6">
+          <div className="min-w-0 bg-background px-4 py-3 sm:px-6 sm:py-4">
             <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[1].label}
             </p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2.5 space-y-2 sm:mt-3">
               {RESUMES.map((r) => (
                 <li key={r.id}>
                   <a
@@ -186,7 +186,7 @@ export function Footer() {
                   >
                     <Download className="size-3 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-foreground" />
                     {r.label}
-                    <span className="font-mono text-4xs text-muted-foreground/50 uppercase">pdf</span>
+                    <span className="hidden font-mono text-4xs text-muted-foreground/50 uppercase sm:inline">pdf</span>
                   </a>
                 </li>
               ))}
@@ -204,11 +204,11 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="bg-background px-4 py-4 sm:px-6">
+          <div className="col-span-2 min-w-0 bg-background px-4 py-3 max-sm:order-last sm:col-span-1 sm:px-6 sm:py-4">
             <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[2].label}
             </p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+            <ul className="mt-2.5 grid grid-cols-3 gap-x-3 gap-y-2 sm:mt-3 sm:grid-cols-2 sm:gap-x-4">
               {data.links.map(({ title, url, icon: Icon }) => (
                 <li key={title}>
                   <a
@@ -225,11 +225,11 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="bg-background px-4 py-4 sm:px-6">
+          <div className="min-w-0 bg-background px-4 py-3 sm:px-6 sm:py-4">
             <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[3].label}
             </p>
-            <div className="mt-3 grid gap-2">
+            <div className="mt-2.5 grid gap-2 sm:mt-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-3xs tracking-[0.12em] text-muted-foreground/70 uppercase">
                   Status
@@ -273,7 +273,7 @@ export function Footer() {
         </div>
 
         {/* Baseline */}
-        <div className="flex flex-col gap-2 border-t border-border bg-muted/10 px-4 py-3 font-mono text-3xs tracking-[0.1em] text-muted-foreground/80 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-1.5 border-t border-border bg-muted/10 px-4 py-2.5 font-mono sm:gap-2 sm:py-3 text-3xs tracking-[0.1em] text-muted-foreground/80 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p suppressHydrationWarning>
             © {year} Harshhaa Vardhan Reddy
             <span className="mx-2 text-border">·</span>
