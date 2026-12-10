@@ -8,27 +8,24 @@ import {
   Bot,
   Cloud,
   Cpu,
-  FileCode2,
   GitBranch,
   Layers,
   Search,
   Sparkles,
   Terminal,
-  Users,
   X
 } from 'lucide-react'
 
 const CATEGORY_ICONS: Record<string, typeof Layers> = {
-  'Platform Engineering & IDP': Layers,
-  'DevOps & CI/CD': GitBranch,
-  'AI Infrastructure & LLMOps': Cpu,
-  'GenAI, AI Agents & MCP': Bot,
-  'AI Product Development': Sparkles,
-  'Cloud & Containers': Cloud,
-  'Infrastructure as Code': FileCode2,
-  'Observability & SRE': Activity,
-  'Languages & Scripting': Terminal,
-  'Community & Open Source': Users
+  'GenAI, Agents & MCP': Bot,
+  'RAG & Retrieval': Search,
+  'LLMOps & AI Safety': Sparkles,
+  'Machine Learning & MLOps': Cpu,
+  'Cloud & Kubernetes': Cloud,
+  'CI/CD & Infrastructure as Code': GitBranch,
+  'Observability & Reliability': Activity,
+  'Languages & Backend': Terminal,
+  'Mainframe DevOps': Layers
 }
 
 export function SkillsCategorized() {
@@ -81,7 +78,7 @@ export function SkillsCategorized() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills (e.g. MCP, Kubernetes, vLLM, Terraform)..."
+              placeholder="Search skills (e.g. MCP, LangGraph, MLflow, Kubernetes)..."
               aria-label="Search skills"
               className="h-8 w-full border border-border bg-background pl-8 pr-8 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:outline-none focus:ring-0 font-mono"
             />

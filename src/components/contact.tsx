@@ -38,12 +38,12 @@ export function Contact() {
         <FrameBody className="py-8 sm:py-10">
           <CornerHeading size="lg" className="w-fit max-w-3xl px-3 py-2 sm:px-4 sm:py-3">
             <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
-              Let&apos;s build platforms and agentic systems.
+              Let&apos;s build reliable AI systems.
             </h1>
           </CornerHeading>
           <p className="mt-4 max-w-xl text-base text-muted-foreground">
-            Open to collaborations on cloud platforms, AI infrastructure, IDPs,
-            and agentic AI systems.
+            Open to AI Engineer, AI DevOps and MLOps roles — and to collaborations
+            on AI agents, MCP and production RAG.
           </p>
         </FrameBody>
       </Frame>

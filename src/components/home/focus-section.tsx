@@ -49,8 +49,8 @@ export function FocusSection() {
                   North star
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  Make shipping AI products as boring and reliable as deploying
-                  any other service.
+                  Make AI agents as safe, observable and reliable as any other
+                  production service.
                 </p>
               </div>
             </div>

@@ -9,28 +9,28 @@ export const AVATAR = {
 }
 
 export const ABOUT = {
-  role: 'Platform Engineer • DevOps • AI Infrastructure & AI Product Development',
+  role: 'AI Engineer • Generative AI & Agentic Systems • AI DevOps • MLOps',
   roles: [
-    'Platform Engineer',
-    'DevOps Engineer',
-    'AI Infrastructure Engineer',
-    'AI Product Developer',
+    'AI Engineer',
+    'Generative AI Engineer',
+    'AI DevOps Engineer',
+    'MLOps Engineer',
   ],
   headline:
-    'Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products.',
+    'Building tool-enabled AI agents, secure MCP platforms, production RAG and MLOps tooling — on cloud-native foundations.',
   title:
-    'Platform Engineer • DevOps • AI Infrastructure & AI Product Development. Based in Hyderabad, India.',
-  description: `Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products.
+    'AI Engineer • Generative AI & Agentic Systems • AI DevOps • MLOps. Based in Hyderabad, India.',
+  description: `Building tool-enabled AI agents, secure MCP platforms, production RAG and MLOps tooling — on cloud-native foundations.
 
-Platform & DevOps Foundation: 5+ years of engineering hands-on internal developer platforms (IDPs), declarative infrastructure with Terraform, Kubernetes container orchestration, and automated GitOps CI/CD pipelines across AWS and Azure.
+AI Engineering: 5+ years of software and cloud engineering, now specialising in Generative AI applications, multi-agent orchestration, Model Context Protocol (MCP) and production RAG architecture, using Python, TypeScript and Go.
 
-AI Infrastructure & LLMOps: Building scalable inference infrastructure, GPU-accelerated Kubernetes nodes, model deployment with vLLM and Ollama, vector search retrieval (Qdrant, pgvector), and MLflow experiment tracking.
+Enterprise MCP & Agents: At TCS (client: USAA) I engineered a production MCP server integrating 20+ enterprise tools with SSO and per-tool permission scoping, built VS Code AI agents with bidirectional handoffs, and shipped a Go CLI that distributes internal agents, skills and prompts to 250+ engineers.
 
-GenAI, AI Agents & MCP: Architecting autonomous agent workflows with LangGraph and LangChain, developing custom Model Context Protocol (MCP) servers to interface LLMs with cloud APIs and DevOps tooling, and multi-agent coordination (A2A).
+AI DevOps: AWS, Kubernetes (EKS), Helm, Terraform, Jenkins and GitHub Actions, Prometheus and Grafana — plus mainframe (z/OS) DevOps — with AI agents and MCP servers wired into infrastructure and incident workflows.
 
-AI Product Development: Leading the end-to-end design, implementation, and deployment of user-facing AI products, intelligent platform automation bots, and self-service developer portals.
+ML & MLOps: Scikit-learn workflows, MLflow, drift monitoring and Kubernetes-native ML tooling, from reproducible project scaffolds to model monitoring in production.
 
-Open-Source Impact: Prolific builder with 40+ production DevOps & AI project blueprints, educational docs, and open-source tooling empowering 250,000+ engineers globally.`,
+Open Source: I share DevOps, cloud and AI engineering work through open-source repositories and technical writing for the engineering community.`,
 }
 
 export const LINKS = [
@@ -74,49 +74,49 @@ export const LINKS = [
 /** Four capability pillars shown on the home page. */
 export const PILLARS = [
   {
-    id: 'platform',
-    kicker: 'Platform',
-    title: 'Developer Platforms',
-    description:
-      'Internal developer platforms, Backstage portals, golden paths, and self-service that shorten the path from idea to production.',
-    tags: ['IDP', 'Backstage', 'GitOps'],
-    icon: 'layers',
-  },
-  {
-    id: 'infra',
-    kicker: 'AI Infra',
-    title: 'AI Infrastructure',
-    description:
-      'GPU-accelerated Kubernetes, high-throughput inference with vLLM and Ollama, vector search, and dependable LLMOps foundations.',
-    tags: ['vLLM', 'GPU', 'Qdrant'],
-    icon: 'cpu',
-  },
-  {
     id: 'agents',
-    kicker: 'Agentic',
-    title: 'Autonomous Systems',
+    kicker: 'GenAI',
+    title: 'Agents & MCP',
     description:
-      'MCP servers, LangGraph workflows, and A2A coordination that let agents operate real cloud and DevOps tooling safely.',
-    tags: ['MCP', 'LangGraph', 'A2A'],
+      'Multi-agent workflows and secure MCP servers with scoped permissions, tiered safety and human-in-the-loop gates — built for enterprise systems.',
+    tags: ['MCP', 'LangGraph', 'HITL'],
     icon: 'network',
   },
   {
-    id: 'product',
-    kicker: 'Product',
-    title: 'AI Products',
+    id: 'rag',
+    kicker: 'Retrieval',
+    title: 'RAG & Evaluation',
     description:
-      'End-to-end AI products — retrieval, tool calling, evaluation, and interfaces people actually enjoy using every day.',
-    tags: ['Next.js', 'FastAPI', 'RAG'],
+      'Hybrid retrieval (dense + BM25, RRF, reranking) with citation grounding, and evaluation harnesses that catch prompt and model regressions.',
+    tags: ['Qdrant', 'BM25', 'Evals'],
     icon: 'sparkles',
+  },
+  {
+    id: 'devops',
+    kicker: 'AI DevOps',
+    title: 'Cloud & Platform',
+    description:
+      'AWS, Kubernetes, Terraform and CI/CD foundations, with AI agents wired into infrastructure tooling, mainframe workflows and incident triage.',
+    tags: ['EKS', 'Terraform', 'AIOps'],
+    icon: 'layers',
+  },
+  {
+    id: 'mlops',
+    kicker: 'MLOps',
+    title: 'ML Lifecycle',
+    description:
+      'Reproducible ML projects, experiment tracking, drift monitoring and Kubernetes-native MLflow operations — from notebook to production.',
+    tags: ['MLflow', 'Drift', 'Operators'],
+    icon: 'cpu',
   },
 ] as const
 
 /** Headline metrics pulled from the longer About copy. */
 export const IMPACT_STATS = [
-  { value: '5+', label: 'Years in platform & DevOps' },
-  { value: '40+', label: 'Production blueprints' },
+  { value: '5+', label: 'Years in cloud, DevOps & AI' },
+  { value: '20+', label: 'Enterprise MCP tools' },
+  { value: '250+', label: 'Engineers using my AI toolkit' },
   { value: '3.5K+', label: 'GitHub followers' },
-  { value: '250K+', label: 'Engineers reached' },
 ] as const
 
 /** Short descriptions for the social links shown on the home page. */
@@ -125,5 +125,5 @@ export const LINK_DESCRIPTIONS: Record<string, string> = {
   LinkedIn: 'Professional timeline & network',
   Telegram: 'DevOps community & updates',
   Blog: 'Long-form engineering notes',
-  Resume: 'Experience, stack & impact',
+  Resume: 'AI Engineer · AI DevOps · MLOps CV',
 }

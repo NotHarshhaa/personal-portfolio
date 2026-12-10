@@ -8,7 +8,7 @@ export const WELCOME_MESSAGE: AgentMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hello! I am Harshhaa's Portfolio Agent. I can answer questions about his Platform Engineering experience, AI Infrastructure & Agentic Systems work, technical stack, or open-source projects.",
+    "Hello! I am Harshhaa's Portfolio Agent. I can answer questions about his AI agents & MCP work, AI DevOps and MLOps experience, technical stack, or open-source projects.",
   timestamp: 'now',
   suggestions: INITIAL_SUGGESTIONS,
 }

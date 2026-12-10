@@ -228,7 +228,7 @@ export function Hero() {
                       live
                     </span>
                   </div>
-                  <IdentityCard avatar={avatar} role="Platform & AI Engineer" />
+                  <IdentityCard avatar={avatar} role="AI Engineer" />
                   {resume && (
                     <a
                       href={resume.url}

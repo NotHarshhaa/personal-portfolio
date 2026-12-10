@@ -84,127 +84,127 @@ export const TAGS = {
 
 export const FEATURED_PROJECTS = [
   {
-    category: 'Platform Engineering & IDP',
+    category: 'GenAI, Agents & MCP',
     items: [
       {
-        title: 'Internal Developer Platform (IDP)',
-        description: 'Self-service platform with Backstage, ArgoCD, and Kubernetes',
-        url: 'https://github.com/NotHarshhaa'
+        title: 'Mainframe MCP Server',
+        description: 'MCP server bridging AI agents with IBM z/OS via the Zowe SDK',
+        url: 'https://github.com/NotHarshhaa/mainframe-mcp-server'
       },
       {
-        title: 'Kubernetes Master Reference',
-        description: 'Production EKS/AKS cluster patterns and GitOps architecture',
-        url: 'https://github.com/NotHarshhaa/Kubernetes'
+        title: 'DevOps MCP',
+        description: 'Kubernetes, Argo CD, Prometheus & PagerDuty tools with tiered safety levels',
+        url: 'https://github.com/NotHarshhaa/devops-mcp'
+      },
+      {
+        title: 'DevOps Agent Kit',
+        description: 'Go CLI with pluggable tools and AutoGen + LangGraph agent brains',
+        url: 'https://github.com/NotHarshhaa/devops-agent-kit'
+      },
+      {
+        title: 'KubePilot',
+        description: 'Multi-agent platform to build, deploy and operate Kubernetes apps',
+        url: 'https://github.com/NotHarshhaa/kubepilot'
+      }
+    ]
+  },
+  {
+    category: 'RAG & LLMOps',
+    items: [
+      {
+        title: 'Production RAG Platform',
+        description: 'Ingestion, hybrid retrieval, grounded answers, evaluation & observability',
+        url: 'https://github.com/NotHarshhaa/production-rag-platform'
+      },
+      {
+        title: 'RepoSage',
+        description: 'Chat with any GitHub repository using RAG',
+        url: 'https://github.com/NotHarshhaa/reposage'
+      },
+      {
+        title: 'PromptDeck',
+        description: 'Build, test and compare prompts across OpenAI, Claude, Gemini & more',
+        url: 'https://github.com/NotHarshhaa/promptdeck'
+      },
+      {
+        title: 'ctxlean',
+        description: 'Cut LLM context bloat, control token usage and latency',
+        url: 'https://github.com/NotHarshhaa/ctxlean'
+      }
+    ]
+  },
+  {
+    category: 'AI DevOps & AIOps',
+    items: [
+      {
+        title: 'DevOps Incident Response Agent',
+        description: 'Investigates incidents across metrics, logs, events and deployments',
+        url: 'https://github.com/NotHarshhaa/devops-incident-agent'
+      },
+      {
+        title: 'Argus Agent',
+        description: 'Model-agnostic DevOps agent that proposes and acts with human approval',
+        url: 'https://github.com/NotHarshhaa/argus-agent'
       },
       {
         title: 'DevOps Monitoring in a Box',
-        description: 'Zero-trust observability with Prometheus, Grafana, and Loki',
-        url: 'https://github.com/NotHarshhaa'
+        description: 'One-command Prometheus, Grafana, Loki & Alertmanager stack',
+        url: 'https://github.com/NotHarshhaa/devops-monitoring-in-a-box'
       },
       {
-        title: 'DevOps Tools Collection',
-        description: 'Curated developer experience tooling and golden paths',
-        url: 'https://github.com/NotHarshhaa/devops-tools'
+        title: 'DevOps Tools Installer',
+        description: 'Microsoft Store app for DevOps tool and cloud CLI installers',
+        url: 'https://github.com/NotHarshhaa/DevOpsToolsInstaller'
       }
     ]
   },
   {
-    category: 'DevOps & GitOps Automation',
+    category: 'ML & MLOps',
+    items: [
+      {
+        title: 'MLOps Project Generator',
+        description: 'CLI & web scaffolds with MLflow, Airflow / Kubeflow, FastAPI & monitoring',
+        url: 'https://github.com/NotHarshhaa/mlops-project-generator'
+      },
+      {
+        title: 'Drift Watchdog',
+        description: 'Statistical & concept drift checks exported as Prometheus metrics',
+        url: 'https://github.com/NotHarshhaa/drift-watchdog'
+      },
+      {
+        title: 'MLflow Kubernetes Operator',
+        description: 'MLflow tracking servers and artifact stores as Kubernetes CRDs',
+        url: 'https://github.com/NotHarshhaa/mlflow-k8s-operator'
+      },
+      {
+        title: 'ML & AI Engineering Cookbook',
+        description: 'Notebooks from ML fundamentals to deep learning and NLP',
+        url: 'https://github.com/NotHarshhaa/ml-ai-engineering-cookbook'
+      }
+    ]
+  },
+  {
+    category: 'Cloud & DevOps Learning',
     items: [
       {
         title: 'DevOps Real-Time Projects Hub',
-        description: '40+ production CI/CD, Terraform, and Kubernetes deployments',
-        url: 'https://github.com/NotHarshhaa/DevOps-Projects'
+        description: 'Production CI/CD, Terraform and Kubernetes project blueprints',
+        url: 'https://projects.prodevopsguytech.com'
       },
       {
-        title: 'AWS Real-Time Deployments',
-        description: 'Terraform IaC with multi-tier VPC, EKS, and ALB architectures',
+        title: 'AWS Real-Time Projects',
+        description: 'Hands-on AWS projects from beginner to advanced',
         url: 'https://github.com/NotHarshhaa/AWS-Projects'
       },
       {
-        title: 'CI/CD Pipeline for AWS EKS',
-        description: 'Automated GitHub Actions + Helm + ArgoCD release pipeline',
+        title: 'CI/CD on EKS with GitHub Actions',
+        description: 'Build, scan and deploy microservices to Amazon EKS with Helm',
         url: 'https://github.com/NotHarshhaa/CI-CD_EKS-GitHub_Actions'
       },
       {
-        title: 'Into the DevOps',
-        description: 'Production architecture blueprints and interview master guide',
-        url: 'https://github.com/NotHarshhaa/into-the-devops'
-      }
-    ]
-  },
-  {
-    category: 'AI Infrastructure & LLMOps',
-    items: [
-      {
-        title: 'AI Platform Engineering Handbook',
-        description: 'GPU orchestration, Kubernetes inference, and vLLM serving',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'LLMOps Production Pipeline',
-        description: 'End-to-end model serving with vLLM, Ollama, and MLflow',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'Vector Search & RAG Infrastructure',
-        description: 'Low-latency retrieval with Qdrant, pgvector, and Milvus',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'MLOps Project Generator',
-        description: 'Scaffolding for reproducible ML and model registry workflows',
-        url: 'https://github.com/NotHarshhaa'
-      }
-    ]
-  },
-  {
-    category: 'GenAI, AI Agents & MCP',
-    items: [
-      {
-        title: 'DevOps Model Context Protocol (MCP) Server',
-        description: 'Exposing Kubernetes & cloud API tool calling to LLM agents',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'DevOps Incident Response Agent',
-        description: 'Autonomous AI agent troubleshooting cluster alerts via MCP',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'Mainframe MCP Server',
-        description: 'Bridging AI assistants with IBM z/OS enterprise workflows',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'Multi-Agent Orchestration Engine',
-        description: 'Agent2Agent (A2A) state machines powered by LangGraph',
-        url: 'https://github.com/NotHarshhaa'
-      }
-    ]
-  },
-  {
-    category: 'AI Product Development',
-    items: [
-      {
-        title: 'Full-Stack Agentic AI Applications',
-        description: 'Interactive AI web apps with Next.js AI SDK, FastAPI, and MCP',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'Interactive Portfolio AI Assistant',
-        description: 'In-browser agent with semantic intent resolution & system telemetry',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'DevOps Project Generator CLI',
-        description: 'Automated scaffolding generator for production platforms',
-        url: 'https://github.com/NotHarshhaa'
-      },
-      {
-        title: 'Ultimate DevOps & AI Documentation Portal',
-        description: 'Knowledge portal serving 250,000+ engineers globally',
-        url: 'https://docs.prodevopsguytech.com'
+        title: 'DevOps Interview Questions',
+        description: '2,200+ DevOps, SRE and platform interview questions',
+        url: 'https://github.com/NotHarshhaa/DevOps-Interview-Questions'
       }
     ]
   }

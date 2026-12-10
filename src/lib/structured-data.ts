@@ -18,7 +18,7 @@ export function getPersonSchema() {
     type: 'Person',
     data: {
       name: 'Harshhaa Vardhan Reddy',
-      jobTitle: 'Platform Engineer',
+      jobTitle: 'AI Engineer',
       url: 'https://harshhaareddy.com',
       sameAs: [
         'https://github.com/NotHarshhaa',
@@ -33,17 +33,17 @@ export function getPersonSchema() {
         addressCountry: 'IN'
       },
       knowsAbout: [
-        'Platform Engineering',
-        'AI Infrastructure',
-        'Agentic Systems',
-        'DevOps',
-        'MLOps',
-        'LLMOps',
+        'Generative AI',
+        'AI Agents',
+        'Multi-Agent Systems',
         'Model Context Protocol',
+        'Retrieval-Augmented Generation',
+        'LLMOps',
+        'MLOps',
+        'DevOps',
         'Kubernetes',
         'AWS',
-        'Azure',
-        'Internal Developer Platforms'
+        'Terraform'
       ]
     }
   })
@@ -56,7 +56,7 @@ export function getWebSiteSchema() {
       name: 'HARSHHAA Portfolio',
       url: 'https://harshhaareddy.com',
       description:
-        'Platform Engineer building cloud platforms, AI infrastructure, and agentic systems.',
+        'AI Engineer building AI agents, MCP platforms, RAG systems and MLOps tooling on cloud-native foundations.',
       publisher: {
         '@type': 'Person',
         name: 'Harshhaa Vardhan Reddy'

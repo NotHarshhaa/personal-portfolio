@@ -97,7 +97,7 @@ export function CommandPalette() {
       } else if (cmd === 'cat' || cmd === 'cat about.txt' || cmd === 'about') {
         output = (
           <div className="space-y-1.5 text-xs text-muted-foreground">
-            <p className="font-semibold text-foreground">Harshhaa Vardhan Reddy • Platform Engineer</p>
+            <p className="font-semibold text-foreground">Harshhaa Vardhan Reddy • AI Engineer</p>
             <p>Platforms, AI infrastructure, and agents that help teams ship faster.</p>
             <p>Specialties: Kubernetes, AWS, Terraform, Docker, MLOps, LLMOps, Model Context Protocol (MCP), and Multi-Agent Systems.</p>
             <p>Based in Hyderabad, India (IST / UTC+5:30).</p>

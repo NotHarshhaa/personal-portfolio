@@ -6,138 +6,131 @@ export interface SkillCategory {
 
 export const CATEGORIZED_SKILLS: SkillCategory[] = [
   {
-    category: 'Platform Engineering & IDP',
+    category: 'GenAI, Agents & MCP',
     items: [
-      'Platform Engineering',
-      'Internal Developer Platforms (IDP)',
-      'Backstage',
-      'Developer Experience (DevEx)',
-      'GitOps',
-      'ArgoCD',
-      'Self-Service Portals',
-      'Golden Paths'
-    ]
-  },
-  {
-    category: 'DevOps & CI/CD',
-    items: [
-      'DevOps',
-      'CI/CD Pipelines',
-      'GitHub Actions',
-      'Azure DevOps',
-      'GitLab CI',
-      'Jenkins',
-      'Helm',
-      'Argo Rollouts',
-      'Release Automation'
-    ]
-  },
-  {
-    category: 'AI Infrastructure & LLMOps',
-    items: [
-      'AI Infrastructure',
-      'LLMOps',
-      'MLOps',
-      'vLLM',
-      'Ollama',
-      'MLflow',
-      'Vector Databases (Qdrant/Milvus/pgvector)',
-      'RAG Pipelines',
-      'GPU Cluster Management'
-    ]
-  },
-  {
-    category: 'GenAI, AI Agents & MCP',
-    items: [
-      'Generative AI',
-      'AI Agents',
-      'Agentic AI Systems',
-      'Model Context Protocol (MCP)',
-      'Agent2Agent (A2A)',
+      'LLMs (OpenAI, Claude, Gemini)',
+      'Multi-Agent Systems',
+      'Agentic Handoffs',
       'LangGraph',
       'LangChain',
-      'Prompt Engineering',
-      'Context Engineering',
-      'Autonomous Workflows'
+      'AutoGen',
+      'Human-in-the-Loop (HITL)',
+      'Model Context Protocol (MCP)',
+      'MCP Server / Client SDKs',
+      'Tool Namespacing',
+      'Tiered Safety Models',
+      'Scoped Permissions',
+      'Enterprise SSO Integration'
     ]
   },
   {
-    category: 'AI Product Development',
+    category: 'RAG & Retrieval',
     items: [
-      'AI Product Development',
-      'Full-Stack AI Apps',
-      'FastAPI',
-      'Next.js AI SDK',
-      'Interactive AI Agents',
-      'Tool Calling & Function Calling',
-      'Semantic Search'
+      'Hybrid RAG',
+      'pgvector',
+      'Qdrant',
+      'Dense Retrieval (HNSW)',
+      'Sparse Retrieval (BM25)',
+      'Reciprocal Rank Fusion (RRF)',
+      'Cross-Encoder Reranking',
+      'Chunking & Grounding'
     ]
   },
   {
-    category: 'Cloud & Containers',
+    category: 'LLMOps & AI Safety',
     items: [
-      'Kubernetes (EKS/AKS)',
+      'Agent Evaluation',
+      'Context Optimization',
+      'Token Budgeting',
+      'Prompt Versioning',
+      'PII Redaction',
+      'RBAC',
+      'Claude Code',
+      'GitHub Copilot',
+      'Cursor'
+    ]
+  },
+  {
+    category: 'Machine Learning & MLOps',
+    items: [
+      'NumPy',
+      'Pandas',
+      'Scikit-learn',
+      'PyTorch',
+      'TensorFlow',
+      'Hugging Face Transformers',
+      'Feature Engineering',
+      'MLflow',
+      'Experiment Tracking',
+      'Model & Data Drift Monitoring',
+      'Airflow',
+      'Kubeflow',
+      'Kubernetes Operator SDK'
+    ]
+  },
+  {
+    category: 'Cloud & Kubernetes',
+    items: [
+      'AWS (EC2, VPC, IAM, S3, EKS, ECR, RDS, Route 53, CloudWatch)',
       'Docker',
-      'AWS',
-      'Azure',
-      'GCP',
-      'Karpenter',
-      'Container Optimization'
+      'Kubernetes',
+      'Amazon EKS',
+      'Helm'
     ]
   },
   {
-    category: 'Infrastructure as Code',
+    category: 'CI/CD & Infrastructure as Code',
     items: [
+      'Jenkins',
+      'GitHub Actions',
+      'GitLab CI/CD',
+      'Git',
       'Terraform',
-      'OpenTofu',
       'Ansible',
-      'Infrastructure as Code (IaC)',
-      'Terragrunt',
-      'Policy as Code (OPA)'
+      'Configuration Management'
     ]
   },
   {
-    category: 'Observability & SRE',
+    category: 'Observability & Reliability',
     items: [
       'Prometheus',
       'Grafana',
-      'OpenTelemetry (OTel)',
       'Loki',
       'Alertmanager',
-      'Incident Management',
-      'Observability'
+      'EFK Stack',
+      'OpenTelemetry',
+      'AI-Assisted Incident Triage'
     ]
   },
   {
-    category: 'Languages & Scripting',
+    category: 'Languages & Backend',
     items: [
       'Python',
-      'Bash / Shell Scripting',
-      'Go (Golang)',
-      'Linux Administration & Networking',
-      'REST & gRPC APIs'
+      'TypeScript',
+      'Go',
+      'Bash',
+      'FastAPI',
+      'Pydantic',
+      'REST APIs',
+      'Server-Sent Events (SSE)',
+      'Linux'
     ]
   },
   {
-    category: 'Community & Open Source',
-    items: [
-      'Open Source Leadership',
-      'Technical Writing',
-      'Community Mentorship',
-      'DevOps Blueprints'
-    ]
+    category: 'Mainframe DevOps',
+    items: ['IBM z/OS', 'Zowe SDK', 'zCM', 'zhost CI/CD', 'zDevelopers']
   }
 ]
 
 export const SPECIALTIES = [
-  'Platform Engineering',
-  'DevOps & GitOps',
-  'AI Infrastructure',
-  'LLMOps',
-  'GenAI & AI Agents',
+  'Generative AI',
+  'AI Agents & Multi-Agent Systems',
   'Model Context Protocol (MCP)',
-  'AI Product Development',
-  'Kubernetes & Cloud'
+  'Production RAG',
+  'AI DevOps & AIOps',
+  'MLOps',
+  'Kubernetes & AWS',
+  'Infrastructure as Code'
 ]
 
 // TECH_STACK maps label to category for backward compatibility across components
@@ -147,34 +140,30 @@ export const TECH_STACK = CATEGORIZED_SKILLS.map((cat) => ({
 }))
 
 export const CURRENT_FOCUS = [
-  'Platform Engineering',
-  'Internal Developer Platforms (IDP)',
-  'Self-Service Portals & Golden Paths',
-  'GitOps with ArgoCD & Flux',
-  'AI Infrastructure & GPU Orchestration',
-  'LLMOps with vLLM & Ollama',
-  'Vector Databases (Qdrant, pgvector)',
-  'Generative AI & Agentic AI Systems',
-  'Model Context Protocol (MCP)',
-  'Multi-Agent Coordination (Agent2Agent)',
-  'LangGraph & LangChain Workflows',
-  'AI Product Development & Tool Calling',
-  'Infrastructure as Code (Terraform & OpenTofu)',
-  'Zero-Trust Observability (OTel, Prometheus, Loki)',
-  'Developer Experience (DevEx)'
+  'Multi-Agent Orchestration (LangGraph)',
+  'Model Context Protocol (MCP) Servers',
+  'MCP Security: RBAC, OPA & PII Redaction',
+  'Hybrid RAG & Reranking',
+  'Agent Evaluation & Prompt Regression',
+  'Human-in-the-Loop Remediation',
+  'AI-Assisted Incident Triage',
+  'Mainframe (z/OS) AI Integration',
+  'Model Drift Monitoring',
+  'Kubernetes-native MLflow',
+  'Token Budgeting & Context Optimization'
 ]
 
 export const EXPERTISE = [
-  'Platform Engineering & IDP',
-  'Enterprise DevOps & CI/CD Pipelines',
-  'Production Kubernetes (EKS, AKS)',
-  'AI Infrastructure & GPU Clusters',
-  'LLMOps, vLLM & Local Model Serving',
-  'Autonomous AI Agents & Workflows',
-  'Model Context Protocol (MCP) Servers',
-  'RAG Architectures & Vector Search',
-  'Full-Stack AI Application Development',
-  'Infrastructure as Code (Terraform, Ansible)',
-  'Full-Stack Telemetry (OTel, Prometheus, Grafana)',
-  'Open-Source Engineering & Blueprints'
+  'Generative AI Applications',
+  'Multi-Agent Systems & Handoffs',
+  'Enterprise MCP Platforms',
+  'Least-Privilege Agent Design',
+  'RAG & Retrieval Architecture',
+  'LLM & Agent Evaluation',
+  'AWS & Amazon EKS',
+  'CI/CD (Jenkins, GitHub Actions)',
+  'Terraform & Ansible',
+  'Prometheus, Grafana & EFK',
+  'ML Workflows & MLOps Tooling',
+  'Go, Python & TypeScript'
 ]

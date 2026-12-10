@@ -15,7 +15,7 @@ export function Career() {
         <FrameBody className="py-8 sm:py-10">
           <CornerHeading size="lg" className="w-fit max-w-3xl px-3 py-2 sm:px-4 sm:py-3">
             <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
-              Experience across platform engineering, cloud, and AI infrastructure.
+              Experience across AI engineering, DevOps, and cloud.
             </h1>
           </CornerHeading>
         </FrameBody>

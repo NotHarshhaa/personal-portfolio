@@ -1,28 +1,27 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Harshhaa | Platform Engineer • DevOps • AI Infrastructure & AI Product Development',
+  title: 'Harshhaa | AI Engineer • Generative AI & Agentic Systems • AI DevOps • MLOps',
   description:
-    'Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products. Platform Engineering, DevOps, LLMOps, Kubernetes, Terraform, and GitOps.',
+    'AI Engineer building tool-enabled AI agents, secure MCP platforms, production RAG and MLOps tooling on AWS and Kubernetes.',
   keywords: [
-    'Platform Engineer',
-    'DevOps',
-    'AI Infrastructure',
+    'AI Engineer',
+    'Generative AI Engineer',
     'GenAI',
     'AI Agents',
+    'Multi-Agent Systems',
     'Model Context Protocol',
     'MCP',
+    'RAG',
     'LLMOps',
-    'AI Product Development',
-    'Kubernetes',
-    'Internal Developer Platform',
-    'IDP',
-    'ArgoCD',
-    'Terraform',
-    'vLLM',
     'LangGraph',
+    'AI DevOps Engineer',
+    'MLOps Engineer',
+    'Machine Learning Engineer',
+    'MLflow',
+    'Kubernetes',
+    'Terraform',
     'AWS',
-    'Azure',
     'Portfolio'
   ],
   authors: [{ name: 'Harshhaa Vardhan Reddy' }],
@@ -38,9 +37,9 @@ export const metadata: Metadata = {
     canonical: '/'
   },
   openGraph: {
-    title: 'Harshhaa | Platform Engineer • DevOps • AI Infrastructure & AI Product Development',
+    title: 'Harshhaa | AI Engineer • Generative AI & Agentic Systems • AI DevOps • MLOps',
     description:
-      'Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products.',
+      'AI Engineer building tool-enabled AI agents, secure MCP platforms, production RAG and MLOps tooling on AWS and Kubernetes.',
     url: 'https://harshhaareddy.com',
     siteName: 'HARSHHAA Portfolio',
     images: [
@@ -56,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Harshhaa | Platform Engineer • DevOps • AI Infrastructure & AI Product Development',
+    title: 'Harshhaa | AI Engineer • Generative AI & Agentic Systems • AI DevOps • MLOps',
     description:
-      'Building scalable developer platforms, production AI infrastructure, autonomous AI agents, MCP ecosystems, and AI products.',
+      'AI Engineer building tool-enabled AI agents, secure MCP platforms, production RAG and MLOps tooling on AWS and Kubernetes.',
     images: ['/opengraph-image.png']
   },
   robots: {
