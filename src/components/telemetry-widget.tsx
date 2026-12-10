@@ -36,6 +36,8 @@ interface TelemetryData {
 
 interface TelemetryWidgetProps {
   variant?: 'footer' | 'header'
+  /** Drop the corner marks (for use inside a grouped toolbar). */
+  bare?: boolean
 }
 
 // Shared singleton poller: the header, footer, and mobile menu each mount a
@@ -93,7 +95,7 @@ function subscribeToHealth(listener: HealthListener): () => void {
   }
 }
 
-export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
+export function TelemetryWidget({ variant = 'footer', bare = false }: TelemetryWidgetProps) {
   const [mounted, setMounted] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [latency, setLatency] = useState<number | null>(null)
@@ -133,7 +135,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
     if (variant === 'header') {
       return (
         <div className="relative flex items-center gap-1.5 px-2 py-1 text-2xs font-mono text-muted-foreground">
-          <Corners size="sm" offset="none" weight="thin" light />
+          {!bare && <Corners size="sm" offset="none" weight="thin" light />}
           <span className="size-1.5 rounded-full bg-success" />
           <span className="font-semibold text-success">HEALTHY</span>
         </div>
@@ -158,7 +160,7 @@ export function TelemetryWidget({ variant = 'footer' }: TelemetryWidgetProps) {
           aria-label="Inspect Platform Telemetry"
           className="group relative flex items-center gap-1.5 px-2 py-1 text-2xs font-mono transition-colors hover:text-foreground active:opacity-80"
         >
-          <Corners size="sm" offset="none" weight="thin" light />
+          {!bare && <Corners size="sm" offset="none" weight="thin" light />}
           <span className="relative flex size-1.5 shrink-0">
             {!hasError && (
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />

@@ -1,23 +1,25 @@
 'use client'
 
 import { Link } from 'next-view-transitions'
-import { ArrowUp, ArrowUpRight, ChevronRight, Mail, MapPin } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, ChevronRight, Download, Mail, MapPin } from 'lucide-react'
 import { navLinks, data } from '@/constants'
 import { Frame, CornerBadge } from './frame'
 import { Clock } from './ui/clock'
 import { RotatingText } from './ui/rotating-text'
 import { StripedDivider } from './striped-divider'
 import { TelemetryWidget } from './telemetry-widget'
+import { CV_URL, RESUMES, resumePdfUrl } from '@/data/personal'
 
 const footerStatusLines = [
-  'Open to new opportunities — let\u2019s talk.',
-  'Building platforms & agentic systems.',
-  'DevOps \u00b7 Cloud \u00b7 AI Infrastructure.',
+  'Open to AI Engineer, AI DevOps & MLOps roles — let\u2019s talk.',
+  'Building AI agents, MCP platforms & production RAG.',
+  'GenAI \u00b7 AI DevOps \u00b7 MLOps.',
   'Thanks for scrolling this far.'
 ]
 
 const footerSections = [
   { id: 'sitemap', label: 'Sitemap' },
+  { id: 'resumes', label: 'Resumes' },
   { id: 'elsewhere', label: 'Elsewhere' },
   { id: 'system', label: 'System' }
 ] as const
@@ -54,11 +56,12 @@ export function Footer() {
             </div>
 
             <h2 className="mt-3 max-w-xl font-heading text-2xl font-medium tracking-tight text-balance sm:text-3xl lg:text-[2.15rem] lg:leading-[1.15]">
-              Have a platform to scale or an agent to ship?
+              Hiring an AI engineer — or shipping an agent to production?
             </h2>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-              I build developer platforms, production AI infrastructure, and agentic
-              systems. Let&apos;s talk about what you&apos;re taking to production next.
+              I build tool-enabled AI agents, secure MCP platforms, production RAG and
+              MLOps tooling on AWS and Kubernetes. Open to AI Engineer, AI DevOps and
+              MLOps roles.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -77,6 +80,15 @@ export function Footer() {
                 Start a conversation
                 <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
+              <a
+                href={CV_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 px-1.5 py-2 font-mono text-2xs font-semibold tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+              >
+                View CV
+                <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
             </div>
           </div>
 
@@ -107,7 +119,7 @@ export function Footer() {
               </p>
               <p className="mt-1 flex items-center gap-1.5 font-mono text-2xs font-semibold tracking-wide text-success uppercase">
                 <span className="size-1.5 rounded-full bg-success" />
-                Open to build
+                Open to AI roles
               </p>
             </div>
             <div className="bg-background p-3">
@@ -122,8 +134,8 @@ export function Footer() {
         </div>
 
         {/* Directory */}
-        <div className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-          <div className="border-b border-border px-4 py-4 sm:border-r sm:border-b-0 sm:px-6 lg:border-b-0">
+        <div className="grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <div className="bg-background px-4 py-4 sm:px-6">
             <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[0].label}
             </p>
@@ -158,9 +170,43 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="border-b border-border px-4 py-4 sm:px-6 lg:border-r lg:border-b-0">
+          <div className="bg-background px-4 py-4 sm:px-6">
             <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
               {footerSections[1].label}
+            </p>
+            <ul className="mt-3 space-y-2">
+              {RESUMES.map((r) => (
+                <li key={r.id}>
+                  <a
+                    href={resumePdfUrl(r)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                    aria-label={`Download ${r.label} resume (PDF)`}
+                  >
+                    <Download className="size-3 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-foreground" />
+                    {r.label}
+                    <span className="font-mono text-4xs text-muted-foreground/50 uppercase">pdf</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={CV_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <ArrowUpRight className="size-3 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-foreground" />
+                  Interactive CV
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-background px-4 py-4 sm:px-6">
+            <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+              {footerSections[2].label}
             </p>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
               {data.links.map(({ title, url, icon: Icon }) => (
@@ -179,11 +225,11 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="px-4 py-4 sm:col-span-2 sm:border-t sm:border-border sm:px-6 lg:col-span-1 lg:border-t-0">
+          <div className="bg-background px-4 py-4 sm:px-6">
             <p className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-              {footerSections[2].label}
+              {footerSections[3].label}
             </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
+            <div className="mt-3 grid gap-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-3xs tracking-[0.12em] text-muted-foreground/70 uppercase">
                   Status
@@ -206,10 +252,10 @@ export function Footer() {
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2">
                 <span className="font-mono text-3xs tracking-[0.12em] text-muted-foreground/70 uppercase">
-                  Stack
+                  Hosting
                 </span>
                 <span className="font-mono text-2xs font-semibold text-foreground">
-                  K8s · AWS
+                  Vercel Edge
                 </span>
               </div>
             </div>
@@ -229,9 +275,9 @@ export function Footer() {
         {/* Baseline */}
         <div className="flex flex-col gap-2 border-t border-border bg-muted/10 px-4 py-3 font-mono text-3xs tracking-[0.1em] text-muted-foreground/80 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p suppressHydrationWarning>
-            © {year} Harshhaa
+            © {year} Harshhaa Vardhan Reddy
             <span className="mx-2 text-border">·</span>
-            <span className="text-muted-foreground/60">All systems nominal</span>
+            <span className="text-muted-foreground/60">AI Engineer · Hyderabad, India</span>
           </p>
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 tabular-nums">

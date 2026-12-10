@@ -7,7 +7,7 @@ import { Button } from './ui/button'
 import { ModeToggle } from './mode-toggle'
 import { KeyboardShortcutsModal } from './keyboard-shortcuts-modal'
 import { KeyboardShortcuts } from './keyboard-shortcuts'
-import { ChevronRight, Menu, X, Search, Sun, Moon } from 'lucide-react'
+import { ChevronRight, Menu, X, Search, Sun, Moon, Download } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { navLinks, data } from '@/constants'
 import { useState, useCallback, useEffect } from 'react'
@@ -17,6 +17,8 @@ import { HoverMark } from './hover-mark'
 import { CornerBadge } from './frame'
 import { TelemetryWidget } from './telemetry-widget'
 import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
+import { ResumeMenu } from './resume-menu'
+import { RESUMES, resumePdfUrl } from '@/data/personal'
 
 function Corners() {
   return (
@@ -41,9 +43,9 @@ function Corners() {
   )
 }
 
-/** Compact light/dark switch for the md–lg range, where the three-way
- *  ModeToggle would crowd the navigation. Icons swap via the `dark` class,
- *  so there is no hydration mismatch. */
+/** One-icon light/dark switch. Icons swap via the `dark` class, so there is
+ *  no hydration mismatch; the full light/dark/system choice stays in the
+ *  mobile menu and the command palette. */
 function ThemeCycleButton() {
   const { resolvedTheme, setTheme } = useTheme()
 
@@ -53,10 +55,10 @@ function ThemeCycleButton() {
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       aria-label="Toggle theme"
       title="Toggle theme"
-      className="inline-flex size-9 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="group/theme relative inline-flex size-8 items-center justify-center text-muted-foreground outline-none transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:text-foreground"
     >
-      <Sun className="size-4 dark:hidden" />
-      <Moon className="hidden size-4 dark:block" />
+      <Sun className="size-3.5 transition-transform duration-300 group-hover/theme:rotate-45 dark:hidden" />
+      <Moon className="hidden size-3.5 transition-transform duration-300 group-hover/theme:-rotate-12 dark:block" />
     </button>
   )
 }
@@ -132,10 +134,10 @@ export function Header() {
           <div className="relative">
             <div
               className={cn(
-                'relative flex h-12 items-center justify-between overflow-visible border border-border px-3 backdrop-blur-md transition-[background-color,box-shadow] duration-300 sm:h-14 sm:px-5',
+                'relative flex items-center justify-between overflow-visible border border-border px-3 backdrop-blur-md transition-[height,background-color,box-shadow] duration-300 sm:px-5',
                 scrolled
-                  ? 'bg-background/90 shadow-[0_12px_32px_-20px_oklch(0_0_0/0.4)]'
-                  : 'bg-background/75'
+                  ? 'h-12 bg-background/90 shadow-[0_12px_32px_-20px_oklch(0_0_0/0.4)]'
+                  : 'h-12 bg-background/75 sm:h-14'
               )}
             >
               <Corners />
@@ -160,6 +162,18 @@ export function Header() {
                 >
                   Harshhaa
                 </CornerBadge>
+                <span
+                  aria-hidden
+                  className="hidden items-center gap-2 border-l border-border pl-2.5 font-mono text-3xs font-medium tracking-[0.14em] text-muted-foreground normal-case xl:inline-flex"
+                >
+                  <span className="relative flex size-1.5">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75 motion-reduce:hidden" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-success" />
+                  </span>
+                  <span className="uppercase">AI Engineer</span>
+                  <span className="text-muted-foreground/50">· open to work</span>
+                </span>
+                <span className="sr-only">Harshhaa — AI Engineer, open to work</span>
               </Link>
 
               <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
@@ -208,37 +222,24 @@ export function Header() {
               </nav>
 
               <div className="relative z-10 flex items-center gap-1.5 sm:gap-2">
-                <Link
-                  href="/contact"
-                  className="hidden items-center gap-1.5 border border-border/70 bg-background/60 px-2 py-1 font-mono text-3xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground xl:inline-flex"
-                >
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-success" />
-                  </span>
-                  Open to work
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={openPalette}
-                  title="Command Palette (⌘K / Ctrl+K)"
-                  aria-label="Open Command Palette"
-                  className="hidden items-center gap-1.5 border border-border/70 px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground active:bg-muted/40 md:flex"
-                >
-                  <Search className="size-3 text-muted-foreground/70" />
-                  <kbd className="text-3xs font-semibold tracking-wider">⌘K</kbd>
-                </button>
-
-                <div className="hidden items-center lg:flex">
-                  <TelemetryWidget variant="header" />
-                </div>
-
-                <div className="hidden items-center md:flex lg:hidden">
+                <div className="hidden h-8 items-stretch divide-x divide-border/70 border border-border/70 bg-background/60 md:flex">
+                  <button
+                    type="button"
+                    onClick={openPalette}
+                    title="Command Palette (⌘K / Ctrl+K)"
+                    aria-label="Open Command Palette"
+                    className="inline-flex items-center gap-1.5 px-2.5 font-mono text-2xs text-muted-foreground outline-none transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60"
+                  >
+                    <Search className="size-3.5" />
+                    <kbd className="hidden text-3xs font-semibold tracking-wider lg:inline">⌘K</kbd>
+                  </button>
+                  <div className="hidden items-center lg:flex">
+                    <TelemetryWidget variant="header" bare />
+                  </div>
                   <ThemeCycleButton />
                 </div>
 
-                <ModeToggle className="hidden lg:inline-flex" />
+                <ResumeMenu className="hidden h-8 md:inline-flex" />
 
                 <Button
                   variant="ghost"
@@ -366,7 +367,33 @@ export function Header() {
                 <div className="border-t border-border bg-muted/10 p-3">
                   <div className="flex flex-col gap-2">
                     <div className="px-1 text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-                      Platform Tools
+                      Resume · PDF
+                    </div>
+
+                    <div className="grid border border-border bg-background">
+                      {RESUMES.map((r, i) => (
+                        <a
+                          key={r.id}
+                          href={resumePdfUrl(r)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={closeMobileMenu}
+                          className={cn(
+                            'flex items-center justify-between gap-3 px-3 py-2.5 transition-colors hover:bg-muted/40 active:bg-muted/60',
+                            i < RESUMES.length - 1 && 'border-b border-border'
+                          )}
+                        >
+                          <span className="flex min-w-0 flex-col">
+                            <span className="truncate text-sm font-medium text-foreground">{r.label}</span>
+                            <span className="truncate font-mono text-3xs text-muted-foreground">{r.hint}</span>
+                          </span>
+                          <Download className="size-3.5 shrink-0 text-muted-foreground" />
+                        </a>
+                      ))}
+                    </div>
+
+                    <div className="mt-1 px-1 text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                      Quick actions
                     </div>
 
                     <button

@@ -127,3 +127,36 @@ export const LINK_DESCRIPTIONS: Record<string, string> = {
   Blog: 'Long-form engineering notes',
   Resume: 'AI Engineer · AI DevOps · MLOps CV',
 }
+
+/** Role-tailored resumes (public Google Docs, exported as PDF on download). */
+export const RESUMES = [
+  {
+    id: 'ai-engineer',
+    label: 'AI Engineer',
+    hint: 'GenAI · Agents · MCP · RAG',
+    docId: '1C9bssGoVaRhsMVmDlp1hv26UKrC_LE3Mzq9BiKM5guM',
+  },
+  {
+    id: 'ai-devops',
+    label: 'AI DevOps Engineer',
+    hint: 'AWS · Kubernetes · AIOps',
+    docId: '1E_JZ_ZIXSAeFCJjAZ02kYlNZ6IzHKZHB7xNmYobQdWc',
+  },
+  {
+    id: 'ml-engineer',
+    label: 'ML / MLOps Engineer',
+    hint: 'ML · MLflow · Drift monitoring',
+    docId: '1ekBpnz0SybesEsNtotXeVztdAbtW1mdlquMNopVx7pE',
+  },
+] as const
+
+export type Resume = (typeof RESUMES)[number]
+
+export const resumePdfUrl = (r: Resume) =>
+  `https://docs.google.com/document/d/${r.docId}/export?format=pdf`
+
+export const resumeViewUrl = (r: Resume) =>
+  `https://docs.google.com/document/d/${r.docId}/view`
+
+/** Interactive, role-switchable CV. */
+export const CV_URL = 'https://cv.harshhaareddy.com'
