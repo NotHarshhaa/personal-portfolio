@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { data } from '@/constants'
-import { Card, PageHeader } from './section'
+import { PageHeader } from './section'
 
 /** Emphasises the topic in "Topic: what was done" lines so they can be scanned. */
 function Line({ text }: { text: string }) {
@@ -19,19 +19,18 @@ export function Career() {
     <>
       <PageHeader title="Experience across AI engineering, DevOps, and cloud" />
 
-      <Card className="mt-8">
-        <ol className="divide-y divide-border">
+      <ol className="mt-10 divide-y divide-border border-y border-border">
           {data.career.flatMap((entry) =>
             entry.jobs.map((job) => (
               <li
                 key={`${entry.company}-${job.title}-${job.start}`}
-                className="grid gap-x-8 gap-y-2 p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-7"
+                className="grid gap-x-8 gap-y-2 py-8 sm:grid-cols-[12rem_minmax(0,1fr)] sm:py-10"
               >
-                <p className="text-sm text-muted-foreground sm:pt-1">
+                <p className="font-medium text-muted-foreground tabular-nums sm:pt-1.5">
                   {job.start} – {job.end}
                 </p>
                 <div className="min-w-0">
-                  <h2 className="text-xl leading-snug font-semibold">{job.title}</h2>
+                  <h2 className="text-2xl leading-snug font-semibold">{job.title}</h2>
                   <p className="mt-1 flex flex-wrap items-center gap-x-2">
                     {entry.link ? (
                       <a
@@ -48,7 +47,7 @@ export function Career() {
                     )}
                     <span className="text-muted-foreground">{entry.badges.join(' · ')}</span>
                   </p>
-                  <ul className="mt-4 max-w-3xl space-y-2.5">
+                  <ul className="mt-5 max-w-3xl space-y-3 text-lg">
                     {job.description.map((line) => (
                       <li key={line} className="flex gap-3 leading-relaxed text-pretty">
                         <span
@@ -65,8 +64,7 @@ export function Career() {
               </li>
             ))
           )}
-        </ol>
-      </Card>
+      </ol>
     </>
   )
 }

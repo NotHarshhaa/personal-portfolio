@@ -1,4 +1,4 @@
-import { LinkCard, Section } from '@/components/section'
+import { LinkRow, Section } from '@/components/section'
 import { data } from '@/constants'
 import { LINK_DESCRIPTIONS } from '@/data/personal'
 
@@ -9,15 +9,10 @@ export function ConnectSection() {
 
   return (
     <Section id="elsewhere" title="Find me elsewhere">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-        {links.map((link, index) => (
-          <li
-            key={link.title}
-            className={
-              index < 3 ? 'lg:col-span-2' : 'last:sm:col-span-2 lg:col-span-3 last:lg:col-span-3'
-            }
-          >
-            <LinkCard
+      <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {links.map((link) => (
+          <li key={link.title}>
+            <LinkRow
               href={link.url}
               icon={link.icon}
               title={link.title}

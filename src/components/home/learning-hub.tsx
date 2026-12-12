@@ -12,7 +12,7 @@ import {
   Sparkles,
   SquareTerminal,
 } from 'lucide-react'
-import { LinkCard, Section } from '@/components/section'
+import { LinkRow, Section } from '@/components/section'
 import { LEARNING_HUB } from '@/data/resources'
 
 const icons: Record<string, typeof BookOpen> = {
@@ -37,10 +37,10 @@ export function LearningHub() {
       title="Learning hub"
       description={`${LEARNING_HUB.length} resources, free and open to everyone.`}
     >
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {LEARNING_HUB.map((item) => (
           <li key={item.title}>
-            <LinkCard
+            <LinkRow
               href={item.url}
               icon={icons[item.title] ?? BookOpen}
               title={item.title}

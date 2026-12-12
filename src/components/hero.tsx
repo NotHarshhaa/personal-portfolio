@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Link } from 'next-view-transitions'
-import { ArrowRight, Briefcase, Clock as ClockIcon, FileText, MapPin } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Clock as ClockIcon, FileText, MapPin } from 'lucide-react'
 import { data } from '@/constants'
 import { IMPACT_STATS, LINK_DESCRIPTIONS } from '@/data/personal'
-import { Card, StatGrid, Tags } from './section'
 import { Button } from './ui/button'
 import { Clock } from './ui/clock'
 import { ViewsCount } from './views-count'
@@ -14,7 +13,7 @@ import { ViewsCount } from './views-count'
 const SOCIALS = ['GitHub', 'LinkedIn', 'Blog']
 
 export function Hero() {
-  const { avatar, about, links, specialties } = data
+  const { avatar, about, links } = data
   const socials = links.filter((link) => SOCIALS.includes(link.title))
   const resume = links.find((link) => link.title === 'Resume')
 
@@ -37,104 +36,100 @@ export function Hero() {
   )
 
   return (
-    <section id="intro" aria-labelledby="intro-title">
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-            <span aria-hidden className="size-2 rounded-full bg-primary" />
-            Available for work
-          </p>
-          <h1
-            id="intro-title"
-            className="mt-5 text-4xl leading-[1.05] font-semibold sm:text-6xl"
-          >
-            Hey, I&apos;m <span className="text-primary">Harshhaa</span>
-          </h1>
-          <p className="mt-4 max-w-2xl font-heading text-lg font-medium text-balance sm:text-xl">
-            {(about.roles ?? [about.role]).join(' · ')}
-          </p>
-          <p className="mt-3 max-w-2xl text-lg text-pretty text-muted-foreground">
-            {about.headline}
-          </p>
+    <section
+      id="intro"
+      aria-labelledby="intro-title"
+      className="panel relative overflow-hidden rounded-3xl"
+    >
+      {/* The portrait's teal backdrop fades into the panel on its inner edges */}
+      <Image
+        src="/assets/avatar.png"
+        alt={`Portrait of ${avatar.name}`}
+        width={1254}
+        height={1254}
+        priority
+        sizes="(min-width: 1024px) 560px, 100vw"
+        className="h-80 w-full object-cover object-[50%_12%] mask-b-from-60% lg:absolute lg:top-0 lg:right-0 lg:h-[34rem] lg:w-[46%] lg:mask-b-from-75% lg:mask-l-from-55%"
+      />
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg">
-              <Link href="/projects">
-                View my work
-                <ArrowRight />
-              </Link>
-            </Button>
+      <div className="relative px-5 pb-8 max-lg:-mt-12 sm:px-8 lg:flex lg:min-h-[34rem] lg:max-w-[62%] lg:flex-col lg:justify-center lg:px-12 lg:py-12">
+        <h1
+          id="intro-title"
+          className="text-5xl leading-[0.98] font-semibold sm:text-7xl xl:text-8xl"
+        >
+          Hey, I&apos;m Harshhaa
+        </h1>
+        <p className="mt-5 max-w-xl font-heading text-xl font-medium text-balance text-primary sm:text-2xl">
+          {(about.roles ?? [about.role]).join(', ')}
+        </p>
+        <p className="mt-3 max-w-xl text-lg text-pretty text-muted-foreground">{about.headline}</p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Button asChild size="lg">
+            <Link href="/projects">
+              View my work
+              <ArrowRight />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/contact">Get in touch</Link>
+          </Button>
+          {resume && (
             <Button asChild size="lg" variant="outline">
-              <Link href="/contact">Get in touch</Link>
+              <a href={resume.url} target="_blank" rel="noopener noreferrer">
+                <FileText />
+                View resume
+              </a>
             </Button>
-            <ul className="flex items-center gap-2">
-              {socials.map(({ title, url, icon: Icon }) => (
-                <li key={title}>
-                  <Button asChild variant="outline" size="icon-round">
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={title}
-                      title={`${title}: ${LINK_DESCRIPTIONS[title] ?? ''}`}
-                    >
-                      <Icon className="size-4.5" />
-                    </a>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <Tags items={specialties} className="mt-8" />
+          )}
         </div>
 
-        <Card className="overflow-hidden max-lg:flex max-lg:items-stretch">
-          <Image
-            src="/assets/avatar.png"
-            alt={`Portrait of ${avatar.name}`}
-            width={304}
-            height={304}
-            priority
-            className="object-cover max-lg:w-2/5 max-lg:max-w-64 lg:aspect-square lg:w-full"
-          />
-          <div className="min-w-0 flex-1 p-5">
-            <p className="font-heading text-lg leading-snug font-semibold">
-              Harshhaa Vardhan Reddy
-            </p>
-            <p className="text-primary">AI Engineer</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <MapPin aria-hidden className="size-4 shrink-0" />
-                Hyderabad, India
-              </li>
-              <li className="flex items-center gap-2">
-                <ClockIcon aria-hidden className="size-4 shrink-0" />
-                <span>
-                  <Clock className="tabular-nums" /> (UTC+5:30)
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Briefcase aria-hidden className="size-4 shrink-0" />
-                5+ years of experience
-              </li>
-              <ViewsCount />
-            </ul>
-            {resume && (
-              <Button asChild variant="outline" className="mt-4 w-full">
-                <a href={resume.url} target="_blank" rel="noopener noreferrer">
-                  <FileText />
-                  View resume
-                </a>
-              </Button>
-            )}
-          </div>
-        </Card>
+        <ul className="mt-6 flex items-center gap-2">
+          {socials.map(({ title, url, icon: Icon }) => (
+            <li key={title}>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={title}
+                title={`${title}: ${LINK_DESCRIPTIONS[title] ?? ''}`}
+                className="flex size-11 items-center justify-center rounded-full bg-card transition-colors hover:bg-primary hover:text-primary-foreground"
+              >
+                <Icon className="size-4.5" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className="mt-10 sm:mt-12">
-        <StatGrid stats={stats} />
-      </div>
+      <dl className="relative grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border px-5 py-7 sm:px-8 lg:grid-cols-4 lg:px-12">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col">
+            <dt className="order-2 mt-1.5 text-muted-foreground">{stat.label}</dt>
+            <dd className="order-1 font-heading text-4xl leading-none font-semibold tabular-nums sm:text-5xl">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul className="relative flex flex-wrap gap-x-6 gap-y-2 border-t border-border px-5 py-4 text-muted-foreground sm:px-8 lg:px-12">
+        <li className="flex items-center gap-2">
+          <BadgeCheck aria-hidden className="size-4 shrink-0" />
+          Available for work
+        </li>
+        <li className="flex items-center gap-2">
+          <MapPin aria-hidden className="size-4 shrink-0" />
+          Hyderabad, India
+        </li>
+        <li className="flex items-center gap-2">
+          <ClockIcon aria-hidden className="size-4 shrink-0" />
+          <span>
+            <Clock className="tabular-nums" /> (UTC+5:30)
+          </span>
+        </li>
+        <ViewsCount />
+      </ul>
     </section>
   )
 }

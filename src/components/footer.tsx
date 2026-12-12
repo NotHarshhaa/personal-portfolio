@@ -6,7 +6,6 @@ import { Link } from 'next-view-transitions'
 import { ArrowUp, Mail } from 'lucide-react'
 import { data, navLinks } from '@/constants'
 import { CV_URL, RESUMES, resumePdfUrl } from '@/data/personal'
-import { Card } from './section'
 import { TelemetryWidget } from './telemetry-widget'
 import { Button } from './ui/button'
 import { Clock } from './ui/clock'
@@ -42,16 +41,16 @@ export function Footer() {
     <footer className="site-shell mt-14 pb-24 sm:mt-16">
       {/* The contact page already says all of this. */}
       {pathname !== '/contact' && (
-        <Card className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center lg:gap-14">
+        <section className="panel grid gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-14 lg:p-12">
           <div>
-            <h2 className="text-2xl leading-tight font-semibold sm:text-3xl">
+            <h2 className="text-3xl leading-[1.08] font-semibold sm:text-5xl">
               Hiring an AI engineer, or shipping an agent to production?
             </h2>
-            <p className="mt-3 max-w-2xl text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
               I build tool-enabled AI agents, secure MCP platforms, production RAG and MLOps
               tooling on AWS and Kubernetes. Open to AI Engineer, AI DevOps and MLOps roles.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild>
                 <a href="mailto:harshhaa03@gmail.com">
                   <Mail />
@@ -76,7 +75,7 @@ export function Footer() {
               </div>
             ))}
           </dl>
-        </Card>
+        </section>
       )}
 
       <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-[1fr_1fr_2fr]">

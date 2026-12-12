@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { CATEGORIZED_SKILLS } from '@/data/skills'
 import { cn } from '@/lib/utils'
-import { Card, Section, pillClass, pillRowClass } from './section'
+import { Section, pillClass, pillRowClass } from './section'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 
@@ -82,7 +82,7 @@ export function SkillsCategorized() {
         })}
       </div>
 
-      <Card className="mt-3">
+      <div className="mt-5 border-y border-border">
         {groups.length === 0 ? (
           <div className="p-10 text-center">
             <p className="font-medium">No matching skills</p>
@@ -93,9 +93,9 @@ export function SkillsCategorized() {
             {groups.map((group) => (
               <li
                 key={group.category}
-                className="grid gap-x-6 gap-y-3 p-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:px-6"
+                className="grid gap-x-6 gap-y-3 py-5 sm:grid-cols-[16rem_minmax(0,1fr)]"
               >
-                <h3 className="font-sans font-medium tracking-normal sm:pt-0.5">
+                <h3 className="text-lg leading-snug font-semibold">
                   {group.category}
                 </h3>
                 <ul className="flex flex-wrap content-start gap-1.5">
@@ -115,7 +115,7 @@ export function SkillsCategorized() {
             ))}
           </ul>
         )}
-      </Card>
+      </div>
     </Section>
   )
 }

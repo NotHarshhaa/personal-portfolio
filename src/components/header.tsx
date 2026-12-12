@@ -48,7 +48,7 @@ export function Header() {
   return (
     <>
       <KeyboardShortcuts onShowModal={openShortcuts} />
-      <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <header className="sticky top-0 z-50 bg-background">
         <div className="site-shell flex h-16 items-center justify-between gap-4">
           <Link
             href="/"
@@ -161,7 +161,7 @@ function NavLink({
 }
 
 const listClass =
-  'divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card'
+  'divide-y divide-border overflow-hidden rounded-2xl bg-card'
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
   return (
@@ -224,7 +224,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                 rel="noopener noreferrer"
                 aria-label={title}
                 title={title}
-                className="flex h-11 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground hover:border-primary hover:text-primary"
+                className="flex h-11 items-center justify-center rounded-2xl bg-card text-muted-foreground hover:bg-muted hover:text-primary"
               >
                 <Icon className="size-4.5" />
               </a>

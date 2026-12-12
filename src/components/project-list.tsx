@@ -1,15 +1,14 @@
 import { LinkIcon, Star } from 'lucide-react'
 import type { ProjectProps } from '@/types'
 import { GitHubIcon } from './icons/github'
-import { Card, Tags } from './section'
+import { Tags } from './section'
 import { Button } from './ui/button'
 
 type GitHubProject = ProjectProps & { stars?: number | null; language?: string | null }
 
 export function ProjectList({ projects }: { projects: ProjectProps[] }) {
   return (
-    <Card>
-      <ul className="divide-y divide-border">
+    <ul className="divide-y divide-border border-y border-border">
         {(projects as GitHubProject[]).map((project, index) => {
           const href = project.link.preview || project.link.github
           const { stars, language } = project
@@ -17,10 +16,10 @@ export function ProjectList({ projects }: { projects: ProjectProps[] }) {
           return (
             <li
               key={`${project.title}-${project.link.github ?? index}`}
-              className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8 sm:p-6"
+              className="flex flex-col gap-4 py-7 sm:flex-row sm:items-start sm:justify-between sm:gap-10"
             >
               <div className="min-w-0 flex-1">
-                <h2 className="text-lg leading-snug font-semibold">
+                <h2 className="text-2xl leading-snug font-semibold">
                   {href ? (
                     <a
                       href={href}
@@ -83,7 +82,6 @@ export function ProjectList({ projects }: { projects: ProjectProps[] }) {
             </li>
           )
         })}
-      </ul>
-    </Card>
+    </ul>
   )
 }

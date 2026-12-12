@@ -46,7 +46,7 @@ export function ChatInput({
           }}
           placeholder="Ask about AI infra, K8s, projects"
           aria-label="Message the portfolio agent"
-          className="min-h-11 w-full flex-1 resize-none rounded-xl border border-input bg-card px-3.5 py-2.5 text-base leading-snug placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-offset-0"
+          className="min-h-11 w-full flex-1 resize-none rounded-xl border border-input bg-background px-3.5 py-2.5 text-base leading-snug placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-offset-0"
         />
         <Button type="submit" size="icon" disabled={!canSend} aria-label="Send">
           <Send />

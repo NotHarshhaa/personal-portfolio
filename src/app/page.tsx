@@ -10,7 +10,7 @@ import { SkillsCategorized } from '@/components/skills-categorized'
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-14 sm:gap-16">
+    <div className="flex flex-col gap-20 sm:gap-28">
       <Hero />
       <AboutSection />
       <FeaturedProjects />

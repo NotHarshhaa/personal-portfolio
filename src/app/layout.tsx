@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { ViewTransitions } from 'next-view-transitions'
-import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
+import { Geist_Mono, Instrument_Sans, Funnel_Display } from 'next/font/google'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -20,9 +20,9 @@ const instrumentSans = Instrument_Sans({
   variable: '--font-instrument-sans'
 })
 
-const spaceGrotesk = Space_Grotesk({
+const funnelDisplay = Funnel_Display({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-funnel-display',
   display: 'swap'
 })
 
@@ -45,7 +45,7 @@ export default function RootLayout({
       className={cn(
         'font-sans antialiased overflow-y-scroll',
         instrumentSans.variable,
-        spaceGrotesk.variable,
+        funnelDisplay.variable,
         geistMono.variable
       )}
       suppressHydrationWarning
@@ -57,7 +57,7 @@ export default function RootLayout({
               <SkipToContent />
               <Header />
               <ClientLayout>
-                <main id="main-content" className="site-shell pt-8 sm:pt-12">
+                <main id="main-content" className="site-shell pt-2 sm:pt-3">
                 {children}
               </main>
                 <Footer />

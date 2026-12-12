@@ -19,13 +19,13 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="min-w-0 scroll-mt-24">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h2 id={`${id}-title`} className="text-xl font-semibold sm:text-2xl">
+          <h2 id={`${id}-title`} className="text-3xl leading-tight font-semibold sm:text-4xl">
             {title}
           </h2>
           {description && (
-            <p className="mt-1 max-w-2xl text-muted-foreground">{description}</p>
+            <p className="mt-2 max-w-2xl text-lg text-muted-foreground">{description}</p>
           )}
         </div>
         {action}
@@ -64,16 +64,16 @@ export function SectionLink({
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <header className="max-w-3xl">
-      <h1 className="text-3xl leading-tight font-semibold sm:text-4xl">{title}</h1>
-      {children && <p className="mt-3 text-lg text-muted-foreground">{children}</p>}
+    <header className="max-w-4xl pt-8 sm:pt-14">
+      <h1 className="text-4xl leading-[1.05] font-semibold sm:text-6xl">{title}</h1>
+      {children && <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{children}</p>}
     </header>
   )
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn('min-w-0 rounded-2xl border border-border bg-card', className)}>
+    <div className={cn('min-w-0 rounded-2xl bg-card', className)}>
       {children}
     </div>
   )
@@ -100,9 +100,9 @@ export function IconTile({
 }
 
 /** Icon, title and one line of text that open an external page. */
-export function LinkCard({
+export function LinkRow({
   href,
-  icon,
+  icon: Icon,
   title,
   description
 }: {
@@ -116,16 +116,20 @@ export function LinkCard({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary"
+      className="group flex h-full items-start gap-4 border-t border-border py-4"
     >
-      <IconTile icon={icon} />
+      <span aria-hidden className="mt-1 shrink-0 text-primary">
+        <Icon className="size-5" />
+      </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium">{title}</span>
-        <span className="block text-sm text-muted-foreground">{description}</span>
+        <span className="block text-lg leading-snug font-medium group-hover:text-primary group-hover:underline group-hover:underline-offset-4">
+          {title}
+        </span>
+        <span className="mt-0.5 block text-muted-foreground">{description}</span>
       </span>
       <ArrowUpRight
         aria-hidden
-        className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+        className="mt-1 size-4.5 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
       />
     </a>
   )
@@ -143,35 +147,13 @@ export function Tags({ items, className }: { items: readonly string[]; className
   )
 }
 
-export interface Stat {
-  value: ReactNode
-  label: string
-}
-
-export function StatGrid({ stats }: { stats: Stat[] }) {
-  return (
-    <Card className="overflow-hidden">
-      <dl className="-mr-px -mb-px grid grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col border-r border-b border-border p-5">
-            <dt className="order-2 mt-1 text-sm text-muted-foreground">{stat.label}</dt>
-            <dd className="order-1 font-heading text-2xl font-semibold text-primary tabular-nums sm:text-3xl">
-              {stat.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Card>
-  )
-}
-
 /** Filter pill styling, shared by every row of filters. */
 export const pillClass = (active: boolean) =>
   cn(
     'inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors',
     active
-      ? 'border-foreground bg-foreground text-background'
-      : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+      ? 'border-transparent bg-primary text-primary-foreground'
+      : 'border-transparent bg-muted text-foreground hover:bg-border'
   )
 
 /** Scrolls sideways on phones and wraps from the `sm` breakpoint up. */
