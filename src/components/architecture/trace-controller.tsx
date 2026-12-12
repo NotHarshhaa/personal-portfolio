@@ -1,11 +1,9 @@
-'use client'
-
-import React from 'react'
-import { Play, Pause, SkipForward, SkipBack } from 'lucide-react'
+import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import type { TraceStep } from '@/data/architectures'
+import { Button } from '../ui/button'
 
 interface TraceControllerProps {
-  activeStep: TraceStep | null
+  activeStep: TraceStep
   totalSteps: number
   currentTraceStep: number
   isAutoPlayingTrace: boolean
@@ -23,44 +21,47 @@ export function TraceController({
   onNextStep,
   onTogglePlay
 }: TraceControllerProps) {
-  if (!activeStep) return null
-
   return (
-    <div className="border-b border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-950/40 px-3 py-2 text-xs font-mono text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-2">
-      <div className="flex items-center gap-2 min-w-0">
-        <span className="inline-flex size-1.5 rounded-full bg-emerald-500 animate-ping" />
-        <span className="font-semibold uppercase tracking-wider shrink-0 text-2xs text-emerald-900 dark:text-emerald-200">
-          Step {activeStep.step}/{totalSteps}: {activeStep.title}
-        </span>
-        <span className="hidden sm:inline text-muted-foreground truncate">
-          — {activeStep.action} ({activeStep.narrative})
-        </span>
+    <div className="flex items-start justify-between gap-4 border-b border-border bg-primary/10 px-5 py-4">
+      {/* Fixed minimum height keeps the diagram still while the steps play. */}
+      <div className="min-h-24 min-w-0 sm:min-h-18">
+        <p className="font-medium">
+          <span className="text-primary tabular-nums">
+            Step {activeStep.step} of {totalSteps}:
+          </span>{' '}
+          {activeStep.title}
+        </p>
+        <p className="text-sm text-muted-foreground">{activeStep.action}</p>
+        <p className="text-sm text-muted-foreground max-sm:hidden">{activeStep.narrative}</p>
       </div>
-
-      <div className="flex items-center gap-1 shrink-0">
-        <button
+      <div className="flex shrink-0">
+        <Button
+          variant="ghost"
+          size="icon-round"
           onClick={onPrevStep}
           disabled={currentTraceStep === 0}
-          title="Previous Step"
-          className="p-1 text-muted-foreground hover:text-foreground disabled:opacity-30"
+          aria-label="Previous step"
         >
-          <SkipBack className="size-3.5" />
-        </button>
-        <button
+          <SkipBack />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-round"
           onClick={onTogglePlay}
-          title={isAutoPlayingTrace ? 'Pause Walkthrough' : 'Play Walkthrough'}
-          className="p-1 text-emerald-400 hover:text-emerald-300"
+          aria-label={isAutoPlayingTrace ? 'Pause walkthrough' : 'Play walkthrough'}
+          className="text-primary"
         >
-          {isAutoPlayingTrace ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-        </button>
-        <button
+          {isAutoPlayingTrace ? <Pause /> : <Play />}
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-round"
           onClick={onNextStep}
           disabled={currentTraceStep === totalSteps - 1}
-          title="Next Step"
-          className="p-1 text-muted-foreground hover:text-foreground disabled:opacity-30"
+          aria-label="Next step"
         >
-          <SkipForward className="size-3.5" />
-        </button>
+          <SkipForward />
+        </Button>
       </div>
     </div>
   )

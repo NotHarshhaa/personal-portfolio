@@ -6,18 +6,12 @@ import { cn } from '@/lib/utils'
 
 type CopyButtonProps = {
   text: string
+  label?: string
   className?: string
-  /** Always visible; otherwise revealed on parent `group` hover */
-  alwaysVisible?: boolean
 }
 
-/** Copy-to-clipboard button with a transient check confirmation.
- *  Ported from the RhythmDoshi v2 reference portfolio. */
-export function CopyButton({
-  text,
-  className,
-  alwaysVisible = false
-}: CopyButtonProps) {
+/** Copy-to-clipboard button with a transient check confirmation. */
+export function CopyButton({ text, label = 'Copy to clipboard', className }: CopyButtonProps) {
   const [copied, setCopied] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -52,17 +46,15 @@ export function CopyButton({
   return (
     <button
       type="button"
-      aria-label={copied ? 'Copied to clipboard' : 'Copy to clipboard'}
+      aria-label={copied ? 'Copied' : label}
+      title={label}
       onClick={handleCopy}
       className={cn(
-        'text-muted-foreground transition-all duration-200 hover:text-foreground',
-        alwaysVisible
-          ? 'inline-flex'
-          : 'translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100',
+        'inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
         className
       )}
     >
-      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+      {copied ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}
     </button>
   )
 }

@@ -1,27 +1,25 @@
+import { ArchitectureDiagrams } from '@/components/architecture'
+import { GitHubActivity } from '@/components/github-activity'
 import { Hero } from '@/components/hero'
 import { AboutSection } from '@/components/home/about-section'
-import { FocusSection } from '@/components/home/focus-section'
 import { ConnectSection } from '@/components/home/connect-section'
-import { GitHubActivity } from '@/components/github-activity'
-import { SkillsCategorized } from '@/components/skills-categorized'
-import { ArchitectureDiagrams } from '@/components/architecture-diagrams'
 import { FeaturedProjects } from '@/components/home/featured-projects'
+import { FocusSection } from '@/components/home/focus-section'
 import { LearningHub } from '@/components/home/learning-hub'
+import { SkillsCategorized } from '@/components/skills-categorized'
 
 export default function Home() {
   return (
-    <>
+    <div className="flex flex-col gap-14 sm:gap-16">
       <Hero />
-      <section className="flex w-full flex-col gap-4 overflow-x-clip pb-4 sm:gap-5">
-        <AboutSection />
-        <FeaturedProjects />
-        <FocusSection />
-        <ConnectSection />
-        <GitHubActivity />
-        <SkillsCategorized />
-        <ArchitectureDiagrams />
-        <LearningHub />
-      </section>
-    </>
+      <AboutSection />
+      <FeaturedProjects />
+      <FocusSection />
+      <SkillsCategorized />
+      <ArchitectureDiagrams />
+      <GitHubActivity />
+      <LearningHub />
+      <ConnectSection />
+    </div>
   )
 }

@@ -3,7 +3,6 @@
 import { Fragment } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Frame } from '../frame'
 import { AgentHeader } from './agent-header'
 import { AgentLauncher } from './launcher'
 import { ChatInput } from './chat-input'
@@ -25,7 +24,6 @@ export function AIAgentModal() {
     handleCopy,
     autoResizeInput,
     skipStream,
-    userCount,
   } = useAgentChat()
 
   const { isOpen, setIsOpen, mounted, launcherRef, dialogRef } = useAgentDialog(
@@ -40,18 +38,10 @@ export function AIAgentModal() {
 
   return (
     <>
-      {/* Floating Launcher Button */}
-      <AnimatePresence>
-        {!isOpen && (
-          <AgentLauncher
-            key="agent-launcher"
-            launcherRef={launcherRef}
-            onOpen={() => setIsOpen(true)}
-          />
-        )}
-      </AnimatePresence>
+      {/* Floating launcher button */}
+      {!isOpen && <AgentLauncher launcherRef={launcherRef} onOpen={() => setIsOpen(true)} />}
 
-      {/* Floating Blueprint Chat Drawer */}
+      {/* Chat panel */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -65,7 +55,7 @@ export function AIAgentModal() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   onClick={() => setIsOpen(false)}
-                  className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm sm:bg-background/40 sm:backdrop-blur-[2px]"
+                  className="fixed inset-0 z-[100] bg-black/50"
                 />
 
                 <motion.div
@@ -79,11 +69,10 @@ export function AIAgentModal() {
                   aria-modal="true"
                   aria-label="Harshhaa's AI Agent chat"
                   ref={dialogRef}
-                  className="fixed inset-x-2 bottom-2 z-[100] flex h-[calc(100dvh-1rem)] max-h-[92dvh] w-auto flex-col sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[560px] sm:max-h-[85vh] sm:w-[420px] md:w-[460px]"
+                  className="fixed inset-x-2 bottom-2 z-[100] flex h-[calc(100dvh-1rem)] max-h-[92dvh] w-auto flex-col sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[640px] sm:max-h-[85vh] sm:w-[460px]"
                 >
-                  <Frame className="flex h-full flex-col overflow-hidden border border-border bg-background/95 shadow-2xl backdrop-blur-xl">
+                  <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl">
                     <AgentHeader
-                      userCount={userCount}
                       onReset={handleReset}
                       onClose={() => setIsOpen(false)}
                     />
@@ -110,7 +99,7 @@ export function AIAgentModal() {
                       isLoading={isLoading}
                       streamingActive={!!streamingId}
                     />
-                  </Frame>
+                  </div>
                 </motion.div>
               </Fragment>
             )}

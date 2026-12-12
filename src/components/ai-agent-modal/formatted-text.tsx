@@ -37,7 +37,7 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
               codeIdx % 2 === 1 ? (
                 <code
                   key={`${keyPrefix}-c${codeIdx}`}
-                  className="border-border bg-muted/70 mx-px border px-1 py-px font-mono text-[0.85em] text-foreground"
+                  className="rounded-md bg-card px-1.5 py-0.5 font-mono text-[0.85em]"
                 >
                   {codePart}
                 </code>
@@ -78,7 +78,7 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
             const rawHref = match[2] ?? '#'
             const href = isSafeHref(rawHref) ? rawHref : '#'
             const linkClass =
-              'font-medium text-foreground underline decoration-border underline-offset-2 transition-colors hover:decoration-foreground'
+              'font-medium text-primary underline underline-offset-2'
             const isExternal =
               href.startsWith('http') || href.startsWith('mailto:')
 
@@ -125,9 +125,9 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
           return (
             <div
               key={idx}
-              className="flex items-start gap-2 py-0.5 pl-1 text-xs text-muted-foreground sm:text-sm"
+              className="flex items-start gap-2 py-0.5"
             >
-              <span className="text-foreground/50 select-none">•</span>
+              <span className="text-primary select-none">•</span>
               <span className="flex-1">{parseInline(line.substring(2))}</span>
             </div>
           )
@@ -139,9 +139,9 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
           return (
             <div
               key={idx}
-              className="flex items-start gap-2 py-0.5 pl-1 text-xs text-muted-foreground sm:text-sm"
+              className="flex items-start gap-2 py-0.5"
             >
-              <span className="font-mono text-foreground/50 tabular-nums select-none">
+              <span className="font-mono text-primary tabular-nums select-none">
                 {orderedMatch[1]}.
               </span>
               <span className="flex-1">
@@ -154,7 +154,7 @@ export function FormattedText({ text, onNavigate }: FormattedTextProps) {
         return (
           <p
             key={idx}
-            className="text-xs leading-relaxed text-muted-foreground sm:text-sm"
+            className="leading-relaxed"
           >
             {parseInline(line)}
           </p>

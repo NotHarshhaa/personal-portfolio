@@ -47,7 +47,7 @@ export function ProjectPagination({
         <PaginationItem>
           <PaginationPrevious
             className={cn(
-              'border border-border',
+              'border border-border bg-card',
               isFirst && 'pointer-events-none opacity-50'
             )}
             onClick={(e) => {
@@ -70,7 +70,7 @@ export function ProjectPagination({
             <PaginationItem key={entry}>
               <Button
                 variant={entry === page ? 'default' : 'ghost'}
-                size="sm"
+                size="icon"
                 onClick={() => updatePage(entry)}
                 aria-current={entry === page ? 'page' : undefined}
               >
@@ -83,7 +83,7 @@ export function ProjectPagination({
         <PaginationItem>
           <PaginationNext
             className={cn(
-              'border border-border',
+              'border border-border bg-card',
               isLast && 'pointer-events-none opacity-50'
             )}
             onClick={(e) => {

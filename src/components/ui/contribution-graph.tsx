@@ -80,10 +80,10 @@ const DEFAULT_LABELS: Labels = {
 
 const THEME = cn(
   'data-[level="0"]:fill-muted-foreground/10 dark:data-[level="0"]:fill-muted-foreground/5',
-  'data-[level="1"]:fill-signal/25',
-  'data-[level="2"]:fill-signal/45',
-  'data-[level="3"]:fill-signal/70',
-  'data-[level="4"]:fill-signal/95'
+  'data-[level="1"]:fill-primary/25',
+  'data-[level="2"]:fill-primary/45',
+  'data-[level="3"]:fill-primary/70',
+  'data-[level="4"]:fill-primary/95'
 )
 
 export type HoveredActivity = {
@@ -479,8 +479,6 @@ export const ContributionGraphCalendar = ({
     blockRadius,
     labels,
     labelHeight,
-    peakDate,
-    streakDates,
     onActivityHover,
   } = useContributionGraph()
 
@@ -570,9 +568,6 @@ export const ContributionGraphCalendar = ({
     : 0
   const arrowOffset = hovered ? hovered.x - clampedX : 0
 
-  const isPeak = hovered ? peakDate === hovered.activity.date : false
-  const isStreak = hovered ? streakDates?.has(hovered.activity.date) : false
-
   const scrollRef = useRef<HTMLDivElement>(null)
 
   // On mobile viewports, jump to the most recent activity (the right edge).
@@ -625,10 +620,10 @@ export const ContributionGraphCalendar = ({
                     key={weekIndex}
                     x={(blockSize + blockMargin) * weekIndex}
                     className={cn(
-                      'text-3xs font-mono tracking-wider uppercase transition-colors duration-150',
+                      'text-2xs transition-colors',
                       isActive
-                        ? 'fill-signal font-semibold'
-                        : 'fill-muted-foreground/60'
+                        ? 'fill-primary font-semibold'
+                        : 'fill-muted-foreground'
                     )}
                   >
                     {label}
@@ -656,7 +651,7 @@ export const ContributionGraphCalendar = ({
                   labelHeight + (blockSize + blockMargin) * 7 - blockMargin + 1
                 }
                 strokeDasharray="2 2"
-                className="stroke-signal/25 stroke-1"
+                className="stroke-primary/25 stroke-1"
               />
               <line
                 x1={0}
@@ -672,7 +667,7 @@ export const ContributionGraphCalendar = ({
                   blockSize / 2
                 }
                 strokeDasharray="2 2"
-                className="stroke-signal/20 stroke-1"
+                className="stroke-primary/20 stroke-1"
               />
               <rect
                 x={(blockSize + blockMargin) * hovered.weekIndex - 2}
@@ -682,7 +677,7 @@ export const ContributionGraphCalendar = ({
                 width={blockSize + 4}
                 height={blockSize + 4}
                 rx={blockRadius + 1}
-                className="fill-none stroke-signal stroke-[1.5]"
+                className="fill-none stroke-primary stroke-[1.5]"
               />
             </g>
           )}
@@ -713,54 +708,30 @@ export const ContributionGraphCalendar = ({
           {hovered && (
             <div
               className={cn(
-                'relative rounded-none border border-border bg-popover px-3 py-2 text-popover-foreground shadow-md',
+                'relative rounded-xl border border-border bg-popover px-3.5 py-2.5 text-popover-foreground shadow-lg',
                 isNearTop ? 'mt-2' : 'mb-2'
               )}
             >
-              {/* Corner Brackets */}
-              <span className="pointer-events-none absolute -top-px -left-px size-1.5 border-t border-l border-signal/70" />
-              <span className="pointer-events-none absolute -top-px -right-px size-1.5 border-t border-r border-signal/70" />
-              <span className="pointer-events-none absolute -bottom-px -left-px size-1.5 border-b border-l border-signal/70" />
-              <span className="pointer-events-none absolute -right-px -bottom-px size-1.5 border-r border-b border-signal/70" />
-
               <div className="flex items-center gap-2">
                 <span
                   className={cn(
                     'size-2 shrink-0 rounded-full',
                     hovered.activity.level === 0 && 'bg-muted-foreground/30',
-                    hovered.activity.level === 1 && 'bg-signal/40',
-                    hovered.activity.level === 2 && 'bg-signal/60',
-                    hovered.activity.level === 3 && 'bg-signal/85',
-                    hovered.activity.level === 4 && 'bg-signal'
+                    hovered.activity.level === 1 && 'bg-primary/40',
+                    hovered.activity.level === 2 && 'bg-primary/60',
+                    hovered.activity.level === 3 && 'bg-primary/85',
+                    hovered.activity.level === 4 && 'bg-primary'
                   )}
                 />
-                <span className="font-heading text-xs font-semibold tracking-tight text-foreground">
+                <span className="text-sm font-medium">
                   {hovered.activity.count === 0
                     ? 'No contributions'
                     : `${hovered.activity.count} contribution${hovered.activity.count === 1 ? '' : 's'}`}
                 </span>
-                {isPeak && (
-                  <span className="ml-1 inline-flex items-center gap-0.5 border border-signal/40 bg-signal/15 px-1 py-0.2 font-mono text-4xs font-bold uppercase tracking-wider text-signal">
-                    ★ Peak Day
-                  </span>
-                )}
-                {isStreak && (
-                  <span className="ml-1 inline-flex items-center gap-0.5 border border-amber-500/40 bg-amber-500/15 px-1 py-0.2 font-mono text-4xs font-bold uppercase tracking-wider text-amber-500">
-                    🔥 Streak
-                  </span>
-                )}
               </div>
-
-              <div className="mt-1 flex items-center justify-between gap-3 font-mono text-4xs text-muted-foreground">
-                <span>{formatSafeDate(hovered.activity.date)}</span>
-                <span className="uppercase text-muted-foreground/60 tracking-wider">
-                  {hovered.activity.level === 0
-                    ? 'Rest'
-                    : hovered.activity.level === 4
-                      ? 'Tier 4'
-                      : `Tier ${hovered.activity.level}`}
-                </span>
-              </div>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {formatSafeDate(hovered.activity.date)}
+              </p>
 
               {/* Arrow notch */}
               <div
@@ -849,7 +820,7 @@ export const ContributionGraphLegend = ({
   return (
     <div
       className={cn(
-        'flex items-center gap-1 font-mono text-3xs select-none',
+        'flex items-center gap-0.5 text-sm select-none',
         className
       )}
       {...props}
@@ -875,7 +846,7 @@ export const ContributionGraphLegend = ({
             }}
             title={`Level ${level}${count !== undefined ? `: ${count} days` : ''} · Click to filter`}
             className={cn(
-              'group relative rounded-none p-0.5 transition-transform duration-100 cursor-pointer focus-visible:outline-none',
+              'flex size-7 items-center justify-center rounded-lg transition-transform hover:bg-muted',
               isFiltered && 'scale-125 z-10'
             )}
           >
@@ -908,7 +879,7 @@ export const ContributionGraphLegend = ({
         <button
           type="button"
           onClick={() => setActiveFilterLevel(null)}
-          className="ml-1 cursor-pointer text-4xs text-muted-foreground hover:text-foreground underline decoration-dotted underline-offset-2"
+          className="ml-2 font-medium text-primary hover:underline"
         >
           Reset
         </button>

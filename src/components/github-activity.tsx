@@ -12,13 +12,7 @@ import {
   ContributionGraphTotalCount,
   type Activity,
 } from '@/components/ui/contribution-graph'
-import { Frame, FrameBody, FrameHeader } from './frame'
-import {
-  ArrowUpRight,
-  Flame,
-  CalendarDays,
-  GitCommitHorizontal,
-} from 'lucide-react'
+import { Card, Section, SectionLink } from './section'
 import { cn } from '@/lib/utils'
 
 const GITHUB_USERNAME = 'NotHarshhaa'
@@ -114,79 +108,36 @@ const AnimatedStatNumber = memo(function AnimatedStatNumber({
 
 type HighlightType = 'contributions' | 'active' | 'streak' | 'peak'
 
+/** Hovering or focusing a number highlights the matching days in the graph. */
 const StatCell = memo(function StatCell({
-  icon: Icon,
   label,
   numericValue,
-  hint,
   isActive,
   highlightKey,
   onHighlightChange,
 }: {
-  icon: typeof Flame
   label: string
   numericValue: number
-  hint?: string
-  isActive?: boolean
+  isActive: boolean
   highlightKey: HighlightType
-  onHighlightChange?: (key: HighlightType | null) => void
+  onHighlightChange: (key: HighlightType | null) => void
 }) {
   return (
     <div
       tabIndex={0}
-      onMouseEnter={() => onHighlightChange?.(highlightKey)}
-      onMouseLeave={() => onHighlightChange?.(null)}
-      onFocus={() => onHighlightChange?.(highlightKey)}
-      onBlur={() => onHighlightChange?.(null)}
+      onMouseEnter={() => onHighlightChange(highlightKey)}
+      onMouseLeave={() => onHighlightChange(null)}
+      onFocus={() => onHighlightChange(highlightKey)}
+      onBlur={() => onHighlightChange(null)}
       className={cn(
-        'group relative flex flex-col justify-between gap-3 bg-background p-3.5 select-none transition-colors duration-150 cursor-pointer overflow-hidden',
-        isActive ? 'bg-muted/40' : 'hover:bg-muted/20'
+        'flex flex-col border-r border-b border-border p-5 transition-colors focus-visible:-outline-offset-2',
+        isActive && 'bg-muted'
       )}
     >
-      {/* Top accent line sweep */}
-      <span
-        aria-hidden
-        className={cn(
-          'pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-signal transition-transform duration-200 origin-left',
-          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-        )}
-      />
-
-      {/* Blueprint corner bracket */}
-      <span
-        aria-hidden
-        className={cn(
-          'pointer-events-none absolute -bottom-px -right-px size-1.5 border-b border-r transition-colors duration-150',
-          isActive
-            ? 'border-signal'
-            : 'border-transparent group-hover:border-signal/80'
-        )}
-      />
-
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-4xs tracking-[0.14em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
-          {label}
-        </span>
-        <Icon
-          className={cn(
-            'size-3.5 text-muted-foreground/50 transition-transform duration-200',
-            isActive
-              ? 'text-signal scale-110'
-              : 'group-hover:text-signal group-hover:scale-110'
-          )}
-        />
-      </div>
-
-      <div>
-        <p className="font-heading text-2xl font-semibold tracking-tight tabular-nums">
-          <AnimatedStatNumber value={numericValue} />
-        </p>
-        {hint && (
-          <p className="mt-0.5 font-mono text-4xs text-muted-foreground/60 transition-colors group-hover:text-muted-foreground/80">
-            {hint}
-          </p>
-        )}
-      </div>
+      <span className="font-heading text-2xl font-semibold text-primary sm:text-3xl">
+        <AnimatedStatNumber value={numericValue} />
+      </span>
+      <span className="mt-1 text-sm text-muted-foreground">{label}</span>
     </div>
   )
 })
@@ -199,11 +150,8 @@ function parseDateClean(dateStr: string) {
   return new Date(y, (m || 1) - 1, d || 1)
 }
 
-/**
- * Isolated Telemetry HUD component.
- * Re-renders ONLY this component on cell hover, NEVER the left column or stat cards!
- */
-const TelemetryHUD = memo(function TelemetryHUD({
+/** One line above the graph that describes whatever is hovered or filtered. */
+const GraphSummary = memo(function GraphSummary({
   hoveredActivity,
   activeFilterLevel,
   highlightedType,
@@ -212,80 +160,45 @@ const TelemetryHUD = memo(function TelemetryHUD({
 }: {
   hoveredActivity: Activity | null
   activeFilterLevel: number | null
-  highlightedType: string | null
-  stats: ReturnType<typeof computeStats>
+  highlightedType: HighlightType | null
+  stats: GraphStats
   onResetFilter: () => void
 }) {
-  return (
-    <div className="flex min-h-[26px] flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
-      {hoveredActivity ? (
-        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-foreground">
-          <span className="size-2 rounded-full bg-signal" />
-          <span className="font-semibold text-signal">
-            {hoveredActivity.count}{' '}
-            {hoveredActivity.count === 1 ? 'commit' : 'commits'}
-          </span>
-          <span className="text-muted-foreground">on</span>
-          <span>
-            {format(parseDateClean(hoveredActivity.date), 'EEEE, MMM d, yyyy')}
-          </span>
-          {hoveredActivity.date === stats.bestDay.date && (
-            <span className="border border-signal/40 bg-signal/15 px-1 py-0.2 text-4xs font-bold text-signal uppercase tracking-wider">
-              ★ Year Peak
-            </span>
-          )}
-          {stats.streakDatesSet.has(hoveredActivity.date) && (
-            <span className="border border-amber-500/40 bg-warning/15 px-1 py-0.2 text-4xs font-bold text-warning uppercase tracking-wider">
-              🔥 Streak
-            </span>
-          )}
-        </div>
-      ) : activeFilterLevel !== null ? (
-        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-foreground">
-          <span className="size-2 rounded-full bg-signal" />
-          <span>
-            Filtering Tier {activeFilterLevel} (
-            {stats.levelCounts[activeFilterLevel] ?? 0} days in {stats.year})
-          </span>
-          <button
-            type="button"
-            onClick={onResetFilter}
-            className="ml-1 cursor-pointer font-bold text-signal underline decoration-dotted underline-offset-2 hover:text-foreground text-4xs"
-          >
-            Reset Filter
-          </button>
-        </div>
-      ) : highlightedType ? (
-        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-signal">
-          <span className="size-2 rounded-full bg-signal" />
-          <span className="font-semibold uppercase">
-            {highlightedType === 'peak' &&
-              `Peak day: ${stats.bestDay.count} commits on ${
-                stats.bestDay.date
-                  ? format(parseDateClean(stats.bestDay.date), 'dd MMM yyyy')
-                  : '—'
-              }`}
-            {highlightedType === 'streak' &&
-              `Current streak: ${stats.currentStreak} consecutive active days`}
-            {highlightedType === 'active' &&
-              `Active days: ${stats.activeDays} days with commits`}
-            {highlightedType === 'contributions' &&
-              `Total contributions: ${stats.total.toLocaleString('en')} commits`}
-          </span>
-        </div>
-      ) : (
-        <div className="flex items-center gap-2 font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-          <span className="size-1.5 rounded-full bg-signal/70" />
-          <span>
-            {stats.total.toLocaleString('en')} contributions in {stats.year} ·
-            hover cells or stats to inspect
-          </span>
-        </div>
-      )}
+  let text: string
+  if (hoveredActivity) {
+    const { count, date } = hoveredActivity
+    const notes = [
+      date === stats.bestDay.date && 'busiest day of the year',
+      stats.streakDatesSet.has(date) && 'part of the current streak',
+    ].filter(Boolean)
+    text = [
+      `${count} ${count === 1 ? 'contribution' : 'contributions'} on ${format(parseDateClean(date), 'EEEE, MMM d, yyyy')}`,
+      ...notes,
+    ].join(', ')
+  } else if (activeFilterLevel !== null) {
+    text = `Showing ${stats.levelCounts[activeFilterLevel] ?? 0} days at level ${activeFilterLevel}`
+  } else if (highlightedType === 'peak' && stats.bestDay.date) {
+    text = `Busiest day: ${stats.bestDay.count} contributions on ${format(parseDateClean(stats.bestDay.date), 'd MMM yyyy')}`
+  } else if (highlightedType === 'streak') {
+    text = `Current streak: ${stats.currentStreak} days in a row. Best this year: ${stats.bestStreak}`
+  } else if (highlightedType === 'active') {
+    text = `${stats.activeDays} days with at least one contribution`
+  } else {
+    text = `${stats.total.toLocaleString('en')} contributions in ${stats.year}`
+  }
 
-      <span className="font-mono text-4xs tracking-widest text-muted-foreground/50 uppercase">
-        LIVE TELEMETRY
-      </span>
+  return (
+    <div className="flex min-h-12 flex-wrap items-center gap-x-4 sm:min-h-8">
+      <p className="font-medium">{text}</p>
+      {activeFilterLevel !== null && !hoveredActivity && (
+        <button
+          type="button"
+          onClick={onResetFilter}
+          className="text-sm font-medium text-primary hover:underline"
+        >
+          Show all days
+        </button>
+      )}
     </div>
   )
 })
@@ -313,62 +226,34 @@ const ContributionGraphPanel = memo(function ContributionGraphPanel({
   onActivityHover: (activity: Activity | null) => void
 }) {
   return (
-    <>
-      <ContributionGraph
-        className="w-full max-w-full min-w-0 py-1"
-        data={activities}
-        blockSize={13}
-        blockMargin={4}
-        blockRadius={1}
-        peakDate={stats.bestDay.date || null}
-        streakDates={stats.streakDatesSet}
-        highlightedType={highlightedType}
-        activeFilterLevel={activeFilterLevel}
-        onActiveFilterLevelChange={onFilterLevelChange}
-        onActivityHover={onActivityHover}
-        levelCounts={stats.levelCounts}
-      >
-        <ContributionGraphCalendar
-          className="px-1"
-          title="GitHub Contributions"
-        >
-          {({ activity, dayIndex, weekIndex }) => (
-            <ContributionGraphBlock
-              activity={activity}
-              dayIndex={dayIndex}
-              weekIndex={weekIndex}
-            />
-          )}
-        </ContributionGraphCalendar>
-
-        <ContributionGraphFooter className="px-1 pt-1">
-          <ContributionGraphTotalCount>
-            {({ totalCount, year }) => (
-              <div className="font-mono text-3xs tracking-[0.1em] text-muted-foreground uppercase">
-                {totalCount.toLocaleString('en')} contributions in {year} on{' '}
-                <a
-                  className="text-foreground underline decoration-current/30 underline-offset-2 transition-colors hover:decoration-current"
-                  href={GITHUB_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-              </div>
-            )}
-          </ContributionGraphTotalCount>
-
-          <ContributionGraphLegend />
-        </ContributionGraphFooter>
-      </ContributionGraph>
-
-      <p className="flex flex-wrap items-center justify-between gap-1 border-t border-border/60 pt-3 font-mono text-4xs tracking-[0.1em] text-muted-foreground/50 uppercase">
-        <span>synced live from public api · interactive telemetry</span>
-        <span className="sm:hidden font-mono text-signal/80 font-medium">
-          ↔ scroll sideways
-        </span>
-      </p>
-    </>
+    <ContributionGraph
+      className="w-full max-w-full min-w-0"
+      data={activities}
+      blockSize={14}
+      blockMargin={4}
+      blockRadius={3}
+      fontSize={13}
+      peakDate={stats.bestDay.date || null}
+      streakDates={stats.streakDatesSet}
+      highlightedType={highlightedType}
+      activeFilterLevel={activeFilterLevel}
+      onActiveFilterLevelChange={onFilterLevelChange}
+      onActivityHover={onActivityHover}
+      levelCounts={stats.levelCounts}
+    >
+      <ContributionGraphCalendar title="GitHub contributions">
+        {({ activity, dayIndex, weekIndex }) => (
+          <ContributionGraphBlock
+            activity={activity}
+            dayIndex={dayIndex}
+            weekIndex={weekIndex}
+          />
+        )}
+      </ContributionGraphCalendar>
+      <ContributionGraphFooter className="justify-end">
+        <ContributionGraphLegend />
+      </ContributionGraphFooter>
+    </ContributionGraph>
   )
 })
 
@@ -423,81 +308,65 @@ export function GitHubActivity() {
 
   const stats = useMemo(
     () =>
-      activities && activities.length > 0 ? computeStats(activities) : null,
+      activities ? computeStats(activities) : null,
     [activities]
   )
 
   return (
-    <Frame id="github-activity" className="scroll-mt-24">
-      <FrameHeader label="GitHub Activity">
-        <a
-          href={GITHUB_PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-2xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
-        >
+    <Section
+      id="github-activity"
+      title="GitHub activity"
+      action={
+        <SectionLink href={GITHUB_PROFILE_URL} external>
           @{GITHUB_USERNAME}
-          <ArrowUpRight className="size-3" />
-        </a>
-      </FrameHeader>
-
-      {activities && activities.length > 0 && stats ? (
-        <FrameBody className="p-0">
-          <div className="grid lg:grid-cols-[15rem_1fr]">
-            {/* Left Column: Stat Cards (Memoized, completely isolated from cell hovers) */}
-            <div className="grid grid-cols-2 gap-px border-b border-border bg-border lg:border-r lg:border-b-0">
+        </SectionLink>
+      }
+    >
+      <Card className="overflow-hidden">
+        {stats && activities ? (
+          <>
+            <div className="-mr-px grid grid-cols-2 lg:grid-cols-4">
               <StatCell
-                icon={GitCommitHorizontal}
-                label="Contributions"
+                label="Contributions this year"
                 numericValue={stats.total}
-                hint="in the current year"
                 isActive={highlightedType === 'contributions'}
                 highlightKey="contributions"
                 onHighlightChange={handleHighlightChange}
               />
               <StatCell
-                icon={CalendarDays}
                 label="Active days"
                 numericValue={stats.activeDays}
-                hint="days with a commit"
                 isActive={highlightedType === 'active'}
                 highlightKey="active"
                 onHighlightChange={handleHighlightChange}
               />
               <StatCell
-                icon={Flame}
-                label="Current streak"
+                label={`Day streak (best ${stats.bestStreak})`}
                 numericValue={stats.currentStreak}
-                hint={`best ${stats.bestStreak} days`}
                 isActive={highlightedType === 'streak'}
                 highlightKey="streak"
                 onHighlightChange={handleHighlightChange}
               />
               <StatCell
-                icon={Flame}
-                label="Peak day"
-                numericValue={stats.bestDay.count}
-                hint={
+                label={
                   stats.bestDay.date
-                    ? format(parseDateClean(stats.bestDay.date), 'dd MMM')
-                    : '—'
+                    ? `Busiest day (${format(parseDateClean(stats.bestDay.date), 'd MMM')})`
+                    : 'Busiest day'
                 }
+                numericValue={stats.bestDay.count}
                 isActive={highlightedType === 'peak'}
                 highlightKey="peak"
                 onHighlightChange={handleHighlightChange}
               />
             </div>
-
-            {/* Right Column: Dynamic HUD & Fast Contribution Grid */}
-            <div className="flex flex-col justify-center gap-4 p-4 sm:p-6 min-w-0 w-full overflow-hidden">
-              <TelemetryHUD
+            <div className="space-y-3 p-5 sm:p-6">
+              <GraphSummary
                 hoveredActivity={hoveredActivity}
                 activeFilterLevel={activeFilterLevel}
                 highlightedType={highlightedType}
                 stats={stats}
                 onResetFilter={handleResetFilter}
               />
-
               <ContributionGraphPanel
                 activities={activities}
                 stats={stats}
@@ -507,47 +376,25 @@ export function GitHubActivity() {
                 onActivityHover={setHoveredActivity}
               />
             </div>
-          </div>
-        </FrameBody>
-      ) : (
-        <FrameBody>
-          {failed ? (
-            <p className="text-sm text-muted-foreground">
-              Couldn&apos;t load GitHub activity right now.{' '}
-              <a
-                className="text-foreground underline decoration-current/30 underline-offset-2 transition-colors hover:decoration-current"
-                href={GITHUB_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View the profile on GitHub
-              </a>
-              .
-            </p>
-          ) : (
-            <div className="py-8">
-              <div className="flex flex-col gap-3 opacity-60">
-                <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                  <div className="h-3 w-36 bg-muted-foreground/15" />
-                  <div className="h-3 w-24 bg-muted-foreground/15" />
-                </div>
-                <div className="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto py-2">
-                  {Array.from({ length: 53 * 7 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="size-3 rounded-[1px] bg-muted-foreground/10"
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center justify-between pt-1">
-                  <div className="h-2.5 w-44 bg-muted-foreground/15" />
-                  <div className="h-2.5 w-28 bg-muted-foreground/15" />
-                </div>
-              </div>
-            </div>
-          )}
-        </FrameBody>
-      )}
-    </Frame>
+          </>
+        ) : failed ? (
+          <p className="p-6">
+            Couldn&apos;t load GitHub activity right now.{' '}
+            <a
+              className="font-medium text-primary hover:underline"
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View the profile on GitHub
+            </a>
+          </p>
+        ) : (
+          <p role="status" className="flex h-80 items-center justify-center text-muted-foreground">
+            Loading GitHub activity…
+          </p>
+        )}
+      </Card>
+    </Section>
   )
 }

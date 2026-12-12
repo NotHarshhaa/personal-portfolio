@@ -3,13 +3,13 @@
 import { useState, useEffect } from 'react'
 import { usePagination } from '@/hook/use-pagination'
 import { Button } from './ui/button'
-import { ProjectCard } from './project-card'
+import { ProjectList } from './project-list'
 import { ProjectPagination } from './project-pagination'
 import { ProjectSearch } from './project-search'
 import { Loader2 } from 'lucide-react'
 import type { ProjectProps } from '@/types'
 import { getAllProjects } from '@/lib/github'
-import { Frame, FrameBody, FrameHeader } from './frame'
+import { Card, PageHeader } from './section'
 
 export function ProjectsWithSearch() {
   const [projects, setProjects] = useState<ProjectProps[]>([])
@@ -44,91 +44,67 @@ export function ProjectsWithSearch() {
   })
 
   return (
-    <section className="flex w-full flex-col gap-4 py-2 sm:py-6">
-      <Frame>
-        <FrameHeader label="Projects / Crafts">
-          {!loading && (
-            <span className="font-mono text-2xs text-muted-foreground tabular-nums">
-              {githubCount > 0 ? `${githubCount} repos · ${projects.length} total` : `${projects.length} projects`}
-            </span>
-          )}
-        </FrameHeader>
-        <FrameBody className="py-5 sm:py-12">
-          <h1 className="max-w-2xl font-heading text-2xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
-            Selected work and open-source crafts.
-          </h1>
-        </FrameBody>
-      </Frame>
+    <>
+      <PageHeader title="Selected work and open-source projects">
+        {loading || error
+          ? 'Projects and repositories from GitHub.'
+          : githubCount > 0
+            ? `${projects.length} projects, including ${githubCount} live from GitHub.`
+            : `${projects.length} projects.`}
+      </PageHeader>
 
-      {loading ? (
-        <Frame>
-          <FrameBody className="flex min-h-[200px] flex-col items-center justify-center gap-3">
-            <Loader2 className="size-5 animate-spin text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">Loading projects…</p>
-          </FrameBody>
-        </Frame>
-      ) : error ? (
-        <Frame>
-          <FrameBody className="flex min-h-[200px] flex-col items-center justify-center gap-4">
-            <p className="text-sm text-destructive">{error}</p>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => window.location.reload()}
-            >
+      <div className="mt-8">
+        {loading ? (
+          <Card className="flex min-h-60 flex-col items-center justify-center gap-3 text-muted-foreground">
+            <Loader2 aria-hidden className="size-6 animate-spin" />
+            <p role="status">Loading projects…</p>
+          </Card>
+        ) : error ? (
+          <Card className="flex min-h-60 flex-col items-center justify-center gap-4 p-6 text-center">
+            <p role="alert">{error}</p>
+            <Button variant="outline" onClick={() => window.location.reload()}>
               Try again
             </Button>
-          </FrameBody>
-        </Frame>
-      ) : (
-        <>
-          <Frame>
-            <FrameHeader label="Filter" />
-            <FrameBody className="py-4 sm:py-5">
-              <ProjectSearch
-                key={searchResetKey}
-                projects={projects}
-                onFilterChange={setFilteredProjects}
-              />
-            </FrameBody>
-          </Frame>
+          </Card>
+        ) : (
+          <>
+            <ProjectSearch
+              key={searchResetKey}
+              projects={projects}
+              onFilterChange={setFilteredProjects}
+            />
 
-          {currentProjects.length === 0 ? (
-            <Frame>
-              <FrameBody className="flex min-h-[160px] flex-col items-center justify-center gap-4">
-                <p className="text-sm text-muted-foreground">
-                  No projects match your filters.
-                </p>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setSearchResetKey((prev) => prev + 1)
-                    setFilteredProjects(projects)
-                  }}
-                >
-                  Clear filters
-                </Button>
-              </FrameBody>
-            </Frame>
-          ) : (
-            <>
-              <ProjectCard projects={currentProjects} />
-              {totalPages > 1 && (
-                <Frame>
-                  <FrameBody className="flex justify-center py-4">
-                    <ProjectPagination
-                      page={page}
-                      totalPages={totalPages}
-                      updatePage={updatePage}
-                    />
-                  </FrameBody>
-                </Frame>
+            <div className="mt-4">
+              {currentProjects.length === 0 ? (
+                <Card className="flex min-h-48 flex-col items-center justify-center gap-4 p-6 text-center">
+                  <p>No projects match your filters.</p>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setSearchResetKey((prev) => prev + 1)
+                      setFilteredProjects(projects)
+                    }}
+                  >
+                    Clear filters
+                  </Button>
+                </Card>
+              ) : (
+                <ProjectList projects={currentProjects} />
               )}
-            </>
-          )}
-        </>
-      )}
-    </section>
+            </div>
+
+            {totalPages > 1 && (
+              <div className="mt-6">
+                <ProjectPagination
+                  page={page}
+                  totalPages={totalPages}
+                  updatePage={updatePage}
+                />
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </>
   )
 }

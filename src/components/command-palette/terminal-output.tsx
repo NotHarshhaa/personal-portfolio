@@ -12,24 +12,23 @@ export function TerminalOutput({ logs, onClear }: TerminalOutputProps) {
   if (logs.length === 0) return null
 
   return (
-    <div className="border-b border-border bg-black/5 dark:bg-black/30 p-3 sm:p-4 font-mono space-y-3 max-h-48 overflow-y-auto">
-      <div className="flex items-center justify-between text-3xs text-muted-foreground/60 border-b border-border/40 pb-1">
-        <span>TERMINAL OUTPUT BUFFER</span>
-        <button
-          onClick={onClear}
-          className="hover:text-foreground underline"
-        >
-          Clear buffer
+    <div className="max-h-60 shrink-0 space-y-4 overflow-y-auto border-b border-border bg-muted px-5 py-3">
+      <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <span>Output</span>
+        <button type="button" onClick={onClear} className="min-h-8 hover:text-foreground hover:underline">
+          Clear
         </button>
       </div>
       {logs.map((log) => (
-        <div key={log.id} className="space-y-1">
-          <div className="flex items-center gap-2 text-2xs text-foreground/80">
-            <span className="text-success select-none">❯</span>
-            <span className="font-semibold">{log.command}</span>
-            <span className="text-4xs text-muted-foreground/50 ml-auto">{log.timestamp}</span>
+        <div key={log.id}>
+          <div className="flex items-baseline gap-2 text-sm">
+            <span aria-hidden className="text-primary select-none">
+              ❯
+            </span>
+            <code className="font-medium">{log.command}</code>
+            <span className="ml-auto text-muted-foreground">{log.timestamp}</span>
           </div>
-          <div className="pl-4 py-0.5">{log.output}</div>
+          <div className="mt-1 pl-5">{log.output}</div>
         </div>
       ))}
     </div>

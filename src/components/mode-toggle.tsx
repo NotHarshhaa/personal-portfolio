@@ -1,47 +1,35 @@
 'use client'
 
-import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { Monitor, Moon, Sun } from 'lucide-react'
+import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
 
-const options = [
+const OPTIONS = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'system', label: 'System', icon: Monitor },
   { value: 'dark', label: 'Dark', icon: Moon }
 ] as const
 
-export function ModeToggle({ className }: { className?: string }) {
+const subscribe = () => () => {}
+
+export function ModeToggle() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
-    return (
-      <div
-        className={cn(
-          'inline-flex h-9 w-[6.75rem] border border-transparent',
-          className
-        )}
-        aria-hidden
-      />
-    )
-  }
+  // The stored theme is only known in the browser.
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
 
   return (
     <div
       role="group"
       aria-label="Theme"
-      className={cn(
-        'inline-flex h-9 items-stretch border border-border bg-background',
-        className
-      )}
+      className="inline-flex rounded-full border border-border bg-card p-1"
     >
-      {options.map(({ value, label, icon: Icon }) => {
-        const active = theme === value
+      {OPTIONS.map(({ value, label, icon: Icon }) => {
+        const active = mounted && theme === value
         return (
           <button
             key={value}
@@ -51,14 +39,13 @@ export function ModeToggle({ className }: { className?: string }) {
             aria-pressed={active}
             title={label}
             className={cn(
-              'flex size-9 items-center justify-center transition-colors',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset',
+              'flex h-9 w-11 items-center justify-center rounded-full transition-colors',
               active
                 ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                : 'text-muted-foreground hover:text-foreground'
             )}
           >
-            <Icon className="size-3.5" strokeWidth={2} />
+            <Icon className="size-4" />
           </button>
         )
       })}

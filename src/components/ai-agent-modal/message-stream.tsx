@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { Corners } from '../frame'
 import { type AgentMessage } from '@/lib/agent-knowledge'
 import { Message, type MessageContext } from './message'
 
@@ -40,13 +39,8 @@ export function MessageStream({ messages, ...ctx }: MessageStreamProps) {
         role="log"
         aria-live="polite"
         aria-label="Conversation with the portfolio agent"
-        className="h-full space-y-4 overflow-y-auto px-3 py-3 text-xs sm:px-4 sm:py-4 sm:text-sm"
+        className="h-full space-y-5 overflow-y-auto p-4"
       >
-        <div className="flex items-center justify-between border-b border-border/50 pb-2 text-3xs font-mono tracking-widest text-muted-foreground/70 uppercase">
-          <span>System: Ready</span>
-          <span>Model: Grounded AI</span>
-        </div>
-
         {messages.map(msg => (
           <Message
             key={msg.id}
@@ -66,10 +60,9 @@ export function MessageStream({ messages, ...ctx }: MessageStreamProps) {
         <button
           onClick={scrollToBottom}
           aria-label="Scroll to latest message"
-          className="border-border bg-background/95 absolute bottom-3 left-1/2 flex size-7 -translate-x-1/2 items-center justify-center border shadow-lg backdrop-blur-xs transition-colors hover:border-foreground/40 hover:text-foreground"
+          className="absolute bottom-3 left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-card shadow-lg hover:bg-muted"
         >
-          <Corners size="sm" offset="border" light />
-          <ChevronDown className="size-3.5" />
+          <ChevronDown className="size-4" />
         </button>
       )}
     </div>
@@ -78,14 +71,13 @@ export function MessageStream({ messages, ...ctx }: MessageStreamProps) {
 
 function ThinkingIndicator() {
   return (
-    <div className="flex items-center gap-2 border-l border-border py-2 pl-3 font-mono text-xs text-muted-foreground">
+    <div className="flex items-center gap-3 text-sm text-muted-foreground">
       <span className="flex gap-1">
-        <span className="size-1 animate-bounce rounded-full bg-foreground/50" />
-        <span className="size-1 animate-bounce rounded-full bg-foreground/50 [animation-delay:120ms]" />
-        <span className="size-1 animate-bounce rounded-full bg-foreground/50 [animation-delay:240ms]" />
+        <span className="size-1.5 animate-bounce rounded-full bg-primary" />
+        <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:120ms]" />
+        <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:240ms]" />
       </span>
-      <span>querying knowledge base</span>
-      <span className="animate-pulse">▌</span>
+      <span>Looking that up…</span>
     </div>
   )
 }

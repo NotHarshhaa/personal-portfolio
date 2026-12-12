@@ -4,8 +4,8 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
-import { CornerDownLeft, X } from 'lucide-react'
-import { CornerBadge, Frame } from '../frame'
+import { Search, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { isMobileOrTablet } from '@/lib/utils'
 import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
 import type { TerminalLog } from './types'
@@ -81,7 +81,7 @@ export function CommandPalette() {
 
       if (cmd === 'help') {
         output = (
-          <div className="space-y-1 text-xs">
+          <div className="space-y-1 text-sm">
             <p className="font-semibold text-foreground">Available CLI Commands:</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-muted-foreground pt-1">
               <div><code className="text-foreground">cat about.txt</code> - View bio & platform focus</div>
@@ -96,7 +96,7 @@ export function CommandPalette() {
         )
       } else if (cmd === 'cat' || cmd === 'cat about.txt' || cmd === 'about') {
         output = (
-          <div className="space-y-1.5 text-xs text-muted-foreground">
+          <div className="space-y-1.5 text-sm text-muted-foreground">
             <p className="font-semibold text-foreground">Harshhaa Vardhan Reddy • AI Engineer</p>
             <p>Platforms, AI infrastructure, and agents that help teams ship faster.</p>
             <p>Specialties: Kubernetes, AWS, Terraform, Docker, MLOps, LLMOps, Model Context Protocol (MCP), and Multi-Agent Systems.</p>
@@ -105,7 +105,7 @@ export function CommandPalette() {
         )
       } else if (cmd.startsWith('skills')) {
         output = (
-          <div className="space-y-1 text-xs text-muted-foreground">
+          <div className="space-y-1 text-sm text-muted-foreground">
             <p className="font-semibold text-foreground">Technical Matrix:</p>
             <p>• Cloud: AWS, Azure, GCP</p>
             <p>• Platform: Kubernetes, Docker, Helm, ArgoCD, Terraform, Ansible</p>
@@ -115,7 +115,7 @@ export function CommandPalette() {
         )
       } else if (cmd === 'status' || cmd === 'ping') {
         output = (
-          <div className="space-y-1 text-xs text-muted-foreground">
+          <div className="space-y-1 text-sm text-muted-foreground">
             <p className="font-semibold text-success">● Systems 100% Operational</p>
             <p>• Runtime: Next.js 16 (Turbopack Engine)</p>
             <p>• Ingress: TLS 1.3 Strict HTTPS • Edge Region: BOM1</p>
@@ -124,7 +124,7 @@ export function CommandPalette() {
         )
       } else if (cmd === 'projects') {
         output = (
-          <div className="space-y-1 text-xs text-muted-foreground">
+          <div className="space-y-1 text-sm text-muted-foreground">
             <p className="font-semibold text-foreground">Featured Crafts:</p>
             <p>• Docker Ultimate Guide (Production containerization practices)</p>
             <p>• Kubernetes Cheatsheet & Lab (Production cluster architecture)</p>
@@ -136,7 +136,7 @@ export function CommandPalette() {
         )
       } else if (cmd === 'contact') {
         output = (
-          <div className="space-y-1 text-xs text-muted-foreground">
+          <div className="space-y-1 text-sm text-muted-foreground">
             <p className="font-semibold text-foreground">Contact Endpoints:</p>
             <p>• Email: harshhaa03@gmail.com</p>
             <p>• GitHub: github.com/NotHarshhaa</p>
@@ -151,11 +151,11 @@ export function CommandPalette() {
       } else if (cmd === 'theme') {
         const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
         setTheme(nextTheme)
-        output = <p className="text-xs text-muted-foreground">Toggled theme to <strong className="text-foreground">{nextTheme}</strong>.</p>
+        output = <p className="text-sm text-muted-foreground">Toggled theme to <strong className="text-foreground">{nextTheme}</strong>.</p>
       } else {
         output = (
-          <p className="text-xs text-red-500/80">
-            command not found: <code className="text-red-400">{cmdRaw}</code>. Type <code className="text-foreground underline">help</code> for list.
+          <p className="text-sm text-destructive">
+            command not found: <code>{cmdRaw}</code>. Type <code className="text-foreground underline">help</code> for list.
           </p>
         )
       }
@@ -262,117 +262,68 @@ export function CommandPalette() {
           {/* Backdrop */}
           <div
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 z-[100] bg-black/50"
           />
 
           {/* Modal Container */}
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Command Palette"
-            suppressHydrationWarning
-            className="fixed inset-x-3 top-[10%] sm:top-[15%] z-[100] sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2 max-h-[80dvh] flex flex-col"
+            aria-label="Search and commands"
+            className="fixed inset-x-3 top-[8%] z-[100] mx-auto flex max-h-[80dvh] max-w-2xl flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl sm:top-[12%]"
           >
-            <Frame className="flex max-h-[80dvh] flex-col overflow-hidden border border-border bg-background/95 shadow-2xl backdrop-blur-xl">
-              {/* Header Bar */}
-              <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2.5 sm:px-5 sm:py-3 shrink-0">
-                <div className="flex items-center gap-2 min-w-0">
-                  <CornerBadge size="sm" className="text-3xs sm:text-xs">
-                    CLI / COMMAND PALETTE
-                  </CornerBadge>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-3xs text-muted-foreground tabular-nums">
-                    <span className="size-1.5 rounded-full bg-success" />
-                    SHELL READY
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-3xs font-mono text-muted-foreground">
-                  <span className="hidden sm:inline">Esc to close</span>
-                  <button
-                    onClick={() => setIsOpen(false)}
-                    aria-label="Close command palette"
-                    className="flex size-7 items-center justify-center border border-border/80 hover:bg-muted/40 transition-colors"
-                  >
-                    <X className="size-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Search & CLI Input Bar */}
-              <div className="relative flex items-center border-b border-border bg-muted/10 px-3 sm:px-4 py-2.5 shrink-0">
-                <span className="font-mono text-xs text-muted-foreground/70 select-none mr-2">
-                  harshhaa:~$
-                </span>
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  onKeyDown={handleKeyDownInInput}
-                  placeholder="Type a command (cat, skills, ping, help) or search..."
-                  className="flex-1 bg-transparent font-mono text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
-                />
-                {query && (
-                  <button
-                    onClick={() => setQuery('')}
-                    className="text-muted-foreground hover:text-foreground text-xs font-mono mr-2"
-                  >
-                    CLEAR
-                  </button>
-                )}
-                <CornerDownLeft className="size-3.5 text-muted-foreground/60 select-none" />
-              </div>
-
-              {/* Terminal Logs */}
-              <TerminalOutput
-                logs={terminalLogs}
-                onClear={() => setTerminalLogs([])}
+            <div className="flex shrink-0 items-center gap-3 border-b border-border py-2 pr-3 pl-5">
+              <Search aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={handleKeyDownInInput}
+                aria-label="Search or type a command"
+                placeholder="Search, or type a command like help"
+                className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
               />
+              {query && (
+                <Button variant="ghost" size="sm" onClick={() => setQuery('')}>
+                  Clear
+                </Button>
+              )}
+              <Button
+                variant="ghost"
+                size="icon-round"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close"
+              >
+                <X />
+              </Button>
+            </div>
 
-              {/* Command Results List */}
-              <CommandList
-                query={query}
-                filteredCommands={filteredCommands}
-                selectedIndex={selectedIndex}
-                setSelectedIndex={setSelectedIndex}
-              />
+            <TerminalOutput logs={terminalLogs} onClear={() => setTerminalLogs([])} />
 
-              {/* Quick CLI Shortcuts Footer Bar */}
-              <div className="border-t border-border bg-muted/20 px-3 py-2 sm:px-4 sm:py-2.5 text-3xs font-mono text-muted-foreground/70 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <div className="flex items-center gap-3">
-                  <span>CLI Commands:</span>
+            <CommandList
+              query={query}
+              filteredCommands={filteredCommands}
+              selectedIndex={selectedIndex}
+              setSelectedIndex={setSelectedIndex}
+            />
+
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border px-5 py-2 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-4">
+                <span>Commands:</span>
+                {['help', 'skills', 'status', 'cat about.txt'].map((command) => (
                   <button
-                    onClick={() => executeCliCommand('help')}
-                    className="text-foreground hover:underline"
+                    key={command}
+                    type="button"
+                    onClick={() => executeCliCommand(command)}
+                    className="min-h-8 font-mono text-foreground hover:underline"
                   >
-                    help
+                    {command}
                   </button>
-                  <button
-                    onClick={() => executeCliCommand('skills')}
-                    className="text-foreground hover:underline"
-                  >
-                    skills
-                  </button>
-                  <button
-                    onClick={() => executeCliCommand('status')}
-                    className="text-foreground hover:underline"
-                  >
-                    status
-                  </button>
-                  <button
-                    onClick={() => executeCliCommand('cat about.txt')}
-                    className="text-foreground hover:underline"
-                  >
-                    cat about.txt
-                  </button>
-                </div>
-                <div className="hidden sm:flex items-center gap-2">
-                  <span>Navigate ↑↓</span>
-                  <span>Select ↵</span>
-                  <span>Close Esc</span>
-                </div>
+                ))}
               </div>
-            </Frame>
+              <span className="max-sm:hidden">↑↓ to move, Enter to open</span>
+            </div>
           </div>
         </>,
         document.body

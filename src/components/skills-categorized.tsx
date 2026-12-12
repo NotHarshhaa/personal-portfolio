@@ -1,225 +1,163 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
-import { Frame, FrameHeader, CornerBadge } from './frame'
-import { CATEGORIZED_SKILLS, type SkillCategory } from '@/data/skills'
-import {
-  Activity,
-  Bot,
-  Cloud,
-  Cpu,
-  GitBranch,
-  Layers,
-  Search,
-  Sparkles,
-  Terminal,
-  X
-} from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Search, X } from 'lucide-react'
+import { CATEGORIZED_SKILLS } from '@/data/skills'
+import { cn } from '@/lib/utils'
+import { Card, Section, pillClass, pillRowClass } from './section'
+import { Button } from './ui/button'
+import { Input } from './ui/input'
 
-const CATEGORY_ICONS: Record<string, typeof Layers> = {
-  'GenAI, Agents & MCP': Bot,
-  'RAG & Retrieval': Search,
-  'LLMOps & AI Safety': Sparkles,
-  'Machine Learning & MLOps': Cpu,
-  'Cloud & Kubernetes': Cloud,
-  'CI/CD & Infrastructure as Code': GitBranch,
-  'Observability & Reliability': Activity,
-  'Languages & Backend': Terminal,
-  'Mainframe DevOps': Layers
-}
+const totalSkills = CATEGORIZED_SKILLS.reduce((sum, group) => sum + group.items.length, 0)
 
 export function SkillsCategorized() {
-  const [activeCategory, setActiveCategory] = useState<string>('all')
-  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [category, setCategory] = useState('all')
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLowerCase()
 
-  const filteredCategories = useMemo(() => {
-    let list: SkillCategory[] = CATEGORIZED_SKILLS
-
-    if (activeCategory !== 'all') {
-      list = list.filter((c) => c.category === activeCategory)
-    }
-
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase()
-      list = list
-        .map((cat) => ({
-          ...cat,
-          items: cat.items.filter((item) => item.toLowerCase().includes(q))
+  const groups = useMemo(
+    () =>
+      CATEGORIZED_SKILLS.filter((group) => category === 'all' || group.category === category)
+        .map((group) => ({
+          ...group,
+          items: group.items.filter((item) => item.toLowerCase().includes(term))
         }))
-        .filter((cat) => cat.items.length > 0)
-    }
+        .filter((group) => group.items.length > 0),
+    [category, term]
+  )
+  const matches = groups.reduce((sum, group) => sum + group.items.length, 0)
+  const isFiltered = category !== 'all' || term !== ''
 
-    return list
-  }, [activeCategory, searchQuery])
-
-  const totalSkillsCount = useMemo(() => {
-    return CATEGORIZED_SKILLS.reduce((acc, cat) => acc + cat.items.length, 0)
-  }, [])
-
-  const smFillers = (2 - (filteredCategories.length % 2)) % 2
-  const lgFillers = (3 - (filteredCategories.length % 3)) % 3
+  const reset = () => {
+    setCategory('all')
+    setQuery('')
+  }
 
   return (
-    <Frame className="overflow-visible">
-      <FrameHeader label="Technical Skills Taxonomy">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-2xs text-muted-foreground tabular-nums">
-            {totalSkillsCount} core skills · 10 categories
-          </span>
-        </div>
-      </FrameHeader>
-
-      <div className="border-b border-border bg-muted/20 p-3 sm:p-4">
-        <div className="flex items-center gap-3 sm:justify-between">
-          {/* Search bar */}
-          <div className="relative min-w-0 flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills (MCP, LangGraph, K8s…)"
-              aria-label="Search skills"
-              className="h-8 w-full border border-border bg-background pl-8 pr-8 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:outline-none focus:ring-0 font-mono"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              >
-                <X className="size-3.5" />
-              </button>
-            )}
-          </div>
-
-          {/* Quick reset + result count */}
-          <div className="flex shrink-0 items-center gap-3">
-            <span className="font-mono text-3xs tracking-wide text-muted-foreground/60 tabular-nums">
-              {filteredCategories.reduce((acc, cat) => acc + cat.items.length, 0)}{' '}
-              matches
-            </span>
-            {(activeCategory !== 'all' || searchQuery) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveCategory('all')
-                  setSearchQuery('')
-                }}
-                className="font-mono text-2xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
-              >
-                Reset filters
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Category Pill Filters */}
-        <div className="-mx-3 mt-3 flex gap-1.5 overflow-x-auto border-t border-border/50 px-3 pt-2.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pt-2 [&::-webkit-scrollbar]:hidden">
-          <button
-            type="button"
-            onClick={() => setActiveCategory('all')}
-            className={`shrink-0 border px-2 py-1 font-mono text-3xs tracking-wide uppercase transition-colors ${
-              activeCategory === 'all'
-                ? 'border-foreground bg-foreground text-background font-medium'
-                : 'border-border bg-background text-muted-foreground hover:border-foreground/50 hover:text-foreground'
-            }`}
-          >
-            All Categories ({CATEGORIZED_SKILLS.length})
-          </button>
-          {CATEGORIZED_SKILLS.map((cat) => {
-            const isSelected = activeCategory === cat.category
-            return (
-              <button
-                key={cat.category}
-                type="button"
-                onClick={() => setActiveCategory(isSelected ? 'all' : cat.category)}
-                className={`shrink-0 whitespace-nowrap border px-2 py-1 font-mono text-3xs tracking-wide transition-colors ${
-                  isSelected
-                    ? 'border-foreground bg-foreground text-background font-medium'
-                    : 'border-border bg-background text-muted-foreground hover:border-foreground/50 hover:text-foreground'
-                }`}
-              >
-                {cat.category}
-              </button>
-            )
-          })}
-        </div>
+    <Section
+      id="skills"
+      title="Technical skills"
+      description={`${totalSkills} skills in ${CATEGORIZED_SKILLS.length} categories.`}
+    >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <SearchField
+          id="skill-search"
+          label="Search skills"
+          placeholder="Search skills, e.g. MCP or LangGraph"
+          value={query}
+          onChange={setQuery}
+        />
+        <p role="status" className="text-sm text-muted-foreground">
+          {isFiltered && `${matches} ${matches === 1 ? 'match' : 'matches'}`}
+        </p>
+        {isFiltered && (
+          <Button variant="ghost" size="sm" onClick={reset}>
+            Reset filters
+          </Button>
+        )}
       </div>
 
-      {/* Grid of Categories */}
-      {filteredCategories.length === 0 ? (
-        <div className="p-8 text-center">
-          <Layers className="mx-auto size-8 text-muted-foreground/40 mb-2" />
-          <p className="text-sm font-medium text-muted-foreground">No matching skills found</p>
-          <p className="text-xs text-muted-foreground/70 mt-1">
-            Try adjusting your search query or selecting &quot;All Categories&quot;.
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-y-0 sm:gap-px sm:bg-border lg:grid-cols-3">
-          {filteredCategories.map((group) => {
-            const CategoryIcon = CATEGORY_ICONS[group.category] ?? Layers
-
-            return (
-            <div
+      <div role="group" aria-label="Skill categories" className={cn('mt-3', pillRowClass)}>
+        <button
+          type="button"
+          aria-pressed={category === 'all'}
+          onClick={() => setCategory('all')}
+          className={pillClass(category === 'all')}
+        >
+          All
+        </button>
+        {CATEGORIZED_SKILLS.map((group) => {
+          const selected = category === group.category
+          return (
+            <button
               key={group.category}
-              className="flex flex-col bg-background p-3.5 sm:p-5 transition-colors hover:bg-muted/10"
+              type="button"
+              aria-pressed={selected}
+              onClick={() => setCategory(selected ? 'all' : group.category)}
+              className={pillClass(selected)}
             >
-              <div className="mb-2 flex items-start justify-between gap-2 sm:mb-3">
-                <div className="flex min-w-0 items-start gap-2">
-                  <span className="flex size-7 shrink-0 items-center justify-center border border-border bg-muted/20">
-                    <CategoryIcon className="size-3.5 text-muted-foreground" />
-                  </span>
-                  <CornerBadge className="text-3xs sm:text-2xs font-mono leading-tight">
-                    {group.category}
-                  </CornerBadge>
-                </div>
-                <span className="font-mono text-3xs text-muted-foreground/70 tabular-nums">
-                  {group.items.length} items
-                </span>
-              </div>
+              {group.category}
+            </button>
+          )
+        })}
+      </div>
 
-              <ul className="flex flex-wrap gap-1 mt-auto sm:gap-1.5 sm:pt-2">
-                {group.items.map((skill) => {
-                  const isMatch =
-                    searchQuery.trim().length > 0 &&
-                    skill.toLowerCase().includes(searchQuery.toLowerCase())
-                  return (
+      <Card className="mt-3">
+        {groups.length === 0 ? (
+          <div className="p-10 text-center">
+            <p className="font-medium">No matching skills</p>
+            <p className="mt-1 text-muted-foreground">Try another word or reset the filters.</p>
+          </div>
+        ) : (
+          <ul className="divide-y divide-border">
+            {groups.map((group) => (
+              <li
+                key={group.category}
+                className="grid gap-x-6 gap-y-3 p-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:px-6"
+              >
+                <h3 className="font-sans font-medium tracking-normal sm:pt-0.5">
+                  {group.category}
+                </h3>
+                <ul className="flex flex-wrap content-start gap-1.5">
+                  {group.items.map((skill) => (
                     <li
                       key={skill}
-                      className={`inline-flex items-center border px-1.5 py-0.5 text-2xs transition-colors sm:px-2 sm:text-xs ${
-                        isMatch
-                          ? 'border-foreground bg-foreground/10 text-foreground font-semibold'
-                          : 'border-border/70 bg-muted/20 text-muted-foreground hover:border-border hover:text-foreground'
-                      }`}
+                      className={cn(
+                        'rounded-lg px-2.5 py-1 text-sm',
+                        term ? 'bg-primary/10 text-primary' : 'bg-muted'
+                      )}
                     >
-                      <span className="mr-1.5 hidden text-3xs text-foreground/40 select-none sm:inline">•</span>
-                      <span>{skill}</span>
+                      {skill}
                     </li>
-                  )
-                })}
-              </ul>
-            </div>
-            )
-          })}
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </Section>
+  )
+}
 
-          {Array.from({ length: smFillers }).map((_, index) => (
-            <div
-              key={`sm-filler-${index}`}
-              aria-hidden
-              className="hidden bg-background sm:block lg:hidden"
-            />
-          ))}
-          {Array.from({ length: lgFillers }).map((_, index) => (
-            <div
-              key={`lg-filler-${index}`}
-              aria-hidden
-              className="hidden bg-background lg:block"
-            />
-          ))}
-        </div>
+export function SearchField({
+  id,
+  label,
+  placeholder,
+  value,
+  onChange
+}: {
+  id: string
+  label: string
+  placeholder: string
+  value: string
+  onChange: (value: string) => void
+}) {
+  return (
+    <div className="relative w-full sm:max-w-sm">
+      <Search
+        aria-hidden
+        className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+      />
+      <Input
+        id={id}
+        type="text"
+        aria-label={label}
+        placeholder={placeholder}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="px-10"
+      />
+      {value && (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => onChange('')}
+          className="absolute top-0 right-0 flex size-11 items-center justify-center text-muted-foreground hover:text-foreground"
+        >
+          <X className="size-4" />
+        </button>
       )}
-    </Frame>
+    </div>
   )
 }

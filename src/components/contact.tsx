@@ -1,22 +1,11 @@
-'use client'
-
+import { ArrowUpRight, Clock as ClockIcon, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react'
 import { ContactForm } from '@/components/contact-form'
 import { data } from '@/constants'
-import {
-  ArrowUpRight,
-  Clock as ClockIcon,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Send
-} from 'lucide-react'
-import { Frame, FrameBody, FrameHeader, CornerHeading } from './frame'
+import { Card, IconTile, PageHeader } from './section'
 import { Clock } from './ui/clock'
 import { CopyButton } from './ui/copy-button'
-import { IconBox } from './ui/icon-box'
 
-const contactIcons: Record<string, typeof Mail> = {
+const ICONS: Record<string, typeof Mail> = {
   Email: Mail,
   GitHub: Github,
   LinkedIn: Linkedin,
@@ -26,89 +15,68 @@ const contactIcons: Record<string, typeof Mail> = {
 const EMAIL = 'harshhaa03@gmail.com'
 
 export function Contact() {
-  const { links } = data
-  const contactLinks = links.filter((l) =>
-    ['Email', 'LinkedIn', 'Telegram', 'GitHub'].includes(l.title)
-  )
+  const links = data.links
+    .filter((link) => link.title in ICONS)
+    .sort((a, b) => Number(b.title === 'Email') - Number(a.title === 'Email'))
 
   return (
-    <section className="flex w-full flex-col gap-4 py-2 sm:py-6">
-      <Frame>
-        <FrameHeader label="Contact" />
-        <FrameBody className="py-5 sm:py-10">
-          <CornerHeading size="lg" className="w-fit max-w-3xl px-3 py-2 sm:px-4 sm:py-3">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
-              Let&apos;s build reliable AI systems.
-            </h1>
-          </CornerHeading>
-          <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:mt-4 sm:text-base">
-            Open to AI Engineer, AI DevOps and MLOps roles — and to collaborations
-            on AI agents, MCP and production RAG.
-          </p>
-        </FrameBody>
-      </Frame>
+    <>
+      <PageHeader title="Let’s build reliable AI systems">
+        Open to AI Engineer, AI DevOps and MLOps roles, and to collaborations on AI agents, MCP
+        and production RAG.
+      </PageHeader>
 
-      <div className="grid gap-4 md:grid-cols-[0.85fr_1.15fr]">
-        <Frame>
-          <FrameHeader label="Direct" />
-          <FrameBody>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-1">
-              {contactLinks.map((link) => {
-                const Icon = contactIcons[link.title]
+      <div className="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <Card className="p-5 sm:p-7 lg:order-first">
+          <h2 className="mb-5 text-xl font-semibold">Send a message</h2>
+          <ContactForm />
+        </Card>
+
+        <div className="space-y-4 max-lg:order-first">
+          <Card className="overflow-hidden">
+            <h2 className="sr-only">Contact details</h2>
+            <ul className="divide-y divide-border">
+              {links.map((link) => {
                 const isEmail = link.title === 'Email'
                 return (
-                  <li
-                    key={link.title}
-                    className={`group flex min-w-0 items-center gap-3 ${isEmail ? 'col-span-2 sm:col-span-1' : ''}`}
-                  >
-                    <IconBox>
-                      {Icon && <Icon className="size-3.5" />}
-                    </IconBox>
+                  <li key={link.title} className="flex items-center">
                     <a
                       href={link.url}
                       target={isEmail ? undefined : '_blank'}
                       rel={isEmail ? undefined : 'noopener noreferrer'}
-                      className="text-sm transition-colors hover:text-signal"
+                      className="group flex min-w-0 flex-1 items-center gap-4 p-4 transition-colors hover:bg-muted focus-visible:-outline-offset-2"
                     >
-                      {isEmail ? EMAIL : link.title}
+                      <IconTile icon={ICONS[link.title]!} />
+                      <span className="min-w-0 flex-1 truncate font-medium">
+                        {isEmail ? EMAIL : link.title}
+                      </span>
+                      {!isEmail && (
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-4 text-muted-foreground group-hover:text-primary"
+                        />
+                      )}
                     </a>
-                    {isEmail && <CopyButton text={EMAIL} />}
-                    {!isEmail && (
-                      <ArrowUpRight className="size-3 shrink-0 opacity-40 transition-opacity group-hover:opacity-100" />
-                    )}
+                    {isEmail && <CopyButton text={EMAIL} label="Copy email" className="mr-2" />}
                   </li>
                 )
               })}
             </ul>
-
-            <div className="border-border mt-4 grid grid-cols-2 gap-3 border-t pt-4 sm:mt-5 sm:grid-cols-1 sm:pt-5">
-              <div className="flex items-center gap-3">
-                <IconBox>
-                  <MapPin className="size-3.5" />
-                </IconBox>
-                <span className="text-sm">Hyderabad, India</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <IconBox>
-                  <ClockIcon className="size-3.5" />
-                </IconBox>
-                <Clock
-                  timeZone="Asia/Kolkata"
-                  className="text-sm tabular-nums"
-                />
-                <span className="text-xs text-muted-foreground">IST</span>
-              </div>
-            </div>
-          </FrameBody>
-        </Frame>
-
-        <Frame>
-          <FrameHeader label="Message" />
-          <FrameBody>
-            <ContactForm />
-          </FrameBody>
-        </Frame>
+          </Card>
+          <Card className="space-y-2 p-5 text-muted-foreground">
+            <p className="flex items-center gap-3">
+              <MapPin aria-hidden className="size-4.5 shrink-0 text-primary" />
+              Hyderabad, India
+            </p>
+            <p className="flex items-center gap-3">
+              <ClockIcon aria-hidden className="size-4.5 shrink-0 text-primary" />
+              <span>
+                <Clock className="tabular-nums" /> IST, replies within 24 hours
+              </span>
+            </p>
+          </Card>
+        </div>
       </div>
-    </section>
+    </>
   )
 }

@@ -101,11 +101,11 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl space-y-4 sm:space-y-6">
-      <div className="grid grid-cols-2 gap-3 sm:gap-6">
+    <form onSubmit={handleSubmit} className="relative space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="firstName">
-            First Name <span className="text-destructive">*</span>
+            First name <span className="text-destructive">*</span>
           </Label>
           <Input
             id="firstName"
@@ -131,7 +131,7 @@ export function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="lastName">Last Name</Label>
+          <Label htmlFor="lastName">Last name</Label>
           <Input
             id="lastName"
             type="text"
@@ -180,7 +180,7 @@ export function ContactForm() {
           <Label htmlFor="message">
             Message <span className="text-destructive">*</span>
           </Label>
-          <span className="font-mono text-3xs text-muted-foreground tabular-nums">
+          <span className="text-sm text-muted-foreground tabular-nums">
             {form.message.length}/500
           </span>
         </div>
@@ -190,8 +190,8 @@ export function ContactForm() {
           value={form.message}
           onChange={handleChange}
           maxLength={500}
-          placeholder="Enter your message here..."
-          rows={4}
+          placeholder="What would you like to talk about?"
+          rows={6}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'message-error' : undefined}
         />
@@ -217,16 +217,16 @@ export function ContactForm() {
         aria-hidden="true"
       />
 
-      <Button type="submit" disabled={isSubmitting} className="w-full">
+      <Button type="submit" disabled={isSubmitting} size="lg" className="w-full sm:w-auto">
         {isSubmitting ? (
           <>
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            Sending...
+            Sending…
           </>
         ) : (
           <>
             <Send className="size-4" aria-hidden="true" />
-            Send Message
+            Send message
           </>
         )}
       </Button>

@@ -1,5 +1,4 @@
-import { Bot, Check, ChevronRight, Copy } from 'lucide-react'
-import { Corners } from '../frame'
+import { Check, Copy } from 'lucide-react'
 import { type AgentMessage } from '@/lib/agent-knowledge'
 import { cn } from '@/lib/utils'
 import { FormattedText } from './formatted-text'
@@ -34,19 +33,14 @@ export function Message({
 }: MessageProps) {
   if (msg.role === 'user') {
     return (
-      <div className="flex items-start gap-2 border-l border-foreground/30 py-1 pl-2.5 font-mono text-xs text-muted-foreground">
-        <span className="text-foreground/70 select-none">
-          visitor@portfolio:~$
-        </span>
-        <span className="flex-1 font-sans text-xs break-words text-foreground sm:text-sm">
-          {msg.content}
-        </span>
-      </div>
+      <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 break-words whitespace-pre-wrap text-primary-foreground">
+        {msg.content}
+      </p>
     )
   }
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <AssistantMessage
         msg={msg}
         copiedId={copiedId}
@@ -83,26 +77,10 @@ function AssistantMessage({
   return (
     <div
       className={cn(
-        'group/msg relative space-y-1 border-l py-1 pl-3',
-        msg.isError ? 'border-rose-500/50' : 'border-border'
+        'w-fit max-w-full rounded-2xl rounded-bl-md bg-muted px-4 py-3',
+        msg.isError && 'border border-destructive'
       )}
     >
-      {/* Meta row */}
-      <div className="flex items-center gap-1.5">
-        <span className="border-border bg-muted/40 relative flex size-4 items-center justify-center border">
-          <Corners size="sm" offset="none" weight="thin" light />
-          <Bot className="size-2.5 text-foreground/80" />
-        </span>
-        <span className="font-mono text-3xs tracking-widest text-muted-foreground/70 uppercase">
-          {msg.isError ? 'system' : 'agent'}
-        </span>
-        {msg.isError && (
-          <span className="font-mono text-3xs tracking-widest text-rose-500/90 uppercase">
-            error
-          </span>
-        )}
-      </div>
-
       {/* Content — click to skip the streaming reveal */}
       <div
         onClick={msg.streaming ? onSkipStream : undefined}
@@ -113,32 +91,31 @@ function AssistantMessage({
         {msg.streaming && (
           <span
             aria-hidden
-            className="bg-foreground/70 ml-0.5 inline-block h-3 w-1.5 animate-pulse align-middle"
+            className="ml-0.5 inline-block h-4 w-1.5 bg-primary animate-pulse align-middle"
           />
         )}
       </div>
 
       {/* Actions: timestamp + copy */}
       {!msg.streaming && (
-        <div className="flex items-center gap-2 pt-0.5 opacity-60 transition-opacity sm:opacity-0 sm:group-focus-within/msg:opacity-100 sm:group-hover/msg:opacity-100">
-          <span className="font-mono text-3xs text-muted-foreground/50 tabular-nums">
-            {msg.timestamp}
-          </span>
+        <div className="mt-2 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+          <span className="tabular-nums">{msg.timestamp}</span>
           {!msg.isError && (
             <button
+              type="button"
               onClick={() => onCopy(msg)}
               aria-label="Copy reply"
-              className="inline-flex items-center gap-1 font-mono text-3xs text-muted-foreground/70 transition-colors hover:text-foreground"
+              className="inline-flex min-h-8 items-center gap-1.5 hover:text-foreground"
             >
               {copiedId === msg.id ? (
                 <>
-                  <Check className="size-3 text-success" />
-                  <span className="text-success">copied</span>
+                  <Check className="size-4 text-primary" />
+                  Copied
                 </>
               ) : (
                 <>
-                  <Copy className="size-3" />
-                  <span>copy</span>
+                  <Copy className="size-4" />
+                  Copy
                 </>
               )}
             </button>
@@ -161,23 +138,16 @@ function SuggestionChips({
   if (!suggestions || suggestions.length === 0) return null
 
   return (
-    <div className="flex flex-wrap gap-1.5 pt-1">
-      {suggestions.map((suggestion, sIdx) => (
+    <div className="flex flex-wrap gap-2">
+      {suggestions.map(suggestion => (
         <button
-          key={sIdx}
+          key={suggestion}
+          type="button"
           onClick={() => onSend(suggestion)}
           disabled={isLoading}
-          className="group/chip relative inline-flex items-center gap-1 px-2 py-1 text-2xs font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground active:text-foreground disabled:opacity-50"
+          className="min-h-9 rounded-2xl border border-border bg-card px-3.5 py-1.5 text-left text-sm hover:border-primary hover:text-primary disabled:opacity-50"
         >
-          <Corners
-            size="sm"
-            offset="none"
-            weight="thin"
-            light
-            className="transition-colors group-hover/chip:border-foreground/50"
-          />
-          <ChevronRight className="size-3 text-muted-foreground/60 transition-transform group-hover/chip:translate-x-0.5" />
-          <span>{suggestion}</span>
+          {suggestion}
         </button>
       ))}
     </div>

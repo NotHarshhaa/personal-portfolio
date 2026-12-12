@@ -4,7 +4,6 @@ import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/theme-provider'
-import { TooltipProvider } from '@/components/ui/tooltip'
 import { Toaster } from '@/components/ui/sonner'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -44,25 +43,25 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(
-        'min-h-screen font-sans antialiased overflow-y-scroll',
+        'font-sans antialiased overflow-y-scroll',
         instrumentSans.variable,
         spaceGrotesk.variable,
         geistMono.variable
       )}
       suppressHydrationWarning
     >
-      <body className="w-full">
+      <body>
         <StructuredData />
         <ViewTransitions>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            <TooltipProvider>
               <SkipToContent />
               <Header />
               <ClientLayout>
-                <main id="main-content">{children}</main>
+                <main id="main-content" className="site-shell pt-8 sm:pt-12">
+                {children}
+              </main>
                 <Footer />
               </ClientLayout>
-            </TooltipProvider>
             <Toaster />
           </ThemeProvider>
           <Analytics />

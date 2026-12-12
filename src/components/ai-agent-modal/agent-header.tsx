@@ -1,51 +1,32 @@
-import { RotateCcw, X } from 'lucide-react'
-import { CornerBadge } from '../frame'
+import { Bot, RotateCcw, X } from 'lucide-react'
+import { IconTile } from '../section'
 import { Button } from '../ui/button'
 
 interface AgentHeaderProps {
-  /** Questions asked this session */
-  userCount: number
   onReset: () => void
   onClose: () => void
 }
 
-export function AgentHeader({ userCount, onReset, onClose }: AgentHeaderProps) {
+export function AgentHeader({ onReset, onClose }: AgentHeaderProps) {
   return (
-    <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-2.5 sm:px-5 sm:py-3">
-      <div className="flex min-w-0 items-center gap-2">
-        <CornerBadge size="sm" className="truncate text-3xs sm:text-2xs">
-          AGENT / HARSHHAA-AI
-        </CornerBadge>
-        <span className="hidden items-center gap-1.5 font-mono text-3xs text-muted-foreground tabular-nums sm:inline-flex">
-          <span className="size-1.5 rounded-full bg-success" />
-          ONLINE
-        </span>
-        <span
-          className="hidden font-mono text-3xs text-muted-foreground/70 tabular-nums md:inline"
-          title="Questions this session"
-        >
-          Q:{String(userCount).padStart(2, '0')}
-        </span>
+    <div className="flex shrink-0 items-center gap-3 border-b border-border p-3 pl-4">
+      <IconTile icon={Bot} />
+      <div className="min-w-0 flex-1">
+        <h2 className="truncate font-semibold">Harshhaa&apos;s agent</h2>
+        <p className="truncate text-sm text-muted-foreground">Ask about my work and skills</p>
       </div>
-
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0">
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-round"
           onClick={onReset}
-          title="Reset chat"
-          className="size-8 text-muted-foreground hover:text-foreground sm:size-7"
+          aria-label="Start a new chat"
+          title="New chat"
         >
-          <RotateCcw className="size-3.5" />
+          <RotateCcw />
         </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={onClose}
-          title="Close agent"
-          className="size-8 text-muted-foreground hover:text-foreground sm:size-7"
-        >
-          <X className="size-4" />
+        <Button variant="ghost" size="icon-round" onClick={onClose} aria-label="Close agent">
+          <X />
         </Button>
       </div>
     </div>

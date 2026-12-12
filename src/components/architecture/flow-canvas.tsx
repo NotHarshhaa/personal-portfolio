@@ -1,10 +1,10 @@
 'use client'
 
-import React from 'react'
-import { Maximize2 } from 'lucide-react'
-import { Corners } from '../frame'
+import { useEffect, useRef } from 'react'
 import type { ArchitectureSystem, TraceStep } from '@/data/architectures'
-import { getCategoryIcon, getNodePos } from './types'
+import { cn } from '@/lib/utils'
+import { pillClass, pillRowClass } from '../section'
+import { getNodePos } from './node-position'
 import { TraceController } from './trace-controller'
 
 interface FlowCanvasProps {
@@ -21,8 +21,56 @@ interface FlowCanvasProps {
   onPrevStep: () => void
   onNextStep: () => void
   onTogglePlay: () => void
-  isModal?: boolean
-  onOpenFullscreen?: () => void
+}
+
+const NODE_WIDTH = 164
+const NODE_HEIGHT = 92
+const LINE_CHARS = 17
+
+/** Splits a node name over at most two lines so it fits inside its box. */
+function wrapLabel(label: string): string[] {
+  const lines = ['']
+  for (const word of label.split(' ')) {
+    const current = lines[lines.length - 1]!
+    if (current && `${current} ${word}`.length > LINE_CHARS) lines.push(word)
+    else lines[lines.length - 1] = current ? `${current} ${word}` : word
+  }
+  return lines
+}
+
+const truncate = (text: string, max: number) =>
+  text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text
+
+type Point = { cx: number; cy: number }
+
+/** Curve between two nodes, and the place where its label has room. */
+function edgeGeometry(source: Point, target: Point, labelWidth: number) {
+  const isVertical = Math.abs(target.cx - source.cx) < 40
+  if (isVertical) {
+    const direction = target.cy >= source.cy ? 1 : -1
+    const startY = source.cy + (direction * NODE_HEIGHT) / 2
+    const endY = target.cy - (direction * NODE_HEIGHT) / 2
+    const midY = (startY + endY) / 2
+    return {
+      path: `M ${source.cx} ${startY} C ${source.cx} ${midY}, ${target.cx} ${midY}, ${target.cx} ${endY}`,
+      labelX: source.cx,
+      labelY: midY
+    }
+  }
+  const direction = target.cx >= source.cx ? 1 : -1
+  const startX = source.cx + (direction * NODE_WIDTH) / 2
+  const endX = target.cx - (direction * NODE_WIDTH) / 2
+  const midX = (startX + endX) / 2
+  const isLevel = Math.abs(target.cy - source.cy) < 20
+  const fitsOnLine = isLevel && labelWidth + 12 <= Math.abs(endX - startX)
+  return {
+    path: `M ${startX} ${source.cy} C ${midX} ${source.cy}, ${midX} ${target.cy}, ${endX} ${target.cy}`,
+    // Labels on a level line leave room for the arrowhead, and move above the
+    // boxes when the gap is too narrow for them.
+    labelX: fitsOnLine ? midX - direction * 5 : midX,
+    labelY:
+      isLevel && !fitsOnLine ? source.cy - NODE_HEIGHT / 2 - 18 : (source.cy + target.cy) / 2
+  }
 }
 
 export function FlowCanvas({
@@ -38,40 +86,22 @@ export function FlowCanvas({
   isAutoPlayingTrace,
   onPrevStep,
   onNextStep,
-  onTogglePlay,
-  isModal = false,
-  onOpenFullscreen
+  onTogglePlay
 }: FlowCanvasProps) {
+  const scrollerRef = useRef<HTMLDivElement>(null)
+
+  // On narrow screens the diagram scrolls sideways, so follow the selection.
+  useEffect(() => {
+    const scroller = scrollerRef.current
+    const node = activeArch.nodes.find((item) => item.id === selectedNodeId)
+    if (!scroller || !node) return
+    scroller.scrollTo({
+      left: (node.x / 100) * scroller.scrollWidth - scroller.clientWidth / 2
+    })
+  }, [activeArch, selectedNodeId])
+
   return (
-    <div className={`relative overflow-hidden border border-border bg-muted/5 ${isModal ? 'h-[60vh] sm:h-[68vh]' : ''}`}>
-      <Corners size="default" offset="none" weight="thin" light />
-
-      {/* Canvas Status Bar */}
-      <div className="flex items-center justify-between border-b border-border/70 bg-background/90 px-3 py-2 font-mono text-3xs text-muted-foreground uppercase tracking-wider">
-        <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-emerald-500" />
-          <span className="font-semibold text-foreground">Topology View</span>
-          <span className="hidden md:inline text-muted-foreground/60">• Interactive Nodes & Live Connections</span>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="hidden sm:inline text-muted-foreground/60">
-            {isTraceMode ? 'Trace Mode Active' : 'Click node to inspect production specs & manifests'}
-          </span>
-          {!isModal && onOpenFullscreen && (
-            <button
-              onClick={onOpenFullscreen}
-              title="Expand Canvas Fullscreen"
-              className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Maximize2 className="size-3" />
-              <span className="hidden md:inline">Expand</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Trace Narrative Banner (When in Trace Mode) */}
+    <div>
       {isTraceMode && activeStep && (
         <TraceController
           activeStep={activeStep}
@@ -84,33 +114,32 @@ export function FlowCanvas({
         />
       )}
 
-      {/* SVG Canvas Container */}
-      <div className={`w-full overflow-x-auto scrollbar-thin ${isModal ? 'h-[calc(100%-2.5rem)] flex items-center' : ''}`}>
-        <div className="min-w-[780px] p-4 sm:p-6 select-none w-full">
+      <div className="px-5 pt-4 lg:hidden">
+        <div role="group" aria-label="Components" className={pillRowClass}>
+          {activeArch.nodes.map((node) => (
+            <button
+              key={node.id}
+              type="button"
+              aria-pressed={node.id === selectedNodeId}
+              onClick={() => setSelectedNodeId(node.id)}
+              className={pillClass(node.id === selectedNodeId)}
+            >
+              {node.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div ref={scrollerRef} className="overflow-x-auto">
+        <div className="min-w-[860px] p-4 select-none sm:p-6">
           <svg
             id="architecture-svg-canvas"
-            viewBox="0 0 1000 480"
-            className="w-full h-auto overflow-visible"
-            style={{ maxHeight: isModal ? '540px' : '460px' }}
+            viewBox="0 30 1000 420"
+            role="group"
+            aria-label={`${activeArch.title} diagram`}
+            className="mx-auto h-auto max-h-[70vh] w-full"
           >
             <defs>
-              {/* Subtle Blueprint Grid Pattern */}
-              <pattern
-                id="archGrid"
-                width="40"
-                height="40"
-                patternUnits="userSpaceOnUse"
-              >
-                <path
-                  d="M 40 0 L 0 0 0 40"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="0.5"
-                  className="text-border/40"
-                />
-              </pattern>
-
-              {/* Marker Arrow Default */}
               <marker
                 id="arrowhead"
                 markerWidth="8"
@@ -118,163 +147,83 @@ export function FlowCanvas({
                 refX="7"
                 refY="3"
                 orient="auto"
+                markerUnits="userSpaceOnUse"
               >
-                <polygon
-                  points="0 0, 8 3, 0 6"
-                  fill="currentColor"
-                  className="text-foreground/40"
-                />
+                <polygon points="0 0, 8 3, 0 6" className="fill-muted-foreground" />
               </marker>
-
-              {/* Marker Arrow Active/Trace */}
               <marker
                 id="arrowhead-active"
-                markerWidth="8"
-                markerHeight="6"
-                refX="7"
-                refY="3"
+                markerWidth="10"
+                markerHeight="8"
+                refX="9"
+                refY="4"
                 orient="auto"
+                markerUnits="userSpaceOnUse"
               >
-                <polygon
-                  points="0 0, 8 3, 0 6"
-                  fill="currentColor"
-                  className="text-emerald-500"
-                />
+                <polygon points="0 0, 10 4, 0 8" className="fill-primary" />
               </marker>
             </defs>
 
-            {/* Grid Background */}
-            <rect width="1000" height="480" fill="url(#archGrid)" />
+            {activeArch.edges.map((edge) => {
+              const source = activeArch.nodes.find((node) => node.id === edge.from)
+              const target = activeArch.nodes.find((node) => node.id === edge.to)
+              if (!source || !target) return null
 
-            {/* Connection Edges */}
-            {activeArch.edges.map((edge, idx) => {
-              const sourceNode = activeArch.nodes.find((n) => n.id === edge.from)
-              const targetNode = activeArch.nodes.find((n) => n.id === edge.to)
-              if (!sourceNode || !targetNode) return null
-
-              const source = getNodePos(sourceNode)
-              const target = getNodePos(targetNode)
-
-              const isConnectedToSelected =
-                sourceNode.id === selectedNodeId || targetNode.id === selectedNodeId
-              const isConnectedToHovered =
-                sourceNode.id === hoveredNodeId || targetNode.id === hoveredNodeId
-
-              // Check if edge is the active path in trace mode
-              const isTraceActiveEdge =
+              const isTraced =
                 isTraceMode &&
-                activeStep &&
-                ((activeStep.fromNodeId === sourceNode.id && activeStep.activeNodeId === targetNode.id) ||
-                  (activeStep.activeNodeId === sourceNode.id && activeStep.toNodeId === targetNode.id))
+                activeStep !== null &&
+                ((activeStep.fromNodeId === source.id && activeStep.activeNodeId === target.id) ||
+                  (activeStep.activeNodeId === source.id && activeStep.toNodeId === target.id))
+              const isHighlighted =
+                isTraced ||
+                [source.id, target.id].includes(selectedNodeId) ||
+                (hoveredNodeId !== null && [source.id, target.id].includes(hoveredNodeId))
 
-              const isHighlighted = isTraceActiveEdge || isConnectedToSelected || isConnectedToHovered
-
-              const halfW = 77
-              const halfH = 35
-              const isVertical = Math.abs(target.cx - source.cx) < 40
-
-              let startX: number
-              let startY: number
-              let endX: number
-              let endY: number
-              let controlX1: number
-              let controlY1: number
-              let controlX2: number
-              let controlY2: number
-
-              if (isVertical) {
-                const goingDown = target.cy >= source.cy
-                startX = source.cx
-                startY = goingDown ? source.cy + halfH : source.cy - halfH
-                endX = target.cx
-                endY = goingDown ? target.cy - halfH : target.cy + halfH
-                const dy = endY - startY
-                controlX1 = startX
-                controlY1 = startY + dy * 0.5
-                controlX2 = endX
-                controlY2 = endY - dy * 0.5
-              } else {
-                const goingRight = target.cx >= source.cx
-                startX = goingRight ? source.cx + halfW : source.cx - halfW
-                startY = source.cy
-                endX = goingRight ? target.cx - halfW : target.cx + halfW
-                endY = target.cy
-                const dx = endX - startX
-                controlX1 = startX + dx * 0.5
-                controlY1 = startY
-                controlX2 = endX - dx * 0.5
-                controlY2 = endY
-              }
-
-              const pathData = `M ${startX} ${startY} C ${controlX1} ${controlY1}, ${controlX2} ${controlY2}, ${endX} ${endY}`
-              const midX = (startX + endX) / 2
-              const midY = isVertical ? (startY + endY) / 2 : (startY + endY) / 2 - 8
-              const badgeWidth = edge.label ? Math.max(64, edge.label.length * 6 + 16) : 72
+              const labelWidth = edge.label ? edge.label.length * 6.2 + 13 : 0
+              const { path, labelX, labelY } = edgeGeometry(
+                getNodePos(source),
+                getNodePos(target),
+                labelWidth
+              )
 
               return (
-                <g key={`edge-${idx}`} className="transition-all duration-300">
-                  {/* Base Connection Path */}
+                <g key={`${edge.from}-${edge.to}`}>
                   <path
-                    d={pathData}
+                    d={path}
                     fill="none"
-                    stroke="currentColor"
-                    strokeWidth={isTraceActiveEdge ? 2.5 : isHighlighted ? 2 : 1.2}
-                    className={`transition-colors ${
-                      isTraceActiveEdge
-                        ? 'text-emerald-500'
-                        : isHighlighted
-                        ? 'text-foreground'
-                        : isTraceMode
-                        ? 'text-border/40'
-                        : 'text-border/80'
-                    }`}
-                    markerEnd={isTraceActiveEdge ? 'url(#arrowhead-active)' : 'url(#arrowhead)'}
+                    strokeWidth={isHighlighted ? 2 : 1.5}
+                    className={isHighlighted ? 'stroke-primary' : 'stroke-input'}
+                    markerEnd={isHighlighted ? 'url(#arrowhead-active)' : 'url(#arrowhead)'}
                   />
-
-                  {/* Animated Flow Pulse (Simulated Traffic) */}
                   {simulateFlow && (
                     <path
-                      d={pathData}
+                      d={path}
                       fill="none"
-                      stroke="currentColor"
-                      strokeWidth={isTraceActiveEdge ? 3 : isHighlighted ? 2.5 : 1.5}
-                      strokeDasharray="6 14"
-                      className={`${
-                        isTraceActiveEdge
-                          ? 'text-emerald-400 animate-[dash_1s_linear_infinite]'
-                          : isHighlighted
-                          ? 'text-foreground/80 animate-[dash_1.4s_linear_infinite]'
-                          : 'text-emerald-500/70 animate-[dash_2s_linear_infinite]'
-                      }`}
-                      style={{
-                        animation: isTraceActiveEdge ? 'dash 1s linear infinite' : 'dash 1.8s linear infinite'
-                      }}
+                      strokeWidth={isTraced ? 4 : 3}
+                      strokeLinecap="round"
+                      strokeDasharray="1 19"
+                      className="stroke-primary"
+                      style={{ animation: `dash ${isTraced ? 1 : 1.8}s linear infinite` }}
                     />
                   )}
-
-                  {/* Protocol Badge on Edge */}
                   {edge.label && (
-                    <g transform={`translate(${midX}, ${midY})`}>
+                    <g transform={`translate(${labelX}, ${labelY})`}>
                       <rect
-                        x={-badgeWidth / 2}
-                        y="-9"
-                        width={badgeWidth}
-                        height="18"
-                        strokeWidth="1"
-                        className={`transition-colors ${
-                          isTraceActiveEdge
-                            ? 'fill-emerald-950/90 stroke-emerald-500/60'
-                            : 'fill-background stroke-border'
-                        }`}
-                        rx="2"
+                        x={-labelWidth / 2}
+                        y="-11"
+                        width={labelWidth}
+                        height="22"
+                        rx="11"
+                        className={isTraced ? 'fill-primary' : 'fill-muted'}
                       />
                       <text
-                        x="0"
-                        y="3.5"
+                        y="4"
                         textAnchor="middle"
-                        className={`font-mono text-4xs font-medium select-none uppercase tracking-wider ${
-                          isTraceActiveEdge ? 'fill-emerald-400 font-semibold' : 'fill-muted-foreground'
-                        }`}
+                        fontSize="12"
+                        className={cn(
+                          'font-medium',
+                          isTraced ? 'fill-primary-foreground' : 'fill-muted-foreground'
+                        )}
                       >
                         {edge.label}
                       </text>
@@ -284,152 +233,59 @@ export function FlowCanvas({
               )
             })}
 
-            {/* Nodes */}
             {activeArch.nodes.map((node) => {
               const { cx, cy } = getNodePos(node)
-              const isSelected = node.id === selectedNodeId
-              const isHovered = node.id === hoveredNodeId
-              const isTraceActive = isTraceMode && activeStep?.activeNodeId === node.id
-
-              const width = 154
-              const height = 70
-              const rx = cx - width / 2
-              const ry = cy - height / 2
+              const isActive = node.id === selectedNodeId
+              const left = cx - NODE_WIDTH / 2
+              const top = cy - NODE_HEIGHT / 2
+              const lines = wrapLabel(node.label)
 
               return (
                 <g
                   key={node.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={node.label}
+                  aria-pressed={isActive}
                   onClick={() => setSelectedNodeId(node.id)}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return
+                    event.preventDefault()
+                    setSelectedNodeId(node.id)
+                  }}
                   onMouseEnter={() => setHoveredNodeId(node.id)}
                   onMouseLeave={() => setHoveredNodeId(null)}
-                  className="cursor-pointer transition-all duration-200"
+                  className="cursor-pointer"
                 >
-                  {/* Subtle Node Drop Shadow on Selection */}
-                  {(isSelected || isTraceActive) && (
-                    <rect
-                      x={rx - 3}
-                      y={ry - 3}
-                      width={width + 6}
-                      height={height + 6}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                      className="text-emerald-500/40"
-                      rx="3"
-                    />
-                  )}
-
-                  {/* Node Box */}
+                  <title>{`${node.label}: ${node.category}, ${node.protocol}`}</title>
                   <rect
-                    x={rx}
-                    y={ry}
-                    width={width}
-                    height={height}
-                    fill="currentColor"
-                    className={`transition-all ${
-                      isTraceActive
-                        ? 'text-background stroke-emerald-500 stroke-2'
-                        : isSelected
-                        ? 'text-background stroke-foreground stroke-2'
-                        : isHovered
-                        ? 'text-background stroke-foreground/60 stroke-1'
-                        : isTraceMode
-                        ? 'text-background/80 stroke-border/50 stroke-1'
-                        : 'text-background stroke-border stroke-1'
-                    }`}
-                    rx="2"
+                    x={left}
+                    y={top}
+                    width={NODE_WIDTH}
+                    height={NODE_HEIGHT}
+                    rx="14"
+                    strokeWidth={isActive ? 2 : 1}
+                    className={cn(
+                      'fill-background transition-colors',
+                      isActive
+                        ? 'stroke-primary'
+                        : node.id === hoveredNodeId
+                          ? 'stroke-foreground'
+                          : 'stroke-input'
+                    )}
                   />
-
-                  {/* Blueprint Corner Ticks on Active Node */}
-                  {(isSelected || isTraceActive) && (
-                    <>
-                      <path
-                        d={`M ${rx - 3} ${ry + 7} L ${rx - 3} ${ry - 3} L ${rx + 7} ${ry - 3}`}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className={isTraceActive ? 'text-emerald-500' : 'text-foreground'}
-                      />
-                      <path
-                        d={`M ${rx + width + 3} ${ry + 7} L ${rx + width + 3} ${ry - 3} L ${rx + width - 7} ${ry - 3}`}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className={isTraceActive ? 'text-emerald-500' : 'text-foreground'}
-                      />
-                      <path
-                        d={`M ${rx - 3} ${ry + height - 7} L ${rx - 3} ${ry + height + 3} L ${rx + 7} ${ry + height + 3}`}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className={isTraceActive ? 'text-emerald-500' : 'text-foreground'}
-                      />
-                      <path
-                        d={`M ${rx + width + 3} ${ry + height - 7} L ${rx + width + 3} ${ry + height + 3} L ${rx + width - 7} ${ry + height + 3}`}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className={isTraceActive ? 'text-emerald-500' : 'text-foreground'}
-                      />
-                    </>
-                  )}
-
-                  {/* Category Label Pill */}
-                  <rect
-                    x={rx + 8}
-                    y={ry + 8}
-                    width="68"
-                    height="15"
-                    fill="currentColor"
-                    className="text-muted/60"
-                    rx="2"
-                  />
-                  <text
-                    x={rx + 12}
-                    y={ry + 19}
-                    className="font-mono text-4xs font-semibold uppercase fill-muted-foreground tracking-wider"
-                  >
-                    {node.category.length > 11 ? node.category.substring(0, 11) : node.category}
+                  <text x={left + 14} y={top + 24} fontSize="12" className="fill-primary font-medium">
+                    {node.category}
                   </text>
-
-                  {/* Status indicator dot */}
-                  <circle
-                    cx={rx + width - 14}
-                    cy={ry + 15}
-                    r={isTraceActive ? '4' : '3'}
-                    className={isTraceActive ? 'fill-emerald-400 animate-ping' : 'fill-emerald-500'}
-                  />
-                  {isTraceActive && (
-                    <circle
-                      cx={rx + width - 14}
-                      cy={ry + 15}
-                      r="3"
-                      className="fill-emerald-500"
-                    />
-                  )}
-
-                  {/* Node Title */}
-                  <text
-                    x={rx + 10}
-                    y={ry + 41}
-                    className={`font-mono text-2xs font-semibold tracking-tight transition-colors ${
-                      isTraceActive
-                        ? 'fill-emerald-400'
-                        : isSelected
-                        ? 'fill-foreground'
-                        : 'fill-foreground/90'
-                    }`}
-                  >
-                    {node.label}
+                  <text fontSize="14" className="fill-foreground font-semibold">
+                    {lines.map((line, index) => (
+                      <tspan key={line} x={left + 14} y={top + (lines.length > 1 ? 43 : 50) + index * 17}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
-
-                  {/* Protocol / Tech pill */}
-                  <text
-                    x={rx + 10}
-                    y={ry + 58}
-                    className="font-mono text-4xs fill-muted-foreground/80"
-                  >
-                    {node.protocol}
+                  <text x={left + 14} y={top + 79} fontSize="12" className="fill-muted-foreground">
+                    {truncate(node.protocol, 21)}
                   </text>
                 </g>
               )

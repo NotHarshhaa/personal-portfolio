@@ -66,7 +66,7 @@ export const LINKS = [
   },
   {
     title: 'Other Links',
-    url: 'https://link.harshhaareddy.com',
+    url: 'https://links.harshhaareddy.com',
     icon: LinkIcon,
   },
 ]

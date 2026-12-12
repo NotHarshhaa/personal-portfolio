@@ -1,19 +1,18 @@
 'use client'
 
 import { useState, useMemo, useEffect, useCallback } from 'react'
-import { createPortal } from 'react-dom'
 import {
   ARCHITECTURES,
   type ArchitectureSystem,
   type ArchitectureNode,
   generateMermaidDiagram
 } from '@/data/architectures'
-import { CornerBadge, Frame, FrameHeader, FrameBody } from '../frame'
-import { Minimize2 } from 'lucide-react'
-import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
-import { SystemSelector, ArchitectureTabs } from './system-selector'
+import { Maximize2, Play, X } from 'lucide-react'
+import { Card, Section, SectionLink, pillClass, pillRowClass } from '../section'
+import { Button } from '../ui/button'
+import { Modal } from '../ui/modal'
 import { FlowCanvas } from './flow-canvas'
-import { NodeInspector } from './node-inspector'
+import { NodeInspector, type InspectorTab } from './node-inspector'
 
 export function ArchitectureDiagrams() {
   const [selectedArchId, setSelectedArchId] = useState<string>('agentic-mcp')
@@ -27,17 +26,12 @@ export function ArchitectureDiagrams() {
   const [isAutoPlayingTrace, setIsAutoPlayingTrace] = useState<boolean>(false)
 
   // Inspector Tabs
-  const [inspectorTab, setInspectorTab] = useState<'specs' | 'code' | 'mermaid'>('specs')
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>('specs')
   const [copiedCode, setCopiedCode] = useState<boolean>(false)
   const [copiedMermaid, setCopiedMermaid] = useState<boolean>(false)
 
   // Fullscreen Modal
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
-  const [mounted, setMounted] = useState<boolean>(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   const activeArch: ArchitectureSystem = useMemo(() => {
     return ARCHITECTURES.find((a) => a.id === selectedArchId) || ARCHITECTURES[0]!
@@ -87,18 +81,7 @@ export function ArchitectureDiagrams() {
     setIsAutoPlayingTrace(false)
   }
 
-  // Handle escape key and body scroll lock for fullscreen
-  useBodyScrollLock(isFullscreen)
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isFullscreen) {
-        setIsFullscreen(false)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isFullscreen])
+  const closeFullscreen = useCallback(() => setIsFullscreen(false), [])
 
   // Copy code snippet
   const handleCopyCode = useCallback(async () => {
@@ -150,143 +133,112 @@ export function ArchitectureDiagrams() {
     }
   }
 
+  const canvas = (
+    <FlowCanvas
+      activeArch={activeArch}
+      selectedNodeId={selectedNodeId}
+      hoveredNodeId={hoveredNodeId}
+      setSelectedNodeId={setSelectedNodeId}
+      setHoveredNodeId={setHoveredNodeId}
+      simulateFlow={simulateFlow}
+      isTraceMode={isTraceMode}
+      activeStep={activeStep}
+      currentTraceStep={currentTraceStep}
+      isAutoPlayingTrace={isAutoPlayingTrace}
+      onPrevStep={() => {
+        setCurrentTraceStep((prev) => Math.max(0, prev - 1))
+        setIsAutoPlayingTrace(false)
+      }}
+      onNextStep={() => {
+        setCurrentTraceStep((prev) => Math.min(activeArch.traceSteps.length - 1, prev + 1))
+        setIsAutoPlayingTrace(false)
+      }}
+      onTogglePlay={() => setIsAutoPlayingTrace(!isAutoPlayingTrace)}
+    />
+  )
+
+  const inspector = (
+    <NodeInspector
+      activeNode={activeNode}
+      activeArch={activeArch}
+      upstreamNodes={upstreamNodes}
+      downstreamNodes={downstreamNodes}
+      onSelectNode={setSelectedNodeId}
+      inspectorTab={inspectorTab}
+      setInspectorTab={setInspectorTab}
+      copiedCode={copiedCode}
+      copiedMermaid={copiedMermaid}
+      onCopyCode={handleCopyCode}
+      onCopyMermaid={handleCopyMermaid}
+    />
+  )
+
   return (
-    <>
-      <Frame id="architectures" className="w-full scroll-mt-24">
-        <FrameHeader label="System Architectures / Blueprints">
-          <SystemSelector
-            isTraceMode={isTraceMode}
-            simulateFlow={simulateFlow}
-            onToggleTraceMode={handleToggleTraceMode}
-            onToggleSimulateFlow={() => setSimulateFlow(!simulateFlow)}
-          />
-        </FrameHeader>
+    <Section
+      id="architectures"
+      title="System architectures"
+      description="Pick a system, then select any component to see how it works."
+      action={<SectionLink href="/architecture">Open the architecture lab</SectionLink>}
+    >
+      <div role="group" aria-label="Systems" className={pillRowClass}>
+        {ARCHITECTURES.map((arch) => (
+          <button
+            key={arch.id}
+            type="button"
+            aria-pressed={arch.id === selectedArchId}
+            onClick={() => handleSelectArch(arch.id)}
+            className={pillClass(arch.id === selectedArchId)}
+          >
+            {arch.title}
+          </button>
+        ))}
+      </div>
 
-        <FrameBody className="space-y-4 py-4 sm:space-y-6 sm:py-8">
-          <ArchitectureTabs
-            architectures={ARCHITECTURES}
-            selectedArchId={selectedArchId}
-            activeArch={activeArch}
-            selectedNodeId={selectedNodeId}
-            onSelectArch={handleSelectArch}
-            onSelectNode={setSelectedNodeId}
-          />
-
-          {/* Interactive SVG Canvas */}
-          <FlowCanvas
-            activeArch={activeArch}
-            selectedNodeId={selectedNodeId}
-            hoveredNodeId={hoveredNodeId}
-            setSelectedNodeId={setSelectedNodeId}
-            setHoveredNodeId={setHoveredNodeId}
-            simulateFlow={simulateFlow}
-            isTraceMode={isTraceMode}
-            activeStep={activeStep}
-            currentTraceStep={currentTraceStep}
-            isAutoPlayingTrace={isAutoPlayingTrace}
-            onPrevStep={() => {
-              setCurrentTraceStep((prev) => Math.max(0, prev - 1))
-              setIsAutoPlayingTrace(false)
-            }}
-            onNextStep={() => {
-              setCurrentTraceStep((prev) =>
-                Math.min(activeArch.traceSteps.length - 1, prev + 1)
-              )
-              setIsAutoPlayingTrace(false)
-            }}
-            onTogglePlay={() => setIsAutoPlayingTrace(!isAutoPlayingTrace)}
-            isModal={false}
-            onOpenFullscreen={() => setIsFullscreen(true)}
-          />
-
-          {/* Selected Node Blueprint Technical Inspector */}
-          <NodeInspector
-            activeNode={activeNode}
-            activeArch={activeArch}
-            upstreamNodes={upstreamNodes}
-            downstreamNodes={downstreamNodes}
-            onSelectNode={setSelectedNodeId}
-            inspectorTab={inspectorTab}
-            setInspectorTab={setInspectorTab}
-            copiedCode={copiedCode}
-            copiedMermaid={copiedMermaid}
-            onCopyCode={handleCopyCode}
-            onCopyMermaid={handleCopyMermaid}
-          />
-        </FrameBody>
-      </Frame>
-
-      {/* Fullscreen Modal View */}
-      {isFullscreen && mounted && typeof document !== 'undefined' && createPortal(
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Fullscreen architecture blueprint"
-          className="fixed inset-0 z-[150] bg-background/95 backdrop-blur-xl flex flex-col p-3 sm:p-6 overflow-y-auto"
-        >
-          <div className="flex items-center justify-between border-b border-border pb-3 mb-4 shrink-0">
-            <div className="flex items-center gap-3">
-              <CornerBadge size="sm">BLUEPRINT FULLSCREEN</CornerBadge>
-              <span className="font-mono text-xs font-semibold text-foreground uppercase tracking-wider">
-                {activeArch.title}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setIsFullscreen(false)}
-                className="flex items-center gap-1.5 border border-border bg-background px-3 py-1.5 text-xs font-mono text-foreground hover:bg-muted/40 transition-colors"
-              >
-                <Minimize2 className="size-3.5" />
-                <span>Exit Fullscreen</span>
-                <kbd className="text-3xs text-muted-foreground ml-1">Esc</kbd>
-              </button>
-            </div>
+      <Card className="mt-3 overflow-hidden">
+        <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 p-5 sm:p-6">
+          <div className="max-w-2xl min-w-0">
+            <h3 className="text-lg font-semibold">{activeArch.subtitle}</h3>
+            <p className="mt-1 text-muted-foreground">{activeArch.description}</p>
           </div>
-
-          <div className="flex-1 space-y-4">
-            <FlowCanvas
-              activeArch={activeArch}
-              selectedNodeId={selectedNodeId}
-              hoveredNodeId={hoveredNodeId}
-              setSelectedNodeId={setSelectedNodeId}
-              setHoveredNodeId={setHoveredNodeId}
-              simulateFlow={simulateFlow}
-              isTraceMode={isTraceMode}
-              activeStep={activeStep}
-              currentTraceStep={currentTraceStep}
-              isAutoPlayingTrace={isAutoPlayingTrace}
-              onPrevStep={() => {
-                setCurrentTraceStep((prev) => Math.max(0, prev - 1))
-                setIsAutoPlayingTrace(false)
-              }}
-              onNextStep={() => {
-                setCurrentTraceStep((prev) =>
-                  Math.min(activeArch.traceSteps.length - 1, prev + 1)
-                )
-                setIsAutoPlayingTrace(false)
-              }}
-              onTogglePlay={() => setIsAutoPlayingTrace(!isAutoPlayingTrace)}
-              isModal={true}
-            />
-
-            <NodeInspector
-              activeNode={activeNode}
-              activeArch={activeArch}
-              upstreamNodes={upstreamNodes}
-              downstreamNodes={downstreamNodes}
-              onSelectNode={setSelectedNodeId}
-              inspectorTab={inspectorTab}
-              setInspectorTab={setInspectorTab}
-              copiedCode={copiedCode}
-              copiedMermaid={copiedMermaid}
-              onCopyCode={handleCopyCode}
-              onCopyMermaid={handleCopyMermaid}
-            />
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              aria-pressed={isTraceMode}
+              onClick={handleToggleTraceMode}
+            >
+              {isTraceMode ? <X /> : <Play />}
+              {isTraceMode ? 'End walkthrough' : 'Walk me through it'}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              aria-pressed={simulateFlow}
+              onClick={() => setSimulateFlow(!simulateFlow)}
+            >
+              {simulateFlow ? 'Stop animation' : 'Animate flow'}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => setIsFullscreen(true)}>
+              <Maximize2 />
+              Expand
+            </Button>
           </div>
-        </div>,
-        document.body
-      )}
-    </>
+        </div>
+        <div className="border-t border-border">{!isFullscreen && canvas}</div>
+        <div className="border-t border-border">{inspector}</div>
+      </Card>
+
+      <Modal
+        title={activeArch.title}
+        open={isFullscreen}
+        onClose={closeFullscreen}
+        className="max-h-[92dvh] max-w-7xl"
+      >
+        <div className="overflow-y-auto">
+          {canvas}
+          <div className="border-t border-border">{inspector}</div>
+        </div>
+      </Modal>
+    </Section>
   )
 }

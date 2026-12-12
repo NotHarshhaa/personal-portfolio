@@ -1,6 +1,5 @@
 import type { RefObject } from 'react'
 import { Send } from 'lucide-react'
-import { Corners } from '../frame'
 import { Button } from '../ui/button'
 import { MAX_INPUT_LENGTH } from './session'
 
@@ -25,7 +24,7 @@ export function ChatInput({
   const canSend = Boolean(value.trim()) && !isLoading && !streamingActive
 
   return (
-    <div className="border-border bg-muted/10 shrink-0 border-t p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] sm:p-3.5 sm:pb-3.5">
+    <div className="shrink-0 border-t border-border p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
       <form
         onSubmit={e => {
           e.preventDefault()
@@ -33,47 +32,31 @@ export function ChatInput({
         }}
         className="flex items-end gap-2"
       >
-        <div className="relative flex-1">
-          <textarea
-            ref={inputRef}
-            rows={1}
-            maxLength={MAX_INPUT_LENGTH}
-            value={value}
-            onChange={e => onChange(e.target.value)}
-            onKeyDown={e => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault()
-                onSubmit()
-              }
-            }}
-            placeholder="Ask about AI infra, K8s, projects..."
-            aria-label="Message the portfolio agent"
-            className="border-border bg-background placeholder:text-muted-foreground/60 focus:border-foreground/50 w-full resize-none border px-3 py-2 text-base text-foreground focus:outline-none sm:text-sm"
-          />
-          <Corners size="sm" offset="border" weight="thin" light />
-        </div>
-        <Button
-          type="submit"
-          size="sm"
-          disabled={!canSend}
-          className="relative h-10 shrink-0 px-3.5 text-xs font-semibold tracking-wider uppercase sm:h-9 sm:px-3"
-        >
-          <Send className="size-3.5 sm:size-3" />
-          <span className="hidden sm:inline">Ask</span>
+        <textarea
+          ref={inputRef}
+          rows={1}
+          maxLength={MAX_INPUT_LENGTH}
+          value={value}
+          onChange={e => onChange(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault()
+              onSubmit()
+            }
+          }}
+          placeholder="Ask about AI infra, K8s, projects"
+          aria-label="Message the portfolio agent"
+          className="min-h-11 w-full flex-1 resize-none rounded-xl border border-input bg-card px-3.5 py-2.5 text-base leading-snug placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-offset-0"
+        />
+        <Button type="submit" size="icon" disabled={!canSend} aria-label="Send">
+          <Send />
         </Button>
       </form>
-      <div className="mt-1.5 flex items-center justify-between text-3xs font-mono text-muted-foreground/60">
-        <span>
-          <span className="hidden sm:inline">Enter ↵ send · </span>
-          <span className="hidden md:inline">⇧↵ newline · </span>
-          <span>Esc close</span>
-        </span>
-        <span className="tabular-nums">
-          {value.length > 0
-            ? `${value.length}/${MAX_INPUT_LENGTH}`
-            : '⌘/Ctrl+I toggle'}
-        </span>
-      </div>
+      {value.length > 0 && (
+        <p className="mt-1.5 text-right text-sm text-muted-foreground tabular-nums">
+          {value.length}/{MAX_INPUT_LENGTH}
+        </p>
+      )}
     </div>
   )
 }
