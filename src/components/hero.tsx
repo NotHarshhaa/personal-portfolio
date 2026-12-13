@@ -6,6 +6,7 @@ import { Link } from 'next-view-transitions'
 import { ArrowRight, BadgeCheck, Clock as ClockIcon, FileText, MapPin } from 'lucide-react'
 import { data } from '@/constants'
 import { IMPACT_STATS, LINK_DESCRIPTIONS } from '@/data/personal'
+import { OpenToWork } from './open-to-work'
 import { Button } from './ui/button'
 import { Clock } from './ui/clock'
 import { ViewsCount } from './views-count'
@@ -42,14 +43,16 @@ export function Hero() {
       className="panel relative overflow-hidden rounded-3xl"
     >
       <div className="relative mx-auto mt-6 size-72 sm:size-80 lg:absolute lg:top-10 lg:right-10 lg:mt-0 lg:size-[27rem] xl:right-14 xl:size-[29rem]">
-        <Image
-          src="/assets/avatar.png"
-          alt={`Portrait of ${avatar.name}`}
-          fill
-          priority
-          sizes="(min-width: 1024px) 464px, 320px"
-          className="shape-cookie object-contain"
-        />
+        <OpenToWork>
+          <Image
+            src="/assets/avatar.png"
+            alt={`Portrait of ${avatar.name}`}
+            fill
+            priority
+            sizes="(min-width: 1024px) 464px, 320px"
+            className="shape-cookie object-contain"
+          />
+        </OpenToWork>
       </div>
 
       <div className="relative px-5 pt-6 pb-8 sm:px-8 lg:flex lg:min-h-[34rem] lg:max-w-[58%] lg:flex-col lg:justify-center lg:px-12 lg:py-12">
