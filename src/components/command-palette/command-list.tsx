@@ -51,8 +51,8 @@ export function CommandList({
               onClick={item.action}
               onMouseEnter={() => setSelectedIndex(index)}
               className={cn(
-                'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left',
-                isSelected && 'bg-muted'
+                'flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left',
+                isSelected && 'bg-tonal text-tonal-foreground'
               )}
             >
               <Icon
@@ -68,7 +68,7 @@ export function CommandList({
                 </span>
               </span>
               {item.shortcut && (
-                <kbd className="shrink-0 rounded-lg border border-border bg-card px-2 py-0.5 text-sm text-muted-foreground max-sm:hidden">
+                <kbd className="shrink-0 rounded-lg bg-card px-2 py-0.5 text-sm text-muted-foreground max-sm:hidden">
                   {item.shortcut}
                 </kbd>
               )}

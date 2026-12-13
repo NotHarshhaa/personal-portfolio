@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
-import { Search, X } from 'lucide-react'
+import { Delete, Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { isMobileOrTablet } from '@/lib/utils'
 import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
@@ -270,25 +270,28 @@ export function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-label="Search and commands"
-            className="fixed inset-x-3 top-[8%] z-[100] mx-auto flex max-h-[80dvh] max-w-2xl flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl sm:top-[12%]"
+            className="fixed inset-x-3 top-[8%] z-[100] mx-auto flex max-h-[80dvh] max-w-2xl flex-col overflow-hidden rounded-3xl bg-popover shadow-2xl sm:top-[12%]"
           >
-            <div className="flex shrink-0 items-center gap-3 border-b border-border py-2 pr-3 pl-5">
-              <Search aria-hidden className="size-5 shrink-0 text-muted-foreground" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={handleKeyDownInInput}
-                aria-label="Search or type a command"
-                placeholder="Search, or type a command like help"
-                className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
-              />
-              {query && (
-                <Button variant="ghost" size="sm" onClick={() => setQuery('')}>
-                  Clear
-                </Button>
-              )}
+            <div className="flex shrink-0 items-center gap-1 p-2 pb-1">
+              <div className="search-bar min-w-0 flex-1">
+                <span aria-hidden>
+                  <Search />
+                </span>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={handleKeyDownInInput}
+                  aria-label="Search or type a command"
+                  placeholder="Search, or type a command like help"
+                />
+                {query && (
+                  <button type="button" onClick={() => setQuery('')} aria-label="Clear search">
+                    <Delete className="size-5" />
+                  </button>
+                )}
+              </div>
               <Button
                 variant="ghost"
                 size="icon-round"
@@ -308,7 +311,7 @@ export function CommandPalette() {
               setSelectedIndex={setSelectedIndex}
             />
 
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border px-5 py-2 text-sm text-muted-foreground">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pt-1 pb-3 text-sm text-muted-foreground">
               <div className="flex flex-wrap items-center gap-x-4">
                 <span>Commands:</span>
                 {['help', 'skills', 'status', 'cat about.txt'].map((command) => (

@@ -76,30 +76,33 @@ export function Header() {
 
           <div className="flex shrink-0 items-center gap-2">
             <Button
-              variant="outline"
-              size="icon-round"
+              variant="secondary"
               onClick={openPalette}
               aria-label="Search and commands"
               title="Search and commands (Ctrl K)"
+              className="size-11 rounded-full px-0 xl:w-40 xl:justify-start xl:px-4"
             >
               <Search />
+              <span className="max-xl:hidden">Search</span>
             </Button>
-            {/* Icons swap through the `dark` class, which avoids a hydration mismatch. */}
-            <Button
-              variant="outline"
-              size="icon-round"
+            {/* The `dark` class moves the switch, which avoids a hydration mismatch. */}
+            <button
+              type="button"
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
               aria-label="Toggle theme"
               title="Toggle theme"
+              className="theme-switch mx-1"
             >
-              <Moon className="dark:hidden" />
-              <Sun className="hidden dark:block" />
-            </Button>
+              <span>
+                <Sun className="dark:hidden" />
+                <Moon className="hidden dark:block" />
+              </span>
+            </button>
             <div className="max-sm:hidden">
               <ResumeMenu />
             </div>
             <Button
-              variant="outline"
+              variant="secondary"
               size="icon-round"
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}

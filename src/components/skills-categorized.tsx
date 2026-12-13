@@ -6,7 +6,6 @@ import { CATEGORIZED_SKILLS } from '@/data/skills'
 import { cn } from '@/lib/utils'
 import { Section, pillClass, pillRowClass } from './section'
 import { Button } from './ui/button'
-import { Input } from './ui/input'
 
 const totalSkills = CATEGORIZED_SKILLS.reduce((sum, group) => sum + group.items.length, 0)
 
@@ -134,28 +133,21 @@ export function SearchField({
   onChange: (value: string) => void
 }) {
   return (
-    <div className="relative w-full sm:max-w-sm">
-      <Search
-        aria-hidden
-        className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-      />
-      <Input
+    <div className="search-bar sm:max-w-md">
+      <span aria-hidden>
+        <Search />
+      </span>
+      <input
         id={id}
         type="text"
         aria-label={label}
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="px-10"
       />
       {value && (
-        <button
-          type="button"
-          aria-label="Clear search"
-          onClick={() => onChange('')}
-          className="absolute top-0 right-0 flex size-11 items-center justify-center text-muted-foreground hover:text-foreground"
-        >
-          <X className="size-4" />
+        <button type="button" aria-label="Clear search" onClick={() => onChange('')}>
+          <X className="size-5" />
         </button>
       )}
     </div>

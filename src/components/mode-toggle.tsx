@@ -26,7 +26,7 @@ export function ModeToggle() {
     <div
       role="group"
       aria-label="Theme"
-      className="inline-flex rounded-full border border-border bg-card p-1"
+      className="inline-flex gap-0.5 overflow-hidden rounded-full"
     >
       {OPTIONS.map(({ value, label, icon: Icon }) => {
         const active = mounted && theme === value
@@ -39,13 +39,13 @@ export function ModeToggle() {
             aria-pressed={active}
             title={label}
             className={cn(
-              'flex h-9 w-11 items-center justify-center rounded-full transition-colors',
+              'flex h-11 w-14 items-center justify-center transition-[background-color,color,border-radius] duration-200 focus-visible:-outline-offset-4',
               active
-                ? 'bg-tonal text-tonal-foreground'
-                : 'text-muted-foreground hover:text-foreground'
+                ? 'rounded-3xl bg-primary text-primary-foreground'
+                : 'rounded-md bg-tonal text-tonal-foreground hover:bg-tonal/70'
             )}
           >
-            <Icon className="size-4" />
+            <Icon className="size-5" />
           </button>
         )
       })}

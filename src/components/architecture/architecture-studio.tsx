@@ -278,10 +278,10 @@ export function ArchitectureStudio() {
                     aria-pressed={isSelected}
                     onClick={() => handleSelectArch(arch.id)}
                     className={cn(
-                      'flex h-full w-full flex-col rounded-2xl border bg-card p-5 text-left transition-colors',
+                      'flex h-full w-full flex-col rounded-2xl p-5 text-left transition-colors',
                       isSelected
-                        ? 'border-primary ring-1 ring-primary'
-                        : 'border-border hover:border-foreground/30'
+                        ? 'bg-primary-container text-primary-container-foreground'
+                        : 'bg-card hover:bg-tonal'
                     )}
                   >
                     <span className="text-sm font-medium text-primary">{arch.badge}</span>
