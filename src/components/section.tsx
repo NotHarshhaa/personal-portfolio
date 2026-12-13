@@ -19,7 +19,7 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="min-w-0 scroll-mt-24">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div className="mb-5 flex flex-wrap items-end px-2 justify-between gap-x-6 gap-y-2">
         <div>
           <h2 id={`${id}-title`} className="text-3xl leading-tight font-semibold sm:text-4xl">
             {title}
@@ -64,7 +64,7 @@ export function SectionLink({
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <header className="max-w-4xl pt-8 sm:pt-14">
+    <header className="max-w-4xl px-2 pt-8 sm:pt-14">
       <h1 className="text-4xl leading-[1.05] font-semibold sm:text-6xl">{title}</h1>
       {children && <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{children}</p>}
     </header>
@@ -90,7 +90,7 @@ export function IconTile({
     <span
       aria-hidden
       className={cn(
-        'flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary',
+        'flex size-11 shrink-0 items-center justify-center rounded-full bg-tonal text-tonal-foreground',
         className
       )}
     >
@@ -116,20 +116,18 @@ export function LinkRow({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-full items-start gap-4 border-t border-border py-4"
+      className="state-layer flex h-full items-center gap-4 px-4 py-4 sm:px-5"
     >
-      <span aria-hidden className="mt-1 shrink-0 text-primary">
-        <Icon className="size-5" />
-      </span>
+      <IconTile icon={Icon} />
       <span className="min-w-0 flex-1">
-        <span className="block text-lg leading-snug font-medium group-hover:text-primary group-hover:underline group-hover:underline-offset-4">
+        <span className="block text-lg leading-snug font-medium">
           {title}
         </span>
         <span className="mt-0.5 block text-muted-foreground">{description}</span>
       </span>
       <ArrowUpRight
         aria-hidden
-        className="mt-1 size-4.5 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+        className="size-4.5 shrink-0 text-muted-foreground"
       />
     </a>
   )
@@ -139,7 +137,7 @@ export function Tags({ items, className }: { items: readonly string[]; className
   return (
     <ul className={cn('flex flex-wrap gap-1.5', className)}>
       {items.map((item) => (
-        <li key={item} className="rounded-lg bg-muted px-2.5 py-1 text-sm">
+        <li key={item} className="rounded-lg bg-muted px-3 py-1 text-sm">
           {item}
         </li>
       ))}
@@ -150,10 +148,10 @@ export function Tags({ items, className }: { items: readonly string[]; className
 /** Filter pill styling, shared by every row of filters. */
 export const pillClass = (active: boolean) =>
   cn(
-    'inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors',
+    'inline-flex h-10 shrink-0 items-center gap-2 border px-4 text-sm font-medium whitespace-nowrap transition-[background-color,border-radius] duration-200',
     active
-      ? 'border-transparent bg-primary text-primary-foreground'
-      : 'border-transparent bg-muted text-foreground hover:bg-border'
+      ? 'rounded-[1.25rem] border-transparent bg-primary text-primary-foreground'
+      : 'rounded-xl border-transparent bg-tonal text-tonal-foreground hover:bg-tonal/70'
   )
 
 /** Scrolls sideways on phones and wraps from the `sm` breakpoint up. */

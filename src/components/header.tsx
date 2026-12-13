@@ -66,7 +66,7 @@ export function Header() {
                   <NavLink
                     link={link}
                     className="inline-flex h-10 items-center gap-1 rounded-full px-4 text-sm font-medium transition-colors"
-                    activeClassName="bg-foreground text-background"
+                    activeClassName="bg-tonal text-tonal-foreground"
                     inactiveClassName="text-muted-foreground hover:bg-muted hover:text-foreground"
                   />
                 </li>
@@ -91,7 +91,6 @@ export function Header() {
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
               aria-label="Toggle theme"
               title="Toggle theme"
-              className="max-lg:hidden"
             >
               <Moon className="dark:hidden" />
               <Sun className="hidden dark:block" />
@@ -161,7 +160,7 @@ function NavLink({
 }
 
 const listClass =
-  'divide-y divide-border overflow-hidden rounded-2xl bg-card'
+  'group-list'
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
   return (

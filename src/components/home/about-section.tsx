@@ -31,8 +31,8 @@ export function AboutSection() {
       title="About"
       action={<SectionLink href="/career">See my career</SectionLink>}
     >
-      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <div>
+      <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="rounded-2xl bg-card p-6 sm:p-8">
           <p className="font-heading text-2xl leading-snug font-medium text-pretty sm:text-3xl">
             {intro}
           </p>
@@ -50,9 +50,9 @@ export function AboutSection() {
           </details>
         </div>
 
-        <div>
+        <div className="rounded-2xl bg-primary-container p-6 text-primary-container-foreground sm:p-8">
           <p className="font-medium">Open-source impact</p>
-          <p className="mt-2 font-heading text-6xl leading-none font-semibold text-primary">
+          <p className="mt-2 font-heading text-6xl leading-none font-semibold">
             250K+
           </p>
           <p className="mt-3 text-muted-foreground">
@@ -68,11 +68,11 @@ export function AboutSection() {
         </div>
       </div>
 
-      <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="tone-cycle mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {PILLARS.map((pillar) => {
           const Icon = PILLAR_ICONS[pillar.icon]
           return (
-            <div key={pillar.id} className="flex flex-col border-t-2 border-primary pt-5">
+            <div key={pillar.id} className="flex flex-col p-6">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-2xl leading-tight font-semibold">{pillar.title}</h3>
                 <Icon aria-hidden className="mt-1 size-6 shrink-0 text-primary" />
@@ -81,7 +81,7 @@ export function AboutSection() {
               <p className="mt-3 mb-5 leading-relaxed text-muted-foreground">
                 {pillar.description}
               </p>
-              <Tags items={pillar.tags} className="mt-auto" />
+              <Tags items={pillar.tags} className="mt-auto *:bg-background/60" />
             </div>
           )
         })}

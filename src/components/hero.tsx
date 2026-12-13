@@ -41,21 +41,21 @@ export function Hero() {
       aria-labelledby="intro-title"
       className="panel relative overflow-hidden rounded-3xl"
     >
-      {/* The portrait's teal backdrop fades into the panel on its inner edges */}
-      <Image
-        src="/assets/avatar.png"
-        alt={`Portrait of ${avatar.name}`}
-        width={1254}
-        height={1254}
-        priority
-        sizes="(min-width: 1024px) 560px, 100vw"
-        className="h-80 w-full object-cover object-[50%_12%] mask-b-from-60% lg:absolute lg:top-0 lg:right-0 lg:h-[34rem] lg:w-[46%] lg:mask-b-from-75% lg:mask-l-from-55%"
-      />
+      <div className="relative mx-auto mt-6 size-72 sm:size-80 lg:absolute lg:top-10 lg:right-10 lg:mt-0 lg:size-[27rem] xl:right-14 xl:size-[29rem]">
+        <Image
+          src="/assets/avatar.png"
+          alt={`Portrait of ${avatar.name}`}
+          fill
+          priority
+          sizes="(min-width: 1024px) 464px, 320px"
+          className="shape-cookie object-contain"
+        />
+      </div>
 
-      <div className="relative px-5 pb-8 max-lg:-mt-12 sm:px-8 lg:flex lg:min-h-[34rem] lg:max-w-[62%] lg:flex-col lg:justify-center lg:px-12 lg:py-12">
+      <div className="relative px-5 pt-6 pb-8 sm:px-8 lg:flex lg:min-h-[34rem] lg:max-w-[58%] lg:flex-col lg:justify-center lg:px-12 lg:py-12">
         <h1
           id="intro-title"
-          className="text-5xl leading-[0.98] font-semibold sm:text-7xl xl:text-8xl"
+          className="text-5xl leading-none font-semibold sm:text-7xl xl:text-[5.5rem]"
         >
           Hey, I&apos;m Harshhaa
         </h1>
@@ -93,7 +93,7 @@ export function Hero() {
                 rel="noopener noreferrer"
                 aria-label={title}
                 title={`${title}: ${LINK_DESCRIPTIONS[title] ?? ''}`}
-                className="flex size-11 items-center justify-center rounded-full bg-card transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="flex size-11 items-center justify-center rounded-3xl bg-tonal text-tonal-foreground transition-[background-color,color,border-radius] duration-200 hover:rounded-2xl hover:bg-primary hover:text-primary-foreground active:rounded-xl"
               >
                 <Icon className="size-4.5" />
               </a>
@@ -102,9 +102,9 @@ export function Hero() {
         </ul>
       </div>
 
-      <dl className="relative grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border px-5 py-7 sm:px-8 lg:grid-cols-4 lg:px-12">
+      <dl className="relative mx-3 grid grid-cols-2 gap-2 *:rounded-2xl *:bg-card sm:mx-4 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col">
+          <div key={stat.label} className="flex flex-col p-5 lg:px-8 lg:py-6">
             <dt className="order-2 mt-1.5 text-muted-foreground">{stat.label}</dt>
             <dd className="order-1 font-heading text-4xl leading-none font-semibold tabular-nums sm:text-5xl">
               {stat.value}
@@ -113,7 +113,7 @@ export function Hero() {
         ))}
       </dl>
 
-      <ul className="relative flex flex-wrap gap-x-6 gap-y-2 border-t border-border px-5 py-4 text-muted-foreground sm:px-8 lg:px-12">
+      <ul className="relative flex flex-wrap gap-x-6 gap-y-2 px-6 py-5 text-muted-foreground sm:px-8 lg:px-12">
         <li className="flex items-center gap-2">
           <BadgeCheck aria-hidden className="size-4 shrink-0" />
           Available for work

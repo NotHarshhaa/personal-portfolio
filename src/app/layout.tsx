@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { ViewTransitions } from 'next-view-transitions'
-import { Geist_Mono, Instrument_Sans, Funnel_Display } from 'next/font/google'
+import { Geist_Mono, Google_Sans_Flex } from 'next/font/google'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -15,14 +15,10 @@ import './globals.css'
 
 import { ClientLayout } from './client-layout'
 
-const instrumentSans = Instrument_Sans({
+const googleSans = Google_Sans_Flex({
   subsets: ['latin'],
-  variable: '--font-instrument-sans'
-})
-
-const funnelDisplay = Funnel_Display({
-  subsets: ['latin'],
-  variable: '--font-funnel-display',
+  axes: ['ROND'],
+  variable: '--font-google-sans',
   display: 'swap'
 })
 
@@ -44,8 +40,7 @@ export default function RootLayout({
       lang="en"
       className={cn(
         'font-sans antialiased overflow-y-scroll',
-        instrumentSans.variable,
-        funnelDisplay.variable,
+        googleSans.variable,
         geistMono.variable
       )}
       suppressHydrationWarning

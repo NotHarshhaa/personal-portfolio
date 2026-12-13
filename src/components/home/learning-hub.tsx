@@ -37,7 +37,7 @@ export function LearningHub() {
       title="Learning hub"
       description={`${LEARNING_HUB.length} resources, free and open to everyone.`}
     >
-      <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="group-list sm:grid-cols-2 lg:grid-cols-3">
         {LEARNING_HUB.map((item) => (
           <li key={item.title}>
             <LinkRow

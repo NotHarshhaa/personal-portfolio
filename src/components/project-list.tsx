@@ -8,7 +8,7 @@ type GitHubProject = ProjectProps & { stars?: number | null; language?: string |
 
 export function ProjectList({ projects }: { projects: ProjectProps[] }) {
   return (
-    <ul className="divide-y divide-border border-y border-border">
+    <ul className="group-list">
         {(projects as GitHubProject[]).map((project, index) => {
           const href = project.link.preview || project.link.github
           const { stars, language } = project
@@ -16,7 +16,7 @@ export function ProjectList({ projects }: { projects: ProjectProps[] }) {
           return (
             <li
               key={`${project.title}-${project.link.github ?? index}`}
-              className="flex flex-col gap-4 py-7 sm:flex-row sm:items-start sm:justify-between sm:gap-10"
+              className="flex flex-col gap-4 px-5 py-6 sm:px-8 sm:py-7 sm:flex-row sm:items-start sm:justify-between sm:gap-10"
             >
               <div className="min-w-0 flex-1">
                 <h2 className="text-2xl leading-snug font-semibold">

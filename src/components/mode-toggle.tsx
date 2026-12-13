@@ -41,7 +41,7 @@ export function ModeToggle() {
             className={cn(
               'flex h-9 w-11 items-center justify-center rounded-full transition-colors',
               active
-                ? 'bg-foreground text-background'
+                ? 'bg-tonal text-tonal-foreground'
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >

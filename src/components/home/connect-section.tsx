@@ -9,7 +9,7 @@ export function ConnectSection() {
 
   return (
     <Section id="elsewhere" title="Find me elsewhere">
-      <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="group-list sm:grid-cols-2 lg:grid-cols-3">
         {links.map((link) => (
           <li key={link.title}>
             <LinkRow

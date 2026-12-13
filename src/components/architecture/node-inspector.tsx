@@ -74,7 +74,7 @@ export function NodeInspector({
               className={cn(
                 'h-9 rounded-full px-4 text-sm font-medium transition-colors',
                 inspectorTab === tab.id
-                  ? 'bg-foreground text-background'
+                  ? 'bg-tonal text-tonal-foreground'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >

@@ -35,17 +35,17 @@ export function FeaturedProjects() {
         Showing {group.category} projects
       </p>
 
-      <ul className="mt-5 grid gap-x-10 sm:grid-cols-2">
+      <ul className="group-list mt-4 sm:grid-cols-2">
         {group.items.map((project) => (
           <li key={project.title}>
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full gap-4 border-t border-border py-6"
+              className="state-layer flex h-full gap-4 p-5 sm:p-7"
             >
               <span className="min-w-0 flex-1">
-                <span className="block font-heading text-2xl leading-tight font-semibold group-hover:text-primary">
+                <span className="block font-heading text-2xl leading-tight font-semibold">
                   {project.title}
                 </span>
                 <span className="mt-2 block text-lg text-muted-foreground">
@@ -54,7 +54,7 @@ export function FeaturedProjects() {
               </span>
               <ArrowUpRight
                 aria-hidden
-                className="mt-1 size-6 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                className="mt-1 size-6 shrink-0 text-muted-foreground"
               />
             </a>
           </li>

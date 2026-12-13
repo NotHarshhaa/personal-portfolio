@@ -82,18 +82,18 @@ export function SkillsCategorized() {
         })}
       </div>
 
-      <div className="mt-5 border-y border-border">
+      <div className="mt-4">
         {groups.length === 0 ? (
-          <div className="p-10 text-center">
+          <div className="rounded-2xl bg-card p-10 text-center">
             <p className="font-medium">No matching skills</p>
             <p className="mt-1 text-muted-foreground">Try another word or reset the filters.</p>
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="group-list">
             {groups.map((group) => (
               <li
                 key={group.category}
-                className="grid gap-x-6 gap-y-3 py-5 sm:grid-cols-[16rem_minmax(0,1fr)]"
+                className="grid gap-x-6 gap-y-3 px-5 py-5 sm:px-7 sm:grid-cols-[16rem_minmax(0,1fr)]"
               >
                 <h3 className="text-lg leading-snug font-semibold">
                   {group.category}
@@ -104,7 +104,7 @@ export function SkillsCategorized() {
                       key={skill}
                       className={cn(
                         'rounded-lg px-2.5 py-1 text-sm',
-                        term ? 'bg-primary/10 text-primary' : 'bg-muted'
+                        term ? 'bg-tonal text-tonal-foreground' : 'bg-muted'
                       )}
                     >
                       {skill}

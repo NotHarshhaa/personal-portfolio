@@ -19,12 +19,12 @@ export function Career() {
     <>
       <PageHeader title="Experience across AI engineering, DevOps, and cloud" />
 
-      <ol className="mt-10 divide-y divide-border border-y border-border">
+      <ol className="group-list mt-8">
           {data.career.flatMap((entry) =>
             entry.jobs.map((job) => (
               <li
                 key={`${entry.company}-${job.title}-${job.start}`}
-                className="grid gap-x-8 gap-y-2 py-8 sm:grid-cols-[12rem_minmax(0,1fr)] sm:py-10"
+                className="grid gap-x-8 gap-y-2 px-5 py-7 sm:grid-cols-[11rem_minmax(0,1fr)] sm:px-8 sm:py-9"
               >
                 <p className="font-medium text-muted-foreground tabular-nums sm:pt-1.5">
                   {job.start} – {job.end}
