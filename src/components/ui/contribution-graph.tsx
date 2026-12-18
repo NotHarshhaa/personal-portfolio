@@ -92,6 +92,8 @@ export type HoveredActivity = {
   weekIndex: number
   x: number
   y: number
+  /** On-screen size of the graph compared with its own units */
+  scale: number
 }
 
 type ContributionGraphContextType = {
@@ -502,8 +504,10 @@ export const ContributionGraphCalendar = ({
         const level = Number(target.dataset.level || 0)
         const dayIndex = Number(target.dataset.dayIndex || 0)
         const weekIndex = Number(target.dataset.weekIndex || 0)
-        const x = Number(target.getAttribute('x') || 0) + blockSize / 2
-        const y = Number(target.getAttribute('y') || 0) + blockSize / 2
+        // The graph stretches to fill its card, so convert to on-screen pixels
+        const scale = e.currentTarget.getBoundingClientRect().width / width
+        const x = (Number(target.getAttribute('x') || 0) + blockSize / 2) * scale
+        const y = (Number(target.getAttribute('y') || 0) + blockSize / 2) * scale
 
         setHovered({
           activity: { date, count, level },
@@ -511,11 +515,12 @@ export const ContributionGraphCalendar = ({
           weekIndex,
           x,
           y,
+          scale,
         })
         onActivityHover?.({ date, count, level })
       }
     },
-    [blockSize, onActivityHover]
+    [blockSize, width, onActivityHover]
   )
 
   const clearHover = useCallback(() => {
@@ -560,10 +565,10 @@ export const ContributionGraphCalendar = ({
   // Clamped tooltip coordinates. Extra margin keeps the tooltip inside the
   // horizontal scroller instead of being clipped at its edges.
   const isNearTop = hovered ? hovered.dayIndex <= 2 : false
-  const clampedX = hovered ? Math.max(120, Math.min(width - 120, hovered.x)) : 0
+  const clampedX = hovered ? Math.max(120, Math.min(width * hovered.scale - 120, hovered.x)) : 0
   const tooltipY = hovered
     ? isNearTop
-      ? hovered.y + blockSize + 6
+      ? hovered.y + blockSize * hovered.scale + 6
       : hovered.y - 6
     : 0
   const arrowOffset = hovered ? hovered.x - clampedX : 0
@@ -605,6 +610,7 @@ export const ContributionGraphCalendar = ({
           height={height}
           viewBox={`0 0 ${width} ${height}`}
           width={width}
+          style={{ width: '100%', minWidth: width, height: 'auto' }}
           onPointerOver={handlePointerOver}
         >
           <title>{title}</title>

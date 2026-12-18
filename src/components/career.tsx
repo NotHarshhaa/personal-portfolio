@@ -1,5 +1,6 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, GraduationCap } from 'lucide-react'
 import { data } from '@/constants'
+import { cn } from '@/lib/utils'
 import { PageHeader } from './section'
 
 /** Emphasises the topic in "Topic: what was done" lines so they can be scanned. */
@@ -14,40 +15,82 @@ function Line({ text }: { text: string }) {
   )
 }
 
+/** "Tata Consultancy Services" becomes TCS; names that start with one, such as IBM, keep it */
+function monogram(company: string) {
+  const words = company.split(' ').filter((word) => /^\w/.test(word))
+  return /^[A-Z0-9]+$/.test(words[0]!) ? words[0] : words.map((word) => word[0]).join('')
+}
+
 export function Career() {
   return (
     <>
       <PageHeader title="Experience across AI engineering, DevOps, and cloud" />
 
-      <ol className="group-list mt-8">
-          {data.career.flatMap((entry) =>
-            entry.jobs.map((job) => (
+      <ol className="mt-8 space-y-3">
+        {data.career.flatMap((entry) =>
+          entry.jobs.map((job) => {
+            const current = job.end === 'Present'
+            const isDegree = job.title.startsWith('B.Tech')
+            return (
               <li
                 key={`${entry.company}-${job.title}-${job.start}`}
-                className="grid gap-x-8 gap-y-2 px-5 py-7 sm:grid-cols-[11rem_minmax(0,1fr)] sm:px-8 sm:py-9"
+                className="group relative sm:pl-24"
               >
-                <p className="font-medium text-muted-foreground tabular-nums sm:pt-1.5">
-                  {job.start} – {job.end}
-                </p>
-                <div className="min-w-0">
-                  <h2 className="text-2xl leading-snug font-semibold">{job.title}</h2>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2">
-                    {entry.link ? (
-                      <a
-                        href={entry.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                      >
-                        {entry.company}
-                        <ArrowUpRight aria-hidden className="size-4" />
-                      </a>
-                    ) : (
-                      <span className="font-medium text-primary">{entry.company}</span>
-                    )}
-                    <span className="text-muted-foreground">{entry.badges.join(' · ')}</span>
-                  </p>
-                  <ul className="mt-5 max-w-3xl space-y-3 text-lg">
+                <span
+                  aria-hidden
+                  className="absolute top-20 -bottom-8 left-[2.1875rem] hidden w-0.5 bg-border group-last:hidden sm:block"
+                />
+                <span
+                  aria-hidden
+                  className={cn(
+                    'shape-cookie absolute top-6 left-0 hidden size-18 items-center justify-center font-heading font-semibold sm:flex',
+                    current
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-tonal text-tonal-foreground'
+                  )}
+                >
+                  {isDegree ? <GraduationCap className="size-7" /> : monogram(entry.company)}
+                </span>
+                <div
+                  className={cn(
+                    'rounded-2xl p-5 sm:p-8',
+                    current
+                      ? 'bg-primary-container text-primary-container-foreground [--muted-foreground:var(--foreground)]'
+                      : 'bg-card'
+                  )}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+                    <div className="min-w-0">
+                      <h2 className="text-2xl leading-snug font-semibold">{job.title}</h2>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2">
+                        {entry.link ? (
+                          <a
+                            href={entry.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                          >
+                            {entry.company}
+                            <ArrowUpRight aria-hidden className="size-4" />
+                          </a>
+                        ) : (
+                          <span className="font-medium text-primary">{entry.company}</span>
+                        )}
+                        <span className="text-muted-foreground">{entry.badges.join(' · ')}</span>
+                      </p>
+                    </div>
+                    <p
+                      className={cn(
+                        'rounded-full px-4 py-1.5 text-sm font-medium tabular-nums',
+                        current
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-tonal text-tonal-foreground'
+                      )}
+                    >
+                      {job.start} – {job.end}
+                    </p>
+                  </div>
+                  <ul className="mt-5 max-w-4xl space-y-3 text-lg">
                     {job.description.map((line) => (
                       <li key={line} className="flex gap-3 leading-relaxed text-pretty">
                         <span
@@ -62,8 +105,9 @@ export function Career() {
                   </ul>
                 </div>
               </li>
-            ))
-          )}
+            )
+          })
+        )}
       </ol>
     </>
   )

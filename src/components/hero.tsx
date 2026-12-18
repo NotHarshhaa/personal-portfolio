@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Link } from 'next-view-transitions'
-import { ArrowRight, BadgeCheck, Clock as ClockIcon, FileText, MapPin } from 'lucide-react'
+import { ArrowRight, Clock as ClockIcon, FileText, MapPin } from 'lucide-react'
 import { data } from '@/constants'
 import { IMPACT_STATS, LINK_DESCRIPTIONS } from '@/data/personal'
 import { OpenToWork } from './open-to-work'
@@ -117,10 +117,6 @@ export function Hero() {
       </dl>
 
       <ul className="relative flex flex-wrap gap-x-6 gap-y-2 px-6 py-5 text-muted-foreground sm:px-8 lg:px-12">
-        <li className="flex items-center gap-2">
-          <BadgeCheck aria-hidden className="size-4 shrink-0" />
-          Available for work
-        </li>
         <li className="flex items-center gap-2">
           <MapPin aria-hidden className="size-4 shrink-0" />
           Hyderabad, India

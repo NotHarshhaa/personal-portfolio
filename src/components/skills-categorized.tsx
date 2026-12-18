@@ -1,11 +1,36 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Search, X } from 'lucide-react'
+import {
+  Activity,
+  Bot,
+  Boxes,
+  BrainCircuit,
+  Code,
+  DatabaseZap,
+  Search,
+  Server,
+  ShieldCheck,
+  Wrench,
+  X,
+  type LucideIcon
+} from 'lucide-react'
 import { CATEGORIZED_SKILLS } from '@/data/skills'
 import { cn } from '@/lib/utils'
-import { Section, pillClass, pillRowClass } from './section'
+import { IconTile, Section, pillClass, pillRowClass } from './section'
 import { Button } from './ui/button'
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  'GenAI, Agents & MCP': Bot,
+  'RAG & Retrieval': DatabaseZap,
+  'LLMOps & AI Safety': ShieldCheck,
+  'Machine Learning & MLOps': BrainCircuit,
+  'Cloud & Kubernetes': Boxes,
+  'CI/CD & Infrastructure as Code': Wrench,
+  'Observability & Reliability': Activity,
+  'Languages & Backend': Code,
+  'Mainframe DevOps': Server
+}
 
 const totalSkills = CATEGORIZED_SKILLS.reduce((sum, group) => sum + group.items.length, 0)
 
@@ -88,15 +113,21 @@ export function SkillsCategorized() {
             <p className="mt-1 text-muted-foreground">Try another word or reset the filters.</p>
           </div>
         ) : (
-          <ul className="group-list">
+          <ul className={cn('grid gap-2', groups.length > 1 && 'md:grid-cols-2 xl:grid-cols-3')}>
             {groups.map((group) => (
               <li
                 key={group.category}
-                className="grid gap-x-6 gap-y-3 px-5 py-5 sm:px-7 sm:grid-cols-[16rem_minmax(0,1fr)]"
+                className="rounded-2xl bg-card p-5 sm:p-6"
               >
-                <h3 className="text-lg leading-snug font-semibold">
-                  {group.category}
-                </h3>
+                <div className="mb-4 flex items-center gap-3">
+                  <IconTile icon={CATEGORY_ICONS[group.category] ?? Code} />
+                  <h3 className="min-w-0 flex-1 text-lg leading-snug font-semibold">
+                    {group.category}
+                  </h3>
+                  <span aria-hidden className="text-sm text-muted-foreground tabular-nums">
+                    {group.items.length}
+                  </span>
+                </div>
                 <ul className="flex flex-wrap content-start gap-1.5">
                   {group.items.map((skill) => (
                     <li

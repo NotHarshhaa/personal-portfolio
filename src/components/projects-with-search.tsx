@@ -6,7 +6,6 @@ import { Button } from './ui/button'
 import { ProjectList } from './project-list'
 import { ProjectPagination } from './project-pagination'
 import { ProjectSearch } from './project-search'
-import { Loader2 } from 'lucide-react'
 import type { ProjectProps } from '@/types'
 import { getAllProjects } from '@/lib/github'
 import { Card, PageHeader } from './section'
@@ -55,10 +54,14 @@ export function ProjectsWithSearch() {
 
       <div className="mt-8">
         {loading ? (
-          <Card className="flex min-h-60 flex-col items-center justify-center gap-3 text-muted-foreground">
-            <Loader2 aria-hidden className="size-6 animate-spin" />
-            <p role="status">Loading projects…</p>
-          </Card>
+          <div className="grid gap-2 md:grid-cols-2">
+            <p role="status" className="sr-only">
+              Loading projects…
+            </p>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="h-56 animate-pulse rounded-2xl bg-card" />
+            ))}
+          </div>
         ) : error ? (
           <Card className="flex min-h-60 flex-col items-center justify-center gap-4 p-6 text-center">
             <p role="alert">{error}</p>
