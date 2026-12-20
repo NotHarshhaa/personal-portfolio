@@ -55,7 +55,7 @@ export function AIAgentModal() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   onClick={() => setIsOpen(false)}
-                  className="fixed inset-0 z-[100] bg-black/50"
+                  className="fixed inset-0 z-[100] bg-black/32"
                 />
 
                 <motion.div
@@ -71,7 +71,7 @@ export function AIAgentModal() {
                   ref={dialogRef}
                   className="fixed inset-x-2 bottom-2 z-[100] flex h-[calc(100dvh-1rem)] max-h-[92dvh] w-auto flex-col sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[640px] sm:max-h-[85vh] sm:w-[460px]"
                 >
-                  <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl">
+                  <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-popover shadow-e3">
                     <AgentHeader
                       onReset={handleReset}
                       onClose={() => setIsOpen(false)}

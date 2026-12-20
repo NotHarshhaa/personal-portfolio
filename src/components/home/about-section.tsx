@@ -1,5 +1,5 @@
 import { ChevronDown, Cpu, Layers, Network, Sparkles } from 'lucide-react'
-import { Section, SectionLink, Tags } from '@/components/section'
+import { IconTile, Section, SectionLink, Tags } from '@/components/section'
 import { data } from '@/constants'
 import { PILLARS } from '@/data/personal'
 
@@ -37,10 +37,10 @@ export function AboutSection() {
             {intro}
           </p>
           <details className="group mt-5">
-            <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 text-lg font-medium text-primary hover:underline [&::-webkit-details-marker]:hidden">
+            <summary className="state-layer -ml-4 inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full px-4 text-label-lg font-medium text-primary [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">Read my full profile</span>
               <span className="hidden group-open:inline">Show less</span>
-              <ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
+              <ChevronDown aria-hidden className="size-4 transition-[rotate] duration-300 group-open:rotate-180" />
             </summary>
             <div className="mt-4 max-w-prose space-y-3 text-lg leading-relaxed text-muted-foreground">
               {details.map((paragraph) => (
@@ -50,7 +50,11 @@ export function AboutSection() {
           </details>
         </div>
 
-        <div className="rounded-2xl bg-primary-container p-6 text-primary-container-foreground sm:p-8">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-primary-container p-6 text-primary-container-foreground sm:p-8">
+          <span
+            aria-hidden
+            className="animate-drift morph absolute -right-14 -bottom-16 -z-10 size-52 bg-card/50 [--shape:var(--shape-burst)]"
+          />
           <p className="font-medium">Open-source impact</p>
           <p className="mt-2 font-heading text-6xl leading-none font-semibold">
             250K+
@@ -72,11 +76,12 @@ export function AboutSection() {
         {PILLARS.map((pillar) => {
           const Icon = PILLAR_ICONS[pillar.icon]
           return (
-            <div key={pillar.id} className="flex flex-col p-6">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-2xl leading-tight font-semibold">{pillar.title}</h3>
-                <Icon aria-hidden className="mt-1 size-6 shrink-0 text-primary" />
-              </div>
+            <div key={pillar.id} className="group flex flex-col p-6">
+              <IconTile
+                icon={Icon}
+                className="mb-8 size-16 bg-primary text-primary-foreground *:size-7"
+              />
+              <h3 className="text-2xl leading-tight font-semibold">{pillar.title}</h3>
               <p className="mt-1 font-medium text-primary">{pillar.kicker}</p>
               <p className="mt-3 mb-5 leading-relaxed text-muted-foreground">
                 {pillar.description}

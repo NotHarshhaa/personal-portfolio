@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { type AgentMessage } from '@/lib/agent-knowledge'
+import { LoadingIndicator } from '../ui/progress'
 import { Message, type MessageContext } from './message'
 
 interface MessageStreamProps extends MessageContext {
@@ -60,7 +61,7 @@ export function MessageStream({ messages, ...ctx }: MessageStreamProps) {
         <button
           onClick={scrollToBottom}
           aria-label="Scroll to latest message"
-          className="absolute bottom-3 left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-card shadow-lg hover:bg-muted"
+          className="absolute bottom-3 left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full bg-tonal text-tonal-foreground shadow-e2"
         >
           <ChevronDown className="size-4" />
         </button>
@@ -72,11 +73,7 @@ export function MessageStream({ messages, ...ctx }: MessageStreamProps) {
 function ThinkingIndicator() {
   return (
     <div className="flex items-center gap-3 text-sm text-muted-foreground">
-      <span className="flex gap-1">
-        <span className="size-1.5 animate-bounce rounded-full bg-primary" />
-        <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:120ms]" />
-        <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:240ms]" />
-      </span>
+      <LoadingIndicator className="size-9" />
       <span>Looking that up…</span>
     </div>
   )

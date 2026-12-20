@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import './shapes.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -25,6 +26,12 @@
   --primary-container-foreground: #002023;
   --tertiary-container: #dae1ff;
   --tertiary-container-foreground: #14183a;
+  --tertiary: #4f5b92;
+  --tertiary-foreground: #ffffff;
+  --error-container: #ffdad6;
+  --error-container-foreground: #410002;
+  --inverse-surface: #2a3233;
+  --inverse-foreground: #ebf2f3;
 }
 
 .dark {
@@ -47,6 +54,12 @@
   --primary-container-foreground: #a5edf5;
   --tertiary-container: #3d446b;
   --tertiary-container-foreground: #dae1ff;
+  --tertiary: #b9c3ff;
+  --tertiary-foreground: #202c61;
+  --error-container: #93000a;
+  --error-container-foreground: #ffdad6;
+  --inverse-surface: #d9e5e6;
+  --inverse-foreground: #2a3233;
 }
 
 /* Primary container: the tinted surface behind the hero, profile and sign-up
@@ -82,6 +95,136 @@
     --primary-foreground: #00363c;
     --tonal: #27646b;
     --tonal-foreground: #d5faff;
+  }
+}
+
+/* ---- Motion: ripple, shape morphing, loading and progress ---- */
+
+@property --ripple-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Press feedback. <Ripple /> positions and plays it; nothing is added to the DOM. */
+@layer components {
+  :where([data-slot='button'], .state-layer, [data-ripple]) {
+    position: relative;
+  }
+  :where([data-slot='button'], .state-layer, [data-ripple])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+      currentColor var(--ripple-r),
+      transparent calc(var(--ripple-r) + 0.75rem)
+    );
+  }
+}
+
+/* Clips to --shape and springs to the next one when --shape changes. */
+@utility morph {
+  clip-path: var(--shape, var(--shape-cookie));
+  transition:
+    clip-path 600ms var(--ease-spring),
+    rotate 700ms var(--ease-spring);
+}
+
+@keyframes loading-morph {
+  0%,
+  100% {
+    clip-path: var(--shape-burst);
+  }
+  14% {
+    clip-path: var(--shape-cookie);
+  }
+  28% {
+    clip-path: var(--shape-pentagon);
+  }
+  42% {
+    clip-path: var(--shape-pill);
+  }
+  56% {
+    clip-path: var(--shape-sunny);
+  }
+  70% {
+    clip-path: var(--shape-clover);
+  }
+  84% {
+    clip-path: var(--shape-squircle);
+  }
+}
+@keyframes loading-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@utility loading-shape {
+  background-color: currentColor;
+  animation:
+    loading-morph 4.6s var(--ease-emphasized) infinite,
+    loading-turn 3.2s linear infinite;
+}
+@utility animate-drift {
+  animation: loading-turn 60s linear infinite;
+}
+
+/* Active part of the wavy progress indicator */
+@keyframes wave {
+  to {
+    mask-position: 2.5rem 50%;
+  }
+}
+@utility wavy {
+  height: 0.75rem;
+  background-color: var(--primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'%3E%3Cpath d='M-20 6C-13.3 11 -6.7 11 0 6S13.3 1 20 6S33.3 11 40 6S53.3 1 60 6' fill='none' stroke='%23000' stroke-width='3.5'/%3E%3C/svg%3E")
+    0 50% / 2.5rem 0.75rem repeat-x;
+  animation: wave 1.6s linear infinite;
+}
+
+/* Navigation: the pill behind the active icon grows out from its centre */
+@keyframes indicator-in {
+  from {
+    scale: 0.4 1;
+    opacity: 0;
+  }
+}
+@utility animate-indicator {
+  animation: indicator-in 350ms var(--ease-spring);
+}
+
+/* The app bar takes on a container colour once content scrolls under it. */
+@keyframes app-bar-fill {
+  to {
+    background-color: var(--muted);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+@utility app-bar {
+  background-color: var(--background);
+  @supports (animation-timeline: scroll()) {
+    animation: app-bar-fill linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 5rem;
+  }
+}
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal var(--ease-emphasized) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 12rem;
+    }
   }
 }
 
@@ -285,6 +428,38 @@
 }
 
 @theme inline {
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-error-container: var(--error-container);
+  --color-error-container-foreground: var(--error-container-foreground);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-foreground: var(--inverse-foreground);
+
+  /* Elevation levels 1 to 3 */
+  --shadow-e1: 0 1px 2px rgb(0 0 0 / 0.22), 0 1px 3px 1px rgb(0 0 0 / 0.1);
+  --shadow-e2: 0 1px 2px rgb(0 0 0 / 0.22), 0 2px 6px 2px rgb(0 0 0 / 0.1);
+  --shadow-e3: 0 1px 3px rgb(0 0 0 / 0.22), 0 4px 8px 3px rgb(0 0 0 / 0.1);
+
+  /* Type scale */
+  --text-display-lg: 3.5625rem;
+  --text-display-lg--line-height: 4rem;
+  --text-display-md: 2.8125rem;
+  --text-display-md--line-height: 3.25rem;
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-sm: 1.5rem;
+  --text-headline-sm--line-height: 2rem;
+  --text-title-lg: 1.375rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+
   --color-tonal: var(--tonal);
   --color-tonal-foreground: var(--tonal-foreground);
   --color-primary-container: var(--primary-container);
@@ -332,6 +507,14 @@
     var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-heading:
     var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Motion: the standard easing, and the expressive spring as a linear() curve */
+:root {
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: linear(
+    0, 0.22 8%, 0.62 18%, 0.92 28%, 1.045 37%, 1.07 44%, 1.045 54%, 1.01 66%, 0.996 78%, 1
+  );
 }
 
 @layer base {

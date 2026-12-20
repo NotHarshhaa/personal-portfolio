@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { Check, Download, Play, Share2, X, Zap } from 'lucide-react'
 import { Card, PageHeader, Section } from '../section'
 import { Button } from '../ui/button'
+import { Switch } from '../ui/switch'
 import { FlowCanvas } from './flow-canvas'
 import { NodeInspector, type InspectorTab } from './node-inspector'
 
@@ -268,20 +269,21 @@ export function ArchitectureStudio() {
 
       <div className="mt-8 flex flex-col gap-12">
         <Section id="systems" title="Choose a system">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
             {ARCHITECTURES.map((arch) => {
               const isSelected = arch.id === selectedArchId
               return (
                 <li key={arch.id}>
                   <button
                     type="button"
+                    data-ripple
                     aria-pressed={isSelected}
                     onClick={() => handleSelectArch(arch.id)}
                     className={cn(
-                      'flex h-full w-full flex-col rounded-2xl p-5 text-left transition-colors',
+                      'flex h-full w-full flex-col rounded-2xl p-6 text-left transition-[background-color,box-shadow]',
                       isSelected
                         ? 'bg-primary-container text-primary-container-foreground'
-                        : 'bg-card hover:bg-tonal'
+                        : 'bg-card hover:shadow-e2'
                     )}
                   >
                     <span className="text-sm font-medium text-primary">{arch.badge}</span>
@@ -303,8 +305,8 @@ export function ArchitectureStudio() {
 
         <Section id="diagram" title={activeArch.title} description={activeArch.description}>
           <Card className="overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
-              <div className="flex flex-wrap gap-2">
+            <div className="m-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted p-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Button
                   size="sm"
                   onClick={handleTriggerTrafficSimulation}
@@ -317,27 +319,24 @@ export function ArchitectureStudio() {
                   {isTraceMode ? <X /> : <Play />}
                   {isTraceMode ? 'End walkthrough' : 'Walk me through it'}
                 </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  aria-pressed={simulateFlow}
-                  onClick={() => setSimulateFlow(!simulateFlow)}
-                >
-                  {simulateFlow ? 'Stop animation' : 'Animate flow'}
-                </Button>
+                <Switch
+                  label="Animate flow"
+                  checked={simulateFlow}
+                  onCheckedChange={setSimulateFlow}
+                />
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button variant="outline" size="sm" onClick={handleExportSvg}>
+                <Button variant="secondary" size="sm" onClick={handleExportSvg}>
                   <Download />
                   SVG
                   <span className="sr-only">download</span>
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExportMermaid}>
+                <Button variant="secondary" size="sm" onClick={handleExportMermaid}>
                   <Download />
                   Mermaid
                   <span className="sr-only">download</span>
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleCopyShareLink}>
+                <Button variant="secondary" size="sm" onClick={handleCopyShareLink}>
                   {copiedShareLink ? <Check className="text-primary" /> : <Share2 />}
                   {copiedShareLink ? 'Link copied' : 'Share'}
                 </Button>
@@ -361,6 +360,10 @@ export function ArchitectureStudio() {
               }}
               onNextStep={() => {
                 setCurrentTraceStep((prev) => Math.min(activeArch.traceSteps.length - 1, prev + 1))
+                setIsAutoPlayingTrace(false)
+              }}
+              onSeekStep={(step) => {
+                setCurrentTraceStep(step)
                 setIsAutoPlayingTrace(false)
               }}
               onTogglePlay={() => setIsAutoPlayingTrace(!isAutoPlayingTrace)}

@@ -50,7 +50,7 @@ export function CopyButton({ text, label = 'Copy to clipboard', className }: Cop
       title={label}
       onClick={handleCopy}
       className={cn(
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+        'state-layer inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground',
         className
       )}
     >

@@ -12,7 +12,8 @@ interface AgentLauncherProps {
 
 /**
  * Floating button shown while the chat is closed. It shrinks to its icon while the visitor
- * scrolls down, so it covers less of the page, and opens up again on the way back.
+ * scrolls down, so it covers less of the page, and opens up again on the way back. Phones
+ * always get the icon alone.
  */
 export function AgentLauncher({ launcherRef, onOpen }: AgentLauncherProps) {
   const [compact, setCompact] = useState(false)
@@ -32,15 +33,16 @@ export function AgentLauncher({ launcherRef, onOpen }: AgentLauncherProps) {
   return (
     <Button
       ref={launcherRef}
+      variant="tertiary"
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label="Ask my agent"
-      className="group fixed right-4 bottom-4 z-40 h-14 gap-0 rounded-2xl px-4.5 shadow-lg has-[>svg]:px-4.5 sm:right-6 sm:bottom-6"
+      className="group fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] z-40 h-14 gap-0 rounded-xl px-4 text-base sm:right-6 lg:bottom-6"
     >
-      <Bot className="size-5" />
+      <Bot className="size-6" />
       <span
         className={cn(
-          'grid transition-[grid-template-columns] duration-300 group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]',
+          'grid max-sm:hidden transition-[grid-template-columns] duration-300 group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]',
           compact ? 'grid-cols-[0fr]' : 'grid-cols-[1fr]'
         )}
       >

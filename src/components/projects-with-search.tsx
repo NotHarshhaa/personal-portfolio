@@ -9,6 +9,7 @@ import { ProjectSearch } from './project-search'
 import type { ProjectProps } from '@/types'
 import { getAllProjects } from '@/lib/github'
 import { Card, PageHeader } from './section'
+import { LoadingIndicator } from './ui/progress'
 
 export function ProjectsWithSearch() {
   const [projects, setProjects] = useState<ProjectProps[]>([])
@@ -55,9 +56,10 @@ export function ProjectsWithSearch() {
       <div className="mt-8">
         {loading ? (
           <div className="grid gap-2 md:grid-cols-2">
-            <p role="status" className="sr-only">
-              Loading projects…
-            </p>
+            <div role="status" className="flex justify-center py-4 md:col-span-2">
+              <LoadingIndicator contained />
+              <span className="sr-only">Loading projects…</span>
+            </div>
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="h-56 animate-pulse rounded-2xl bg-card" />
             ))}

@@ -2,12 +2,11 @@
 
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { Send, Loader2 } from 'lucide-react'
+import { Send } from 'lucide-react'
 import { getFormSchema, type FormValues } from '@/lib/validation'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Label } from '@/components/ui/label'
+import { WavyProgress } from '@/components/ui/progress'
+import { TextField } from '@/components/ui/text-field'
 
 export function ContactForm() {
   const [form, setForm] = useState<FormValues>({
@@ -101,110 +100,51 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="relative space-y-5">
+    <form noValidate onSubmit={handleSubmit} className="relative space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="firstName">
-            First name <span className="text-destructive">*</span>
-          </Label>
-          <Input
-            id="firstName"
-            type="text"
-            name="firstName"
-            value={form.firstName}
-            onChange={handleChange}
-            placeholder="Your first name"
-            aria-invalid={!!errors.firstName}
-            aria-describedby={
-              errors.firstName ? 'firstName-error' : undefined
-            }
-          />
-          {errors.firstName && (
-            <p
-              id="firstName-error"
-              className="text-sm text-destructive"
-              role="alert"
-            >
-              {errors.firstName}
-            </p>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="lastName">Last name</Label>
-          <Input
-            id="lastName"
-            type="text"
-            name="lastName"
-            value={form.lastName}
-            onChange={handleChange}
-            placeholder="Your last name"
-            aria-invalid={!!errors.lastName}
-            aria-describedby={errors.lastName ? 'lastName-error' : undefined}
-          />
-          {errors.lastName && (
-            <p
-              id="lastName-error"
-              className="text-sm text-destructive"
-              role="alert"
-            >
-              {errors.lastName}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="email">
-          Email <span className="text-destructive">*</span>
-        </Label>
-        <Input
-          id="email"
-          type="email"
-          name="email"
-          value={form.email}
+        <TextField
+          id="firstName"
+          name="firstName"
+          label="First name"
+          autoComplete="given-name"
+          value={form.firstName}
           onChange={handleChange}
-          placeholder="you@example.com"
-          aria-invalid={!!errors.email}
-          aria-describedby={errors.email ? 'email-error' : undefined}
+          error={errors.firstName}
+          required
         />
-        {errors.email && (
-          <p id="email-error" className="text-sm text-destructive" role="alert">
-            {errors.email}
-          </p>
-        )}
-      </div>
-
-      <div className="space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <Label htmlFor="message">
-            Message <span className="text-destructive">*</span>
-          </Label>
-          <span className="text-sm text-muted-foreground tabular-nums">
-            {form.message.length}/500
-          </span>
-        </div>
-        <Textarea
-          id="message"
-          name="message"
-          value={form.message}
+        <TextField
+          id="lastName"
+          name="lastName"
+          label="Last name"
+          autoComplete="family-name"
+          value={form.lastName}
           onChange={handleChange}
-          maxLength={500}
-          placeholder="What would you like to talk about?"
-          rows={6}
-          aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? 'message-error' : undefined}
+          error={errors.lastName}
         />
-        {errors.message && (
-          <p
-            id="message-error"
-            className="text-sm text-destructive"
-            role="alert"
-          >
-            {errors.message}
-          </p>
-        )}
       </div>
+      <TextField
+        id="email"
+        name="email"
+        type="email"
+        label="Email"
+        autoComplete="email"
+        value={form.email}
+        onChange={handleChange}
+        error={errors.email}
+        required
+      />
+      <TextField
+        multiline
+        id="message"
+        name="message"
+        label="Message"
+        value={form.message}
+        onChange={handleChange}
+        maxLength={500}
+        error={errors.message}
+        counter={`${form.message.length}/500`}
+        required
+      />
 
       <input
         type="text"
@@ -217,18 +157,10 @@ export function ContactForm() {
         aria-hidden="true"
       />
 
+      {isSubmitting && <WavyProgress label="Sending message" />}
       <Button type="submit" disabled={isSubmitting} size="lg" className="w-full sm:w-auto">
-        {isSubmitting ? (
-          <>
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            Sending…
-          </>
-        ) : (
-          <>
-            <Send className="size-4" aria-hidden="true" />
-            Send message
-          </>
-        )}
+        <Send aria-hidden="true" />
+        {isSubmitting ? 'Sending…' : 'Send message'}
       </Button>
     </form>
   )

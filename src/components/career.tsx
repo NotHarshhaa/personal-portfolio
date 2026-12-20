@@ -15,6 +15,13 @@ function Line({ text }: { text: string }) {
   )
 }
 
+const JOB_SHAPES = [
+  '[--shape:var(--shape-cookie)]',
+  '[--shape:var(--shape-clover)]',
+  '[--shape:var(--shape-pentagon)]',
+  '[--shape:var(--shape-sunny)]'
+]
+
 /** "Tata Consultancy Services" becomes TCS; names that start with one, such as IBM, keep it */
 function monogram(company: string) {
   const words = company.split(' ').filter((word) => /^\w/.test(word))
@@ -27,9 +34,10 @@ export function Career() {
       <PageHeader title="Experience across AI engineering, DevOps, and cloud" />
 
       <ol className="mt-8 space-y-3">
-        {data.career.flatMap((entry) =>
+        {data.career.flatMap((entry, index) =>
           entry.jobs.map((job) => {
             const current = job.end === 'Present'
+            const shape = JOB_SHAPES[index % JOB_SHAPES.length]
             const isDegree = job.title.startsWith('B.Tech')
             return (
               <li
@@ -43,7 +51,8 @@ export function Career() {
                 <span
                   aria-hidden
                   className={cn(
-                    'shape-cookie absolute top-6 left-0 hidden size-18 items-center justify-center font-heading font-semibold sm:flex',
+                    'morph absolute top-6 left-0 hidden size-18 items-center justify-center font-heading font-semibold sm:flex',
+                    shape,
                     current
                       ? 'bg-primary text-primary-foreground'
                       : 'bg-tonal text-tonal-foreground'
@@ -81,7 +90,7 @@ export function Career() {
                     </div>
                     <p
                       className={cn(
-                        'rounded-full px-4 py-1.5 text-sm font-medium tabular-nums',
+                        'rounded-lg px-4 py-1.5 text-label-lg font-medium tabular-nums',
                         current
                           ? 'bg-primary text-primary-foreground'
                           : 'bg-tonal text-tonal-foreground'

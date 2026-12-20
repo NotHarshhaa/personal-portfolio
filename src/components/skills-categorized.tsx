@@ -17,8 +17,9 @@ import {
 } from 'lucide-react'
 import { CATEGORIZED_SKILLS } from '@/data/skills'
 import { cn } from '@/lib/utils'
-import { IconTile, Section, pillClass, pillRowClass } from './section'
+import { IconTile, Section } from './section'
 import { Button } from './ui/button'
+import { ChipRow, FilterChip } from './ui/chip'
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   'GenAI, Agents & MCP': Bot,
@@ -81,30 +82,23 @@ export function SkillsCategorized() {
         )}
       </div>
 
-      <div role="group" aria-label="Skill categories" className={cn('mt-3', pillRowClass)}>
-        <button
-          type="button"
-          aria-pressed={category === 'all'}
-          onClick={() => setCategory('all')}
-          className={pillClass(category === 'all')}
-        >
+      <ChipRow label="Skill categories" className="mt-2">
+        <FilterChip selected={category === 'all'} onClick={() => setCategory('all')}>
           All
-        </button>
+        </FilterChip>
         {CATEGORIZED_SKILLS.map((group) => {
           const selected = category === group.category
           return (
-            <button
+            <FilterChip
               key={group.category}
-              type="button"
-              aria-pressed={selected}
+              selected={selected}
               onClick={() => setCategory(selected ? 'all' : group.category)}
-              className={pillClass(selected)}
             >
               {group.category}
-            </button>
+            </FilterChip>
           )
         })}
-      </div>
+      </ChipRow>
 
       <div className="mt-4">
         {groups.length === 0 ? (
@@ -117,14 +111,17 @@ export function SkillsCategorized() {
             {groups.map((group) => (
               <li
                 key={group.category}
-                className="rounded-2xl bg-card p-5 sm:p-6"
+                className="group rounded-2xl bg-card p-5 sm:p-6"
               >
                 <div className="mb-4 flex items-center gap-3">
                   <IconTile icon={CATEGORY_ICONS[group.category] ?? Code} />
                   <h3 className="min-w-0 flex-1 text-lg leading-snug font-semibold">
                     {group.category}
                   </h3>
-                  <span aria-hidden className="text-sm text-muted-foreground tabular-nums">
+                  <span
+                    aria-hidden
+                    className="grid h-6 min-w-6 place-items-center rounded-full bg-tertiary-container px-1.5 text-label-md font-medium text-tertiary-container-foreground tabular-nums"
+                  >
                     {group.items.length}
                   </span>
                 </div>

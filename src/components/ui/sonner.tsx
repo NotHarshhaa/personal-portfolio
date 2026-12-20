@@ -12,6 +12,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
+      position="bottom-center"
+      // Clears the navigation bar and the chat button
+      mobileOffset={{ bottom: "10.5rem" }}
       icons={{
         success: (
           <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={2} className="size-4" />
@@ -31,10 +34,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "0.75rem",
+          "--normal-bg": "var(--inverse-surface)",
+          "--normal-text": "var(--inverse-foreground)",
+          "--normal-border": "transparent",
+          "--border-radius": "0.5rem",
         } as React.CSSProperties
       }
       toastOptions={{

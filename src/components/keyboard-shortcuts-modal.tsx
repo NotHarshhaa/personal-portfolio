@@ -31,7 +31,7 @@ export function KeyboardShortcutsModal({
 
   return (
     <Modal title="Keyboard shortcuts" open={isOpen} onClose={close} className="max-w-lg">
-      <ul className="divide-y divide-border overflow-y-auto px-5 py-2">
+      <ul className="divide-y divide-border overflow-y-auto px-6 pb-4">
         {shortcuts.map((shortcut) => (
           <li key={shortcut.description} className="flex items-center justify-between gap-4 py-3">
             {shortcut.description}
@@ -39,7 +39,7 @@ export function KeyboardShortcutsModal({
               {shortcut.keys.map((key) => (
                 <kbd
                   key={key}
-                  className="inline-flex min-w-8 items-center justify-center rounded-lg border border-border bg-muted px-2 py-1 text-sm font-medium"
+                  className="inline-flex min-w-8 items-center justify-center rounded-lg bg-muted px-2 py-1 text-sm font-medium"
                 >
                   {key.length === 1 ? key.toUpperCase() : key}
                 </kbd>

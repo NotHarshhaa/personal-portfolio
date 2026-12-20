@@ -262,7 +262,7 @@ export function CommandPalette() {
           {/* Backdrop */}
           <div
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-[100] bg-black/50"
+            className="fixed inset-0 z-[100] animate-in bg-black/32 fade-in-0"
           />
 
           {/* Modal Container */}
@@ -270,7 +270,7 @@ export function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-label="Search and commands"
-            className="fixed inset-x-3 top-[8%] z-[100] mx-auto flex max-h-[80dvh] max-w-2xl flex-col overflow-hidden rounded-3xl bg-popover shadow-2xl sm:top-[12%]"
+            className="fixed inset-x-3 top-[8%] z-[100] mx-auto flex max-h-[80dvh] max-w-2xl flex-col overflow-hidden animate-in rounded-2xl bg-popover shadow-e3 duration-200 fade-in-0 zoom-in-95 sm:top-[12%]"
           >
             <div className="flex shrink-0 items-center gap-1 p-2 pb-1">
               <div className="search-bar min-w-0 flex-1">

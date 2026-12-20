@@ -17,10 +17,12 @@ export function ConnectSection() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="state-layer flex h-full flex-col p-5"
+              className="state-layer group flex h-full flex-col p-5"
             >
               <span className="mb-6 flex items-start justify-between">
-                <Icon className="size-7 text-primary" />
+                <span className="morph grid size-14 place-items-center bg-primary text-primary-foreground group-hover:[--shape:var(--shape-sunny)]">
+                  <Icon className="size-6" />
+                </span>
                 <ArrowUpRight aria-hidden className="size-5 text-muted-foreground" />
               </span>
               <span className="font-heading text-xl font-semibold">{title}</span>

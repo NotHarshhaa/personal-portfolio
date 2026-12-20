@@ -16,7 +16,7 @@ export function ProjectList({ projects }: { projects: ProjectProps[] }) {
           return (
             <li
               key={`${project.title}-${project.link.github ?? index}`}
-              className="flex min-w-0 flex-col gap-5 rounded-2xl bg-card p-5 sm:p-7"
+              className="flex min-w-0 flex-col gap-5 rounded-2xl bg-card p-5 transition-shadow hover:shadow-e2 sm:p-7"
             >
               <div className="min-w-0 flex-1">
                 <h2 className="text-2xl leading-snug font-semibold">
@@ -53,7 +53,7 @@ export function ProjectList({ projects }: { projects: ProjectProps[] }) {
 
               <div className="mt-auto flex shrink-0 gap-2">
                 {project.link.preview && (
-                  <Button variant="outline" size="sm" asChild>
+                  <Button size="sm" asChild>
                     <a
                       href={project.link.preview}
                       target="_blank"
@@ -66,7 +66,7 @@ export function ProjectList({ projects }: { projects: ProjectProps[] }) {
                   </Button>
                 )}
                 {project.link.github && (
-                  <Button variant="outline" size="sm" asChild>
+                  <Button variant="secondary" size="sm" asChild>
                     <a
                       href={project.link.github}
                       target="_blank"

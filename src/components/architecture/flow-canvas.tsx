@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import type { ArchitectureSystem, TraceStep } from '@/data/architectures'
 import { cn } from '@/lib/utils'
-import { pillClass, pillRowClass } from '../section'
+import { ChipRow, FilterChip } from '../ui/chip'
 import { getNodePos } from './node-position'
 import { TraceController } from './trace-controller'
 
@@ -20,6 +20,7 @@ interface FlowCanvasProps {
   isAutoPlayingTrace: boolean
   onPrevStep: () => void
   onNextStep: () => void
+  onSeekStep: (step: number) => void
   onTogglePlay: () => void
 }
 
@@ -86,6 +87,7 @@ export function FlowCanvas({
   isAutoPlayingTrace,
   onPrevStep,
   onNextStep,
+  onSeekStep,
   onTogglePlay
 }: FlowCanvasProps) {
   const scrollerRef = useRef<HTMLDivElement>(null)
@@ -110,24 +112,23 @@ export function FlowCanvas({
           isAutoPlayingTrace={isAutoPlayingTrace}
           onPrevStep={onPrevStep}
           onNextStep={onNextStep}
+          onSeekStep={onSeekStep}
           onTogglePlay={onTogglePlay}
         />
       )}
 
       <div className="px-5 pt-4 lg:hidden">
-        <div role="group" aria-label="Components" className={pillRowClass}>
+        <ChipRow label="Components">
           {activeArch.nodes.map((node) => (
-            <button
+            <FilterChip
               key={node.id}
-              type="button"
-              aria-pressed={node.id === selectedNodeId}
+              selected={node.id === selectedNodeId}
               onClick={() => setSelectedNodeId(node.id)}
-              className={pillClass(node.id === selectedNodeId)}
             >
               {node.label}
-            </button>
+            </FilterChip>
           ))}
-        </div>
+        </ChipRow>
       </div>
 
       <div ref={scrollerRef} className="overflow-x-auto">

@@ -47,7 +47,7 @@ export function ProjectPagination({
         <PaginationItem>
           <PaginationPrevious
             className={cn(
-              'border border-border bg-card',
+              'bg-tonal text-tonal-foreground',
               isFirst && 'pointer-events-none opacity-50'
             )}
             onClick={(e) => {
@@ -83,7 +83,7 @@ export function ProjectPagination({
         <PaginationItem>
           <PaginationNext
             className={cn(
-              'border border-border bg-card',
+              'bg-tonal text-tonal-foreground',
               isLast && 'pointer-events-none opacity-50'
             )}
             onClick={(e) => {

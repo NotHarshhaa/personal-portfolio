@@ -24,7 +24,7 @@ export function ChatInput({
   const canSend = Boolean(value.trim()) && !isLoading && !streamingActive
 
   return (
-    <div className="shrink-0 border-t border-border p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+    <div className="shrink-0 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
       <form
         onSubmit={e => {
           e.preventDefault()
@@ -46,9 +46,9 @@ export function ChatInput({
           }}
           placeholder="Ask about AI infra, K8s, projects"
           aria-label="Message the portfolio agent"
-          className="min-h-11 w-full flex-1 resize-none rounded-xl border border-input bg-background px-3.5 py-2.5 text-base leading-snug placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-offset-0"
+          className="min-h-12 w-full flex-1 resize-none rounded-3xl bg-muted px-5 py-3 text-base leading-snug placeholder:text-muted-foreground focus-visible:outline-offset-0"
         />
-        <Button type="submit" size="icon" disabled={!canSend} aria-label="Send">
+        <Button type="submit" size="icon" className="size-12" disabled={!canSend} aria-label="Send">
           <Send />
         </Button>
       </form>

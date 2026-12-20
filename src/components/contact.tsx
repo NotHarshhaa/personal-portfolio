@@ -33,9 +33,9 @@ export function Contact() {
         </Card>
 
         <div className="space-y-4 max-lg:order-first">
-          <Card className="overflow-hidden">
+          <div>
             <h2 className="sr-only">Contact details</h2>
-            <ul className="divide-y divide-border">
+            <ul className="group-list">
               {links.map((link) => {
                 const isEmail = link.title === 'Email'
                 return (
@@ -44,7 +44,7 @@ export function Contact() {
                       href={link.url}
                       target={isEmail ? undefined : '_blank'}
                       rel={isEmail ? undefined : 'noopener noreferrer'}
-                      className="group flex min-w-0 flex-1 items-center gap-4 p-4 transition-colors hover:bg-muted focus-visible:-outline-offset-2"
+                      className="state-layer group flex min-w-0 flex-1 items-center gap-4 p-4"
                     >
                       <IconTile icon={ICONS[link.title]!} />
                       <span className="min-w-0 flex-1 truncate font-medium">
@@ -62,8 +62,8 @@ export function Contact() {
                 )
               })}
             </ul>
-          </Card>
-          <Card className="space-y-2 p-5 text-muted-foreground">
+          </div>
+          <Card variant="outlined" className="space-y-2 p-5 text-muted-foreground">
             <p className="flex items-center gap-3">
               <MapPin aria-hidden className="size-4.5 shrink-0 text-primary" />
               Hyderabad, India

@@ -162,7 +162,7 @@ export function TelemetryWidget() {
           </Button>
         }
       >
-        <div className="space-y-6 overflow-y-auto p-5 text-base text-foreground">
+        <div className="space-y-6 overflow-y-auto px-6 pt-2 pb-6 text-base text-foreground">
           <div className="flex items-center gap-4">
             <IconTile
               icon={hasError ? AlertTriangle : ShieldCheck}

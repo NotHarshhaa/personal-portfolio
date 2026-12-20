@@ -6,8 +6,8 @@ import {
   type ArchitectureNode,
   type ArchitectureSystem
 } from '@/data/architectures'
-import { cn } from '@/lib/utils'
 import { Tags } from '../section'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs'
 
 export type InspectorTab = 'specs' | 'code' | 'mermaid'
 
@@ -52,7 +52,11 @@ export function NodeInspector({
   ]
 
   return (
-    <div className="p-5 sm:p-6">
+    <Tabs
+      value={inspectorTab}
+      onValueChange={(tab) => setInspectorTab(tab as InspectorTab)}
+      className="p-5 sm:p-6"
+    >
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
         <div>
           <h3 className="text-lg font-semibold">{activeNode.label}</h3>
@@ -60,33 +64,18 @@ export function NodeInspector({
             {activeNode.category} layer · {activeNode.protocol}
           </p>
         </div>
-        <div
-          role="group"
-          aria-label="Component view"
-          className="inline-flex rounded-full bg-muted p-1"
-        >
+        <TabsList aria-label="Component view" className="max-sm:w-full">
           {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              aria-pressed={inspectorTab === tab.id}
-              onClick={() => setInspectorTab(tab.id)}
-              className={cn(
-                'h-9 rounded-full px-4 text-sm font-medium transition-colors',
-                inspectorTab === tab.id
-                  ? 'bg-tonal text-tonal-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
+            <TabsTrigger key={tab.id} value={tab.id}>
               {tab.label}
-            </button>
+            </TabsTrigger>
           ))}
-        </div>
+        </TabsList>
       </div>
 
       <p className="mt-4 max-w-3xl leading-relaxed">{activeNode.description}</p>
 
-      <div className="mt-5">
+      <TabsContent value={inspectorTab} className="mt-5">
         {inspectorTab === 'specs' && (
           <>
             <Tags items={activeNode.tech} />
@@ -123,8 +112,8 @@ export function NodeInspector({
             onCopy={onCopyMermaid}
           />
         )}
-      </div>
-    </div>
+      </TabsContent>
+    </Tabs>
   )
 }
 
@@ -149,7 +138,7 @@ function Neighbours({
             key={node.id}
             type="button"
             onClick={() => onSelect(node.id)}
-            className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border px-3.5 text-sm font-medium hover:border-primary hover:text-primary"
+            className="state-layer inline-flex min-h-8 items-center gap-2 rounded-lg border border-input px-3 text-label-lg font-medium"
           >
             {back && <ArrowLeft aria-hidden className="size-3.5" />}
             {node.label}
@@ -179,7 +168,7 @@ function CodeBlock({
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="state-layer inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-label-lg font-medium text-primary"
         >
           {copied ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}
           {copied ? 'Copied' : 'Copy'}

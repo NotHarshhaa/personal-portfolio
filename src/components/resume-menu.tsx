@@ -2,25 +2,36 @@
 
 import { ArrowUpRight, ChevronDown, Download, ExternalLink } from 'lucide-react'
 import { DropdownMenu } from 'radix-ui'
+import { cn } from '@/lib/utils'
 import { CV_URL, RESUMES, resumePdfUrl, resumeViewUrl } from '@/data/personal'
 import { Button } from './ui/button'
+import { menuClass, menuItemClass } from './ui/menu'
 
-/** The three role-tailored PDFs plus the interactive CV. */
+/** Split button: opens the interactive CV, or a menu with the three role-tailored PDFs. */
 export function ResumeMenu() {
   return (
     <DropdownMenu.Root modal={false}>
-      <DropdownMenu.Trigger asChild>
-        <Button className="rounded-full">
-          Resume
-          <ChevronDown className="transition-transform group-data-[state=open]/button:rotate-180" />
+      <div className="flex gap-0.5">
+        <Button asChild className="rounded-r-md pr-3 pl-5 active:rounded-r-md">
+          <a href={CV_URL} target="_blank" rel="noopener noreferrer">
+            Resume
+          </a>
         </Button>
-      </DropdownMenu.Trigger>
+        <DropdownMenu.Trigger asChild>
+          <Button
+            aria-label="Resume downloads"
+            className="w-11 rounded-l-md px-0 data-[state=open]:rounded-[1.375rem]"
+          >
+            <ChevronDown className="size-5 transition-transform duration-300 group-data-[state=open]/button:rotate-180" />
+          </Button>
+        </DropdownMenu.Trigger>
+      </div>
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-[60] w-[min(92vw,22rem)] rounded-2xl border border-border bg-popover p-2 shadow-xl outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+          className={cn(menuClass, 'w-[min(92vw,22rem)]')}
         >
           <DropdownMenu.Label className="px-3 pt-1.5 pb-1 text-sm text-muted-foreground">
             Download as PDF
@@ -34,7 +45,7 @@ export function ResumeMenu() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Download ${resume.label} resume (PDF)`}
-                  className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-2.5 outline-none focus:bg-muted"
+                  className={cn(menuItemClass, 'min-w-0 flex-1')}
                 >
                   <Download aria-hidden className="size-4 shrink-0 text-primary" />
                   <span className="min-w-0">
@@ -52,7 +63,7 @@ export function ResumeMenu() {
                   rel="noopener noreferrer"
                   aria-label={`View ${resume.label} resume in Google Docs`}
                   title="View in Google Docs"
-                  className="flex w-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground outline-none focus:bg-muted focus:text-foreground"
+                  className="flex w-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground outline-none focus:bg-foreground/8 focus:text-foreground"
                 >
                   <ExternalLink className="size-4" />
                 </a>
@@ -66,7 +77,7 @@ export function ResumeMenu() {
               href={CV_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 outline-none focus:bg-muted"
+              className={cn(menuItemClass, 'justify-between')}
             >
               <span>
                 <span className="block font-medium">Interactive CV</span>

@@ -1,13 +1,12 @@
 'use client'
 
-import { useEffect, useRef, type ReactNode } from 'react'
-import { createPortal } from 'react-dom'
+import type { ReactNode } from 'react'
 import { X } from 'lucide-react'
-import { useBodyScrollLock } from '@/hook/use-body-scroll-lock'
+import { Dialog } from 'radix-ui'
 import { cn } from '@/lib/utils'
 import { Button } from './button'
 
-/** Centered dialog: closes on Escape, backdrop click and the close button. */
+/** Centered dialog: closes on Escape, scrim click and the close button. */
 export function Modal({
   title,
   open,
@@ -23,55 +22,32 @@ export function Modal({
   className?: string
   children: ReactNode
 }) {
-  const panelRef = useRef<HTMLDivElement>(null)
-  useBodyScrollLock(open)
-
-  useEffect(() => {
-    if (!open) return
-    const previous = document.activeElement
-    panelRef.current?.focus()
-    return () => {
-      if (previous instanceof HTMLElement) previous.focus()
-    }
-  }, [open])
-
-  useEffect(() => {
-    if (!open) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open, onClose])
-
-  if (!open) return null
-
-  return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
-      <div aria-hidden onClick={onClose} className="absolute inset-0 bg-black/50" />
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        tabIndex={-1}
-        className={cn(
-          'relative flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-border bg-popover shadow-2xl outline-none',
-          className
-        )}
-      >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border py-3 pr-3 pl-5">
-          <h2 className="text-lg font-semibold">{title}</h2>
-          <div className="flex items-center gap-1">
-            {actions}
-            <Button variant="ghost" size="icon-round" onClick={onClose} aria-label="Close">
-              <X />
-            </Button>
-          </div>
-        </div>
-        {children}
-      </div>
-    </div>,
-    document.body
+  return (
+    <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-[100] grid place-items-center bg-black/32 p-3 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 sm:p-6">
+          <Dialog.Content
+            // Read by the global shortcuts, which pause while a dialog is open
+            aria-modal
+            aria-describedby={undefined}
+            className={cn(
+              'relative flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-popover shadow-e3 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:duration-300 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+              className
+            )}
+          >
+            <div className="flex shrink-0 items-center justify-between gap-3 pt-4 pr-4 pb-2 pl-6">
+              <Dialog.Title className="text-headline-sm font-medium">{title}</Dialog.Title>
+              <div className="flex items-center gap-1">
+                {actions}
+                <Button variant="ghost" size="icon-round" onClick={onClose} aria-label="Close">
+                  <X />
+                </Button>
+              </div>
+            </div>
+            {children}
+          </Dialog.Content>
+        </Dialog.Overlay>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

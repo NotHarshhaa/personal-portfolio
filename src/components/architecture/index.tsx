@@ -8,9 +8,11 @@ import {
   generateMermaidDiagram
 } from '@/data/architectures'
 import { Maximize2, Play, X } from 'lucide-react'
-import { Card, Section, SectionLink, pillClass, pillRowClass } from '../section'
+import { Card, Section, SectionLink } from '../section'
 import { Button } from '../ui/button'
+import { ChipRow, FilterChip } from '../ui/chip'
 import { Modal } from '../ui/modal'
+import { Switch } from '../ui/switch'
 import { FlowCanvas } from './flow-canvas'
 import { NodeInspector, type InspectorTab } from './node-inspector'
 
@@ -153,6 +155,10 @@ export function ArchitectureDiagrams() {
         setCurrentTraceStep((prev) => Math.min(activeArch.traceSteps.length - 1, prev + 1))
         setIsAutoPlayingTrace(false)
       }}
+      onSeekStep={(step) => {
+        setCurrentTraceStep(step)
+        setIsAutoPlayingTrace(false)
+      }}
       onTogglePlay={() => setIsAutoPlayingTrace(!isAutoPlayingTrace)}
     />
   )
@@ -180,19 +186,17 @@ export function ArchitectureDiagrams() {
       description="Pick a system, then select any component to see how it works."
       action={<SectionLink href="/architecture">Open the architecture lab</SectionLink>}
     >
-      <div role="group" aria-label="Systems" className={pillRowClass}>
+      <ChipRow label="Systems">
         {ARCHITECTURES.map((arch) => (
-          <button
+          <FilterChip
             key={arch.id}
-            type="button"
-            aria-pressed={arch.id === selectedArchId}
+            selected={arch.id === selectedArchId}
             onClick={() => handleSelectArch(arch.id)}
-            className={pillClass(arch.id === selectedArchId)}
           >
             {arch.title}
-          </button>
+          </FilterChip>
         ))}
-      </div>
+      </ChipRow>
 
       <Card className="mt-3 overflow-hidden">
         <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 p-5 sm:p-6">
@@ -200,7 +204,8 @@ export function ArchitectureDiagrams() {
             <h3 className="text-lg font-semibold">{activeArch.subtitle}</h3>
             <p className="mt-1 text-muted-foreground">{activeArch.description}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Switch label="Animate flow" checked={simulateFlow} onCheckedChange={setSimulateFlow} />
             <Button
               variant="outline"
               size="sm"
@@ -210,15 +215,7 @@ export function ArchitectureDiagrams() {
               {isTraceMode ? <X /> : <Play />}
               {isTraceMode ? 'End walkthrough' : 'Walk me through it'}
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              aria-pressed={simulateFlow}
-              onClick={() => setSimulateFlow(!simulateFlow)}
-            >
-              {simulateFlow ? 'Stop animation' : 'Animate flow'}
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => setIsFullscreen(true)}>
+            <Button variant="secondary" size="sm" onClick={() => setIsFullscreen(true)}>
               <Maximize2 />
               Expand
             </Button>

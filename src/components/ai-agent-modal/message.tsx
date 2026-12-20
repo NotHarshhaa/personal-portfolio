@@ -145,7 +145,7 @@ function SuggestionChips({
           type="button"
           onClick={() => onSend(suggestion)}
           disabled={isLoading}
-          className="min-h-9 rounded-2xl bg-card px-3.5 py-1.5 text-left text-sm hover:bg-muted hover:text-primary disabled:opacity-50"
+          className="state-layer min-h-9 rounded-lg border border-input px-3.5 py-1.5 text-left text-label-lg disabled:opacity-50"
         >
           {suggestion}
         </button>

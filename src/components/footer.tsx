@@ -6,6 +6,7 @@ import { Link } from 'next-view-transitions'
 import { ArrowUp, Mail } from 'lucide-react'
 import { data, navLinks } from '@/constants'
 import { CV_URL, RESUMES, resumePdfUrl } from '@/data/personal'
+import { ShapeCluster } from './section'
 import { TelemetryWidget } from './telemetry-widget'
 import { Button } from './ui/button'
 import { Clock } from './ui/clock'
@@ -38,12 +39,13 @@ export function Footer() {
   }
 
   return (
-    <footer className="site-shell mt-14 pb-24 sm:mt-16">
+    <footer className="site-shell mt-14 pb-44 sm:mt-20 lg:pb-24">
       {/* The contact page already says all of this. */}
       {pathname !== '/contact' && (
-        <section className="panel grid gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-14 lg:p-12">
+        <section className="panel reveal relative isolate grid overflow-hidden gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-14 lg:p-12">
+          <ShapeCluster className="-top-24 -right-20 -z-10 max-lg:opacity-40" />
           <div>
-            <h2 className="text-3xl leading-[1.08] font-semibold sm:text-5xl">
+            <h2 className="text-3xl leading-[1.08] font-bold sm:text-5xl">
               Hiring an AI engineer, or shipping an agent to production?
             </h2>
             <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
@@ -51,25 +53,25 @@ export function Footer() {
               tooling on AWS and Kubernetes. Open to AI Engineer, AI DevOps and MLOps roles.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild>
+              <Button asChild size="lg">
                 <a href="mailto:harshhaa03@gmail.com">
                   <Mail />
                   Email me
                 </a>
               </Button>
-              <Button asChild variant="outline">
+              <Button asChild size="lg" variant="secondary">
                 <Link href="/contact">Start a conversation</Link>
               </Button>
-              <Button asChild variant="outline">
+              <Button asChild size="lg" variant="outline">
                 <a href={CV_URL} target="_blank" rel="noopener noreferrer">
                   View CV
                 </a>
               </Button>
             </div>
           </div>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-5">
+          <dl className="group-list grid-cols-2">
             {FACTS.map((fact) => (
-              <div key={fact.label}>
+              <div key={fact.label} className="px-4 py-3.5">
                 <dt className="text-sm text-muted-foreground">{fact.label}</dt>
                 <dd className="font-medium">{fact.value}</dd>
               </div>

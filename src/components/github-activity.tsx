@@ -13,6 +13,7 @@ import {
   type Activity,
 } from '@/components/ui/contribution-graph'
 import { Card, Section, SectionLink } from './section'
+import { LoadingIndicator, WavyProgress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
 
 const GITHUB_USERNAME = 'NotHarshhaa'
@@ -64,6 +65,9 @@ function computeStats(activities: Activity[]) {
     levelCounts[a.level] = (levelCounts[a.level] ?? 0) + 1
   }
 
+  const elapsedDays = sorted.filter(activity => activity.date <= todayKey).length
+  const activeShare = elapsedDays > 0 ? activeDays / elapsedDays : 0
+
   const year = sorted[0]?.date
     ? sorted[0].date.slice(0, 4)
     : String(new Date().getFullYear())
@@ -71,6 +75,7 @@ function computeStats(activities: Activity[]) {
   return {
     total,
     activeDays,
+    activeShare,
     bestDay,
     currentStreak,
     bestStreak,
@@ -359,6 +364,16 @@ export function GitHubActivity() {
                 onHighlightChange={handleHighlightChange}
               />
             </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-5 py-4 sm:px-6">
+              <span className="text-label-lg font-medium">
+                Active on {Math.round(stats.activeShare * 100)}% of days so far this year
+              </span>
+              <WavyProgress
+                value={stats.activeShare}
+                label="Share of days with a contribution"
+                className="min-w-48 flex-1"
+              />
+            </div>
             <div className="space-y-3 p-5 sm:p-6">
               <GraphSummary
                 hoveredActivity={hoveredActivity}
@@ -390,7 +405,11 @@ export function GitHubActivity() {
             </a>
           </p>
         ) : (
-          <p role="status" className="flex h-80 items-center justify-center text-muted-foreground">
+          <p
+            role="status"
+            className="flex h-80 flex-col items-center justify-center gap-3 text-muted-foreground"
+          >
+            <LoadingIndicator contained className="size-16" />
             Loading GitHub activity…
           </p>
         )}

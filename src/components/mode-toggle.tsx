@@ -34,6 +34,7 @@ export function ModeToggle() {
           <button
             key={value}
             type="button"
+            data-ripple
             onClick={() => setTheme(value)}
             aria-label={`${label} theme`}
             aria-pressed={active}
@@ -41,7 +42,7 @@ export function ModeToggle() {
             className={cn(
               'flex h-11 w-14 items-center justify-center transition-[background-color,color,border-radius] duration-200 focus-visible:-outline-offset-4',
               active
-                ? 'rounded-3xl bg-primary text-primary-foreground'
+                ? 'rounded-[1.375rem] bg-primary text-primary-foreground'
                 : 'rounded-md bg-tonal text-tonal-foreground hover:bg-tonal/70'
             )}
           >
