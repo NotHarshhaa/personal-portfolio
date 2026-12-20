@@ -39,7 +39,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="site-shell mt-14 pb-44 sm:mt-20 lg:pb-24">
+    <footer className="site-shell mt-14 pb-24 sm:mt-20">
       {/* The contact page already says all of this. */}
       {pathname !== '/contact' && (
         <section className="panel reveal relative isolate grid overflow-hidden gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-14 lg:p-12">

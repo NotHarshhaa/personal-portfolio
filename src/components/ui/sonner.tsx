@@ -13,8 +13,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
       position="bottom-center"
-      // Clears the navigation bar and the chat button
-      mobileOffset={{ bottom: "10.5rem" }}
+      // Clears the chat button
+      mobileOffset={{ bottom: "5.5rem" }}
       icons={{
         success: (
           <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={2} className="size-4" />

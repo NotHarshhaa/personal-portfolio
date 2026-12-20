@@ -24,44 +24,6 @@ const ICONS: Record<string, LucideIcon> = {
   contact: Mail
 }
 
-/** Icon in a pill above its label, as used by the navigation bar. */
-function Destination({ link }: { link: (typeof navLinks)[number] }) {
-  const active = usePathname() === link.url
-  const Icon = ICONS[link.label] ?? Home
-  const className = cn(
-    'group flex flex-col items-center gap-1 text-label-md font-medium whitespace-nowrap transition-colors',
-    active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-  )
-  const content = (
-    <>
-      <span
-        data-ripple
-        className="flex h-8 w-14 items-center justify-center rounded-full transition-colors group-hover:bg-foreground/8"
-      >
-        {active && (
-          <span aria-hidden className="animate-indicator absolute inset-0 rounded-full bg-tonal" />
-        )}
-        <Icon
-          aria-hidden
-          strokeWidth={active ? 2.4 : 1.9}
-          className={cn('relative size-5.5', active && 'text-tonal-foreground')}
-        />
-      </span>
-      {link.title}
-    </>
-  )
-
-  return link.external ? (
-    <a href={link.url} target="_blank" rel="noopener noreferrer" className={className}>
-      {content}
-    </a>
-  ) : (
-    <Link href={link.url} aria-current={active ? 'page' : undefined} className={className}>
-      {content}
-    </Link>
-  )
-}
-
 /** Text tabs in a pill at the centre of the app bar, on large screens. */
 export function NavigationTabs() {
   const pathname = usePathname()
@@ -114,21 +76,58 @@ export function NavigationTabs() {
   )
 }
 
-/** Navigation bar, on phones and tablets. The blog link lives in the "More" sheet. */
-export function NavigationBar() {
+/** Page links as large tiles, for the menu sheet on phones and tablets. */
+export function NavigationTiles({ onNavigate }: { onNavigate: () => void }) {
+  const pathname = usePathname()
+
   return (
-    <nav
-      aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 bg-popover pb-[env(safe-area-inset-bottom,0px)] shadow-e2 lg:hidden"
-    >
-      <ul className="mx-auto grid h-18 max-w-xl grid-cols-5 items-center">
-        {navLinks
-          .filter((link) => !link.external)
-          .map((link) => (
+    <nav aria-label="Primary">
+      <ul className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3">
+        {navLinks.map((link) => {
+          const active = pathname === link.url
+          const Icon = ICONS[link.label] ?? Home
+          const className = cn(
+            'flex h-24 flex-col justify-between rounded-xl px-2.5 py-3 text-label-lg sm:px-4 font-medium transition-colors',
+            active
+              ? 'bg-primary text-primary-foreground'
+              : 'bg-tonal text-tonal-foreground hover:bg-tonal/80'
+          )
+          const content = (
+            <>
+              <span className="flex items-start justify-between">
+                <Icon aria-hidden className="size-6" />
+                {link.external && <ArrowUpRight aria-hidden className="size-4 opacity-70" />}
+              </span>
+              {link.title}
+            </>
+          )
+          return (
             <li key={link.label}>
-              <Destination link={link} />
+              {link.external ? (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onNavigate}
+                  data-ripple
+                  className={className}
+                >
+                  {content}
+                </a>
+              ) : (
+                <Link
+                  href={link.url}
+                  onClick={onNavigate}
+                  aria-current={active ? 'page' : undefined}
+                  data-ripple
+                  className={className}
+                >
+                  {content}
+                </Link>
+              )}
             </li>
-          ))}
+          )
+        })}
       </ul>
     </nav>
   )

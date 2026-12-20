@@ -37,7 +37,7 @@ export function AgentLauncher({ launcherRef, onOpen }: AgentLauncherProps) {
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label="Ask my agent"
-      className="group fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] z-40 h-14 gap-0 rounded-xl px-4 text-base sm:right-6 lg:bottom-6"
+      className="group fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-40 h-14 gap-0 rounded-xl px-4 text-base sm:right-6 sm:bottom-6"
     >
       <Bot className="size-6" />
       <span

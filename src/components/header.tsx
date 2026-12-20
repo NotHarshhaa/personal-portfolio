@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Link } from 'next-view-transitions'
-import { ArrowUpRight, Download, Keyboard, Menu, Moon, Sun } from 'lucide-react'
+import { Download, Keyboard, Menu, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { data, navLinks } from '@/constants'
+import { data } from '@/constants'
 import { RESUMES, resumePdfUrl } from '@/data/personal'
 import { KeyboardShortcuts } from './keyboard-shortcuts'
 import { KeyboardShortcutsModal } from './keyboard-shortcuts-modal'
 import { ModeToggle } from './mode-toggle'
-import { NavigationBar, NavigationTabs } from './navigation'
+import { NavigationTabs, NavigationTiles } from './navigation'
 import { ResumeMenu } from './resume-menu'
 import { BottomSheet } from './ui/bottom-sheet'
 import { Button } from './ui/button'
@@ -98,22 +98,21 @@ export function Header() {
               <ResumeMenu />
             </div>
             <Button
-              variant="ghost"
-              size="icon-round"
+              variant="secondary"
               onClick={() => setSheetOpen(true)}
-              aria-label="More"
+              aria-label="Menu"
               aria-haspopup="dialog"
-              className="lg:hidden"
+              className="-mr-1 lg:hidden"
             >
-              <Menu />
+              <Menu className="size-5" />
+              <span className="max-[359px]:hidden">Menu</span>
             </Button>
           </div>
         </div>
       </header>
 
-      <NavigationBar />
-      <BottomSheet title="More" open={sheetOpen} onOpenChange={setSheetOpen}>
-        <MoreSheet onClose={closeSheet} />
+      <BottomSheet title="Menu" open={sheetOpen} onOpenChange={setSheetOpen}>
+        <MenuSheet onClose={closeSheet} />
       </BottomSheet>
       <KeyboardShortcutsModal isOpen={showShortcuts} onOpenChange={setShowShortcuts} />
     </>
@@ -123,10 +122,12 @@ export function Header() {
 const rowClass = 'state-layer flex min-h-14 items-center justify-between gap-3 px-4 py-2.5'
 const headingClass = 'mb-2 px-1 text-label-lg font-medium text-primary'
 
-/** What the navigation bar has no room for. */
-function MoreSheet({ onClose }: { onClose: () => void }) {
+/** Page links, plus what the app bar has no room for on phones and tablets. */
+function MenuSheet({ onClose }: { onClose: () => void }) {
   return (
     <div className="space-y-5">
+      <NavigationTiles onNavigate={onClose} />
+
       <section aria-labelledby="menu-resumes">
         <h3 id="menu-resumes" className={headingClass}>
           Resumes (PDF)
@@ -157,22 +158,6 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
           Links
         </h3>
         <ul className="group-list">
-          {navLinks
-            .filter((link) => link.external)
-            .map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={onClose}
-                  className={rowClass}
-                >
-                  <span className="font-medium">{link.title}</span>
-                  <ArrowUpRight aria-hidden className="size-5 text-muted-foreground" />
-                </a>
-              </li>
-            ))}
           <li className="grid grid-cols-3">
             {data.links.slice(0, 3).map(({ title, url, icon: Icon }) => (
               <a
@@ -180,10 +165,10 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={title}
-                className="state-layer grid h-14 place-items-center"
+                className="state-layer flex h-14 items-center justify-center gap-2 text-label-lg font-medium max-[359px]:gap-1.5"
               >
-                <Icon className="size-5" />
+                <Icon aria-hidden className="size-5 shrink-0 max-[359px]:size-4" />
+                {title}
               </a>
             ))}
           </li>
