@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Link } from 'next-view-transitions'
-import { ArrowUpRight, Download, Menu, Moon, Search, Sun } from 'lucide-react'
+import { ArrowUpRight, Download, Keyboard, Menu, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { data, navLinks } from '@/constants'
 import { RESUMES, resumePdfUrl } from '@/data/personal'
 import { KeyboardShortcuts } from './keyboard-shortcuts'
 import { KeyboardShortcutsModal } from './keyboard-shortcuts-modal'
 import { ModeToggle } from './mode-toggle'
-import { NavigationBar, NavigationRail } from './navigation'
+import { NavigationBar, NavigationTabs } from './navigation'
 import { ResumeMenu } from './resume-menu'
 import { BottomSheet } from './ui/bottom-sheet'
 import { Button } from './ui/button'
@@ -23,6 +23,14 @@ export function Header() {
   const closeSheet = useCallback(() => setSheetOpen(false), [])
   const openShortcuts = useCallback(() => setShowShortcuts(true), [])
 
+  // On refresh the browser restores the scroll position. A few pixels down, that leaves the
+  // bar overlapping the top of the page, so go all the way up. Deeper positions are kept.
+  useEffect(() => {
+    if (!window.location.hash && window.scrollY > 0 && window.scrollY < 100) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [])
+
   // Everything in the sheet is already on screen once the window is wide enough.
   useEffect(() => {
     if (!sheetOpen) return
@@ -31,39 +39,37 @@ export function Header() {
     return () => desktop.removeEventListener('change', closeSheet)
   }, [sheetOpen, closeSheet])
 
-  const openPalette = () => window.dispatchEvent(new CustomEvent('open-command-palette'))
-
   return (
     <>
       <KeyboardShortcuts onShowModal={openShortcuts} />
-      <NavigationRail onShowShortcuts={openShortcuts} />
 
-      <header className="app-bar sticky top-0 z-40">
-        <div className="site-shell flex h-18 items-center gap-2 sm:gap-3">
+      <header className="site-shell pointer-events-none sticky top-0 z-40 py-2">
+        {/* Wider than the content by its own padding, so the logo lines up with the page. */}
+        <div className="app-bar pointer-events-auto -mx-3 flex h-14 items-center justify-between gap-3 rounded-full px-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <Link
             href="/"
             aria-label="Harshhaa, home"
-            className="flex shrink-0 items-center gap-2.5 text-title-lg font-semibold lg:hidden"
+            className="flex shrink-0 items-center gap-2.5 justify-self-start text-title-lg font-semibold"
           >
             <Image src="/logo.svg" alt="" width={32} height={32} className="size-8" />
-            <span className="max-md:hidden">Harshhaa</span>
+            <span className="lg:max-xl:hidden">Harshhaa</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={openPalette}
-            className="state-layer flex h-12 min-w-0 flex-1 items-center gap-3 rounded-full bg-card px-4 text-left text-muted-foreground shadow-e1 lg:max-w-xl"
-          >
-            <Search aria-hidden className="size-5 shrink-0 text-foreground" />
-            <span className="min-w-0 flex-1 truncate">
-              Search<span className="max-sm:hidden"> pages, projects and commands</span>
-            </span>
-            <kbd className="rounded-md bg-muted px-2 py-0.5 font-sans text-label-md font-medium max-lg:hidden">
-              Ctrl K
-            </kbd>
-          </button>
+          <NavigationTabs />
 
-          <div className="ml-auto flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 justify-self-end">
+            <div className="max-lg:hidden">
+              <Tooltip label="Keyboard shortcuts">
+                <Button
+                  variant="ghost"
+                  size="icon-round"
+                  onClick={openShortcuts}
+                  aria-label="Keyboard shortcuts"
+                >
+                  <Keyboard />
+                </Button>
+              </Tooltip>
+            </div>
             {/* The `dark` class moves the switch, which avoids a hydration mismatch. */}
             <Tooltip label="Light or dark theme">
               <button

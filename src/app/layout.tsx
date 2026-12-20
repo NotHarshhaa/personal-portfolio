@@ -53,16 +53,13 @@ export default function RootLayout({
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <TooltipProvider delayDuration={400}>
               <SkipToContent />
-              {/* The navigation rail fills this space on large screens */}
-              <div className="lg:pl-24">
-                <Header />
-                <ClientLayout>
-                  <main id="main-content" className="site-shell pt-2 sm:pt-3">
-                    {children}
-                  </main>
-                  <Footer />
-                </ClientLayout>
-              </div>
+              <Header />
+              <ClientLayout>
+                <main id="main-content" className="site-shell pt-2 sm:pt-3">
+                  {children}
+                </main>
+                <Footer />
+              </ClientLayout>
               <Ripple />
               <Toaster />
             </TooltipProvider>

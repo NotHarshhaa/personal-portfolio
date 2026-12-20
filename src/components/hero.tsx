@@ -16,6 +16,7 @@ import {
 import { data } from '@/constants'
 import { IMPACT_STATS, LINK_DESCRIPTIONS } from '@/data/personal'
 import { OpenToWork } from './open-to-work'
+import { ShapeCluster } from './section'
 import { Button } from './ui/button'
 import { Clock } from './ui/clock'
 import { Tooltip } from './ui/tooltip'
@@ -60,73 +61,71 @@ export function Hero() {
       aria-labelledby="intro-title"
       className="panel relative isolate overflow-hidden rounded-3xl"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-0 right-0 -z-10 h-[34rem] w-full lg:w-[25rem] xl:w-[31rem]"
-      >
-        <span className="animate-drift morph absolute -top-24 -right-24 size-80 bg-tonal [--shape:var(--shape-sunny)]" />
-        <span className="animate-drift morph absolute top-64 left-4 size-28 bg-tertiary-container [--shape:var(--shape-clover)] lg:top-88 lg:left-0 lg:size-40" />
-        <span className="animate-drift morph absolute top-6 left-8 size-16 bg-card [--shape:var(--shape-pentagon)]" />
-      </div>
+      <ShapeCluster className="-top-24 -right-24 -z-10 max-lg:opacity-40 lg:-top-12 lg:-right-20 lg:size-96" />
 
-      <div className="relative mx-auto mt-8 size-72 sm:size-80 lg:absolute lg:top-16 lg:right-6 lg:mt-0 lg:size-[21rem] xl:top-12 xl:right-12 xl:size-[27rem]">
-        <OpenToWork>
-          <Image
-            src="/assets/avatar.png"
-            alt={`Portrait of ${avatar.name}`}
-            fill
-            priority
-            sizes="(min-width: 1024px) 464px, 320px"
-            className="shape-cookie object-contain"
-          />
-        </OpenToWork>
-      </div>
+      <div className="relative px-5 pt-8 pb-8 sm:px-8 sm:pt-10 lg:flex lg:items-center lg:justify-between lg:gap-4 lg:px-12 lg:py-14">
+        <div className="min-w-0">
+          <h1
+            id="intro-title"
+            className="text-[3.25rem] leading-none font-bold tracking-tight sm:text-7xl xl:text-[5.75rem]"
+          >
+            Hey, I&apos;m Harshhaa
+          </h1>
+          <p className="mt-5 max-w-xl font-heading text-xl font-medium text-balance text-primary sm:text-2xl">
+            {(about.roles ?? [about.role]).join(', ')}
+          </p>
+          <p className="mt-3 max-w-xl text-lg text-pretty text-muted-foreground">{about.headline}</p>
 
-      <div className="relative px-5 pt-6 pb-8 sm:px-8 lg:flex lg:min-h-[34rem] lg:max-w-[60%] lg:flex-col lg:justify-center lg:px-12 lg:py-12">
-        <h1
-          id="intro-title"
-          className="text-[3.25rem] leading-none font-bold tracking-tight sm:text-7xl xl:text-[5.75rem]"
-        >
-          Hey, I&apos;m Harshhaa
-        </h1>
-        <p className="mt-5 max-w-xl font-heading text-xl font-medium text-balance text-primary sm:text-2xl">
-          {(about.roles ?? [about.role]).join(', ')}
-        </p>
-        <p className="mt-3 max-w-xl text-lg text-pretty text-muted-foreground">{about.headline}</p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Button asChild size="lg">
-            <Link href="/projects">
-              View my work
-              <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="secondary">
-            <Link href="/contact">Get in touch</Link>
-          </Button>
-          {resume && (
-            <Button asChild size="lg" variant="outline">
-              <a href={resume.url} target="_blank" rel="noopener noreferrer">
-                <FileText />
-                View resume
-              </a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg">
+              <Link href="/projects">
+                View my work
+                <ArrowRight />
+              </Link>
             </Button>
-          )}
+            <Button asChild size="lg" variant="secondary">
+              <Link href="/contact">Get in touch</Link>
+            </Button>
+            {resume && (
+              <Button asChild size="lg" variant="outline">
+                <a href={resume.url} target="_blank" rel="noopener noreferrer">
+                  <FileText />
+                  View resume
+                </a>
+              </Button>
+            )}
+          </div>
+
+          <ul className="mt-6 flex items-center gap-2">
+            {socials.map(({ title, url, icon: Icon }) => (
+              <li key={title}>
+                <Tooltip label={`${title}: ${LINK_DESCRIPTIONS[title] ?? ''}`}>
+                  <Button asChild variant="secondary" size="icon-wide">
+                    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={title}>
+                      <Icon />
+                    </a>
+                  </Button>
+                </Tooltip>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <ul className="mt-6 flex items-center gap-2">
-          {socials.map(({ title, url, icon: Icon }) => (
-            <li key={title}>
-              <Tooltip label={`${title}: ${LINK_DESCRIPTIONS[title] ?? ''}`}>
-                <Button asChild variant="secondary" size="icon-wide">
-                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={title}>
-                    <Icon />
-                  </a>
-                </Button>
-              </Tooltip>
-            </li>
-          ))}
-        </ul>
+        <div className="relative mx-auto mt-10 mb-2 size-56 shrink-0 lg:m-0 xl:mr-10 xl:size-72">
+          <OpenToWork>
+            <div className="shape-cookie absolute inset-0 overflow-hidden">
+              {/* Zoomed in on the face, which is small in the original at this size. */}
+              <Image
+                src="/assets/avatar.png"
+                alt={`Portrait of ${avatar.name}`}
+                fill
+                priority
+                sizes="(min-width: 1280px) 340px, 270px"
+                className="origin-[54%_30%] scale-120 object-cover"
+              />
+            </div>
+          </OpenToWork>
+        </div>
       </div>
 
       <dl className="group-list relative mx-3 grid-cols-2 sm:mx-4 xl:grid-cols-4">

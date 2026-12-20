@@ -1,13 +1,12 @@
 'use client'
 
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Link } from 'next-view-transitions'
 import {
+  ArrowUpRight,
   BriefcaseBusiness,
   FolderGit2,
   Home,
-  Keyboard,
   Mail,
   Network,
   Newspaper,
@@ -15,8 +14,6 @@ import {
 } from 'lucide-react'
 import { navLinks } from '@/constants'
 import { cn } from '@/lib/utils'
-import { Button } from './ui/button'
-import { Tooltip } from './ui/tooltip'
 
 const ICONS: Record<string, LucideIcon> = {
   about: Home,
@@ -27,7 +24,7 @@ const ICONS: Record<string, LucideIcon> = {
   contact: Mail
 }
 
-/** Icon in a pill above its label, as used by the rail and the bar. */
+/** Icon in a pill above its label, as used by the navigation bar. */
 function Destination({ link }: { link: (typeof navLinks)[number] }) {
   const active = usePathname() === link.url
   const Icon = ICONS[link.label] ?? Home
@@ -65,37 +62,55 @@ function Destination({ link }: { link: (typeof navLinks)[number] }) {
   )
 }
 
-/** Navigation rail, on large screens. */
-export function NavigationRail({ onShowShortcuts }: { onShowShortcuts: () => void }) {
+/** Text tabs in a pill at the centre of the app bar, on large screens. */
+export function NavigationTabs() {
+  const pathname = usePathname()
+
   return (
-    <div className="no-scrollbar fixed inset-y-0 left-0 z-50 hidden w-24 flex-col items-center overflow-y-auto bg-background py-4 lg:flex">
-      <Link
-        href="/"
-        aria-label="Harshhaa, home"
-        className="grid size-14 shrink-0 place-items-center rounded-2xl bg-card transition-[border-radius] duration-300 hover:rounded-xl"
-      >
-        <Image src="/logo.svg" alt="" width={30} height={30} priority className="size-7.5" />
-      </Link>
-      <nav aria-label="Primary" className="my-auto py-6">
-        <ul className="space-y-4">
-          {navLinks.map((link) => (
+    <nav aria-label="Primary" className="max-lg:hidden">
+      <ul className="flex items-center rounded-full bg-popover p-1">
+        {navLinks.map((link) => {
+          const active = pathname === link.url
+          const className = cn(
+            'relative flex h-10 items-center rounded-full px-3.5 text-label-lg font-medium whitespace-nowrap transition-colors xl:px-4.5',
+            active
+              ? 'text-tonal-foreground'
+              : 'text-muted-foreground hover:bg-foreground/8 hover:text-foreground'
+          )
+          return (
             <li key={link.label}>
-              <Destination link={link} />
+              {link.external ? (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-ripple
+                  className={className}
+                >
+                  {link.title}
+                  <ArrowUpRight aria-hidden className="ml-1 size-3.5" />
+                </a>
+              ) : (
+                <Link
+                  href={link.url}
+                  aria-current={active ? 'page' : undefined}
+                  data-ripple
+                  className={className}
+                >
+                  {active && (
+                    <span
+                      aria-hidden
+                      className="animate-indicator absolute inset-0 rounded-full bg-tonal"
+                    />
+                  )}
+                  <span className="relative">{link.title}</span>
+                </Link>
+              )}
             </li>
-          ))}
-        </ul>
-      </nav>
-      <Tooltip label="Keyboard shortcuts" side="right">
-        <Button
-          variant="ghost"
-          size="icon-round"
-          onClick={onShowShortcuts}
-          aria-label="Keyboard shortcuts"
-        >
-          <Keyboard />
-        </Button>
-      </Tooltip>
-    </div>
+          )
+        })}
+      </ul>
+    </nav>
   )
 }
 

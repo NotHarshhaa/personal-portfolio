@@ -198,10 +198,11 @@
   animation: indicator-in 350ms var(--ease-spring);
 }
 
-/* The app bar takes on a container colour once content scrolls under it. */
-@keyframes app-bar-fill {
-  to {
-    background-color: var(--muted);
+/* The app bar floats. It has no container at the top of the page and gains one on scroll. */
+@keyframes app-bar-float {
+  from {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 @keyframes reveal {
@@ -211,11 +212,12 @@
   }
 }
 @utility app-bar {
-  background-color: var(--background);
+  background-color: var(--popover);
+  box-shadow: var(--shadow-e2);
   @supports (animation-timeline: scroll()) {
-    animation: app-bar-fill linear both;
+    animation: app-bar-float linear both;
     animation-timeline: scroll(root);
-    animation-range: 0 5rem;
+    animation-range: 0 4rem;
   }
 }
 @utility reveal {
