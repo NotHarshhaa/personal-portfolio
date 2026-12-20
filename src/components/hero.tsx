@@ -63,7 +63,7 @@ export function Hero() {
     >
       <ShapeCluster className="-top-24 -right-24 -z-10 max-lg:opacity-40 lg:-top-12 lg:-right-20 lg:size-96" />
 
-      <div className="relative px-5 pt-8 pb-8 sm:px-8 sm:pt-10 lg:flex lg:items-center lg:justify-between lg:gap-4 lg:px-12 lg:py-14">
+      <div className="relative flex flex-col px-5 pt-8 pb-8 sm:px-8 sm:pt-10 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-12 lg:py-14">
         <div className="min-w-0">
           <h1
             id="intro-title"
@@ -111,7 +111,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto mt-10 mb-2 size-56 shrink-0 lg:m-0 xl:mr-10 xl:size-72">
+        <div className="relative mx-auto mb-10 size-56 shrink-0 max-lg:-order-1 sm:size-64 lg:m-0 lg:size-56 xl:mr-10 xl:size-72">
           <OpenToWork>
             <div className="shape-cookie absolute inset-0 overflow-hidden">
               {/* Zoomed in on the face, which is small in the original at this size. */}

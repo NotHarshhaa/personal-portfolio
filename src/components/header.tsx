@@ -23,11 +23,21 @@ export function Header() {
   const closeSheet = useCallback(() => setSheetOpen(false), [])
   const openShortcuts = useCallback(() => setShowShortcuts(true), [])
 
-  // On refresh the browser restores the scroll position. A few pixels down, that leaves the
-  // bar overlapping the top of the page, so go all the way up. Deeper positions are kept.
+  // A refresh a few pixels down would come back there, with the bar overlapping the top of
+  // the page. When leaving near the top, tell the browser not to restore the position.
   useEffect(() => {
-    if (!window.location.hash && window.scrollY > 0 && window.scrollY < 100) {
-      window.scrollTo({ top: 0, behavior: 'instant' })
+    const restore = () => {
+      history.scrollRestoration = 'auto'
+    }
+    const onPageHide = () => {
+      if (window.scrollY < 100) history.scrollRestoration = 'manual'
+    }
+    if (document.readyState === 'complete') restore()
+    window.addEventListener('pageshow', restore)
+    window.addEventListener('pagehide', onPageHide)
+    return () => {
+      window.removeEventListener('pageshow', restore)
+      window.removeEventListener('pagehide', onPageHide)
     }
   }, [])
 
